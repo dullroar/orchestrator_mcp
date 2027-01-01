@@ -1,0 +1,104 @@
+"""Exercise all eleven tools over stdio with synthetic files and a server restart."""
+import asyncio
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+async def smoke(base, full):
+    source, out = base / 'inputs', base / 'derivatives'
+    source.mkdir()
+    out.mkdir()
+    (source / 'tiny.md').write_text('# Example')
+    (source / 'tiny.ppm').write_bytes(b'P6\n2 1\n255\n\xff\x00\x00\x00\xff\x00')
+    env = {k: v for k, v in os.environ.items() if k.startswith('ORCHESTRATOR_')}
+    env['ORCHESTRATOR_STATE'] = str(base / 'state')
+    command = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).with_name('server.py'))],
+                                    env=env, cwd=base)
+    files = [{'id': 'doc', 'member': 'tiny.md', 'path': {'$param': 'doc'}}]
+    zip_args = dict(items=files, destination='tiny.zip')
+    steps = [
+        dict(id='preview', server='archive', tool='create_zip', arguments=zip_args),
+        dict(id='pack', server='archive', tool='create_zip',
+             arguments=dict(zip_args, token={'$result': 'preview'})),
+        dict(id='inspect', server='archive', tool='inspect_archive',
+             arguments=dict(item=dict(id='zip', path={'$file': 'pack', 'path': 'tiny.zip'}))),
+    ]
+    if full:
+        steps.extend([
+            dict(id='doc', server='pandoc', tool='pandoc_convert',
+                 arguments=dict(source='tiny.md', to='html5', output_file='page.html')),
+            dict(id='metadata', server='file_metadata', tool='inspect_file',
+                 arguments=dict(path={'$file': 'doc', 'path': 'page.html'})),
+            dict(id='small', server='vips', tool='resize_image',
+                 arguments=dict(input_path='tiny.ppm', output_file='small.png', scale_percent=100)),
+            dict(id='image', server='vips', tool='verify_decode',
+                 arguments=dict(input_path={'$file': 'small', 'path': 'small.png'})),
+            dict(id='media', server='ffmpeg', tool='list_media_formats'),
+            dict(id='mail', server='mbox', tool='capabilities'),
+            dict(id='routes', server='gpx', tool='list_roots'),
+        ])
+    sample = dict(doc='tiny.md')
+
+    async def call(name, /, **args):
+        response = await client.call_tool(name, args)
+        data = response.structured_content
+        if response.is_error or not data or data.get('error'):
+            raise AssertionError((name, data or str(response.content)[:300]))
+        return data
+
+    async def poll():
+        for _ in range(1800):
+            current = await call('workflow_status', job_id=job_id)
+            if current['status'] not in ('running', 'starting'):
+                return current
+            await asyncio.sleep(.2)
+        raise TimeoutError('workflow_status')
+
+    async with stdio_client(command) as streams, ClientSession(*streams) as client:
+        await client.initialize()
+        tools = (await client.list_tools()).tools
+        assert len(tools) == 11, [t.name for t in tools]
+        live = await call('discover_servers')
+        print(live['enabled'], 'enabled', flush=True)
+        if full:
+            assert live['enabled'] == live['registered'] == 123, live
+        assert live['servers']['archive']['host_enabled']
+        desc = await call('describe_tool', server='archive', tool='compare_archives')
+        assert desc['policy']['effect'] == 'read'
+        spec = dict(workflow=dict(steps=steps), parameters=sample)
+        await call('validate_workflow', **spec)
+        saved = await call('save_workflow', name='example', **spec)
+        assert (await call('list_workflows'))['workflows'][0]['workflow_id'] == saved['workflow_id']
+        plan = await call('plan_workflow', workflow_id=saved['workflow_id'], parameters=sample,
+                          source_root=str(source), output_root=str(out))
+        job_id = plan['job_id']
+        ticket = dict(job_id=job_id, token=plan['token'])
+        assert not list(out.iterdir())
+        await call('run_workflow', **ticket)
+        await call('cancel_workflow', job_id=job_id)
+        report = await poll()
+        assert report['status'] == 'cancelled', report
+
+    async with stdio_client(command) as streams, ClientSession(*streams) as client:
+        await client.initialize()
+        await call('resume_workflow', **ticket)
+        report = await poll()
+        assert report['status'] == 'verified', report
+        assert (await call('verify_workflow', job_id=job_id))['status'] == 'verified'
+        assert (await call('workflow_status', job_id=job_id, result_step='pack'))['file_count'] == 1
+        target = Path(plan['output_directory']) / 'tiny.zip'
+        assert target.is_file()
+        target.write_bytes(b'changed')
+        failed = await client.call_tool('verify_workflow', dict(job_id=job_id))
+        assert failed.structured_content['error'] == 'changed', failed
+        print('11 tools, plan, cancellation, restart, resume, output verification and tamper rejection passed.')
+
+
+if __name__ == '__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        asyncio.run(smoke(Path(tmp).resolve(), '--fleet' in sys.argv))
