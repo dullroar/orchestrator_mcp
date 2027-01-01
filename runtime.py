@@ -29,6 +29,17 @@ def public(name):
     return 'file_metadata' if name == 'metadata' else name
 
 
+def fleet_summary(peers):
+    """Compare qualified names. Equal totals can hide a missing tool and an extra one."""
+    available = {(internal(name), tool) for name, info in peers.items()
+                 for tool in info.get('available', ())}
+    enabled = {(internal(name), tool) for name, info in peers.items() for tool in info['host_enabled']}
+    current = (available == enabled == REGISTRY.keys()
+               and all('error' not in info for info in peers.values()))
+    return dict(servers=peers, registered=len(REGISTRY), available=len(available),
+                enabled=len(enabled), in_sync=current)
+
+
 Name = Annotated[str, Field(pattern=r'^[a-z][a-z0-9_-]{0,63}$')]
 Key = Annotated[str, Field(pattern=r'^[a-f0-9]{64}$')]
 

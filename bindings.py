@@ -10,7 +10,8 @@ from runtime import (REGISTRY, Manifest, Step, Workflow, artifact, component,
 
 OPTIONS = {'input_root', 'output_root', 'allow_hydration', 'allow_appdata_write', 'include_hidden'}
 PATHS = {'input', 'input_path', 'input_paths', 'subtitles', 'overlay_path', 'source', 'donor',
-         'path', 'paths', 'path_a', 'path_b', 'identities_path', 'input_directory', 'directory'}
+         'path', 'paths', 'path_a', 'path_b', 'identities_path', 'input_directory', 'directory',
+         'record'}
 DEST = {'output', 'destination', 'output_directory', 'output_path', 'output_file'}
 # Only these scalar fields can pass between typed calls. Never substitute a tool or a root.
 VALUES = {'expected_preview': 'preview_token', 'token': 'token', 'plan_id': 'plan_id',

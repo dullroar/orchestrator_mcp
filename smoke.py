@@ -9,6 +9,17 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
+def check_fleet(live):
+    """Check each public name against the installed registry, including equal-count swaps."""
+    from runtime import ALLOWED, REGISTRY, public
+    assert set(live['servers']) == {public(s) for s in ALLOWED}, live
+    for name, tools in ALLOWED.items():
+        peer = live['servers'][public(name)]
+        assert 'error' not in peer and not peer['server_missing'] and not peer['unclassified'], (name, peer)
+        assert peer['available'] == peer['host_enabled'] == sorted(tools), (name, peer)
+    assert live['in_sync'] and live['available'] == live['enabled'] == live['registered'] == len(REGISTRY), live
+
+
 async def smoke(base, full):
     source, out = base / 'inputs', base / 'derivatives'
     source.mkdir()
@@ -29,6 +40,7 @@ async def smoke(base, full):
              arguments=dict(item=dict(id='zip', path={'$file': 'pack', 'path': 'tiny.zip'}))),
     ]
     if full:
+        record = dict(source={'$file': 'small', 'path': 'small.png'}, destination='small.metadata.json')
         steps.extend([
             dict(id='doc', server='pandoc', tool='pandoc_convert',
                  arguments=dict(source='tiny.md', to='html5', output_file='page.html')),
@@ -38,6 +50,13 @@ async def smoke(base, full):
                  arguments=dict(input_path='tiny.ppm', output_file='small.png', scale_percent=100)),
             dict(id='image', server='vips', tool='verify_decode',
                  arguments=dict(input_path={'$file': 'small', 'path': 'small.png'})),
+            dict(id='suffixes', server='file_metadata', tool='inventory_suffixes',
+                 arguments=dict(directory='.')),
+            dict(id='review_record', server='file_metadata', tool='preserve_metadata', arguments=record),
+            dict(id='save_record', server='file_metadata', tool='preserve_metadata',
+                 arguments=dict(record, preview=False, expected_preview={'$result': 'review_record'})),
+            dict(id='verify_record', server='file_metadata', tool='verify_metadata_record',
+                 arguments=dict(source=record['source'], record={'$file': 'save_record', 'path': record['destination']})),
             dict(id='media', server='ffmpeg', tool='list_media_formats'),
             dict(id='mail', server='mbox', tool='capabilities'),
             dict(id='routes', server='gpx', tool='list_roots'),
@@ -66,7 +85,7 @@ async def smoke(base, full):
         live = await call('discover_servers')
         print(live['enabled'], 'enabled', flush=True)
         if full:
-            assert live['enabled'] == live['registered'] == 123, live
+            check_fleet(live)
         assert live['servers']['archive']['host_enabled']
         desc = await call('describe_tool', server='archive', tool='compare_archives')
         assert desc['policy']['effect'] == 'read'
@@ -91,6 +110,13 @@ async def smoke(base, full):
         assert report['status'] == 'verified', report
         assert (await call('verify_workflow', job_id=job_id))['status'] == 'verified'
         assert (await call('workflow_status', job_id=job_id, result_step='pack'))['file_count'] == 1
+        if full:
+            saved = await call('workflow_status', job_id=job_id, result_step='save_record')
+            verified = await call('workflow_status', job_id=job_id, result_step='verify_record')
+            assert saved['file_count'] == 1 and verified['result']['verified'] is True
+            for key in ('source_sha256', 'record_sha256'):
+                assert saved['result'][key] == verified['result'][key]
+            print('All peer names match. Inventoried suffixes and verified the PNG metadata record.')
         target = Path(plan['output_directory']) / 'tiny.zip'
         assert target.is_file()
         target.write_bytes(b'changed')

@@ -9,8 +9,9 @@ from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import patch
 
 import engine
-from bindings import compile_steps, expand, prepare
-from runtime import Rejected, Task, Workflow, safe_error, state_root, write
+from bindings import compile_steps, expand, manifest, prepare
+from runtime import (ALLOWED, REGISTRY, Host, Rejected, Task, Workflow, fleet_summary, public,
+                     safe_error, state_root, write)
 
 
 def operation(**args):
@@ -18,6 +19,39 @@ def operation(**args):
 
 
 class Validation(TestCase):
+    def test_fleet_requires_exact_names(self):
+        peers = {public(name): dict(available=sorted(tools), host_enabled=sorted(tools),
+                                    server_missing=[], unclassified=[]) for name, tools in ALLOWED.items()}
+        live = fleet_summary(peers)
+        self.assertTrue(live['in_sync'])
+        self.assertEqual([live[k] for k in ('available', 'registered', 'enabled')], [len(REGISTRY)] * 3)
+        peer = peers['file_metadata']
+        peer['available'][0] = peer['host_enabled'][0] = 'other'
+        self.assertFalse(fleet_summary(peers)['in_sync'])
+        peers['file_metadata'] = dict(error='offline', host_enabled=[])
+        self.assertFalse(fleet_summary(peers)['in_sync'])
+
+    def test_private_metadata_bindings(self):
+        for tool, effect in [('inventory_suffixes', 'read'), ('preserve_metadata', 'preview'),
+                             ('verify_metadata_record', 'read')]:
+            policy = REGISTRY['metadata', tool]
+            self.assertTrue(policy.private)
+            self.assertEqual(policy.effect, effect)
+            self.assertEqual(policy.retryable, effect == 'read')
+        task = Task(id='check', server='file_metadata', tool='verify_metadata_record',
+                    arguments=dict(source='a.png', record='proof.metadata.json'))
+        self.assertEqual(prepare(task)[2], ['a.png', 'proof.metadata.json'])
+        task.arguments['record'] = '../proof.metadata.json'
+        with self.assertRaises(Rejected):
+            prepare(task)
+        task.arguments['record'] = {'$file': 'save', 'path': 'proof.metadata.json'}
+        with self.assertRaisesRegex(Rejected, 'mixed_input_roots'):
+            prepare(task)
+        task.arguments['source'] = {'$file': 'image', 'path': 'a.png'}
+        with self.assertRaisesRegex(Rejected, 'unverified_file'):
+            prepare(task, {'image': {'files': ['a.png']}, 'save': {'files': []}})
+        self.assertEqual(prepare(task)[1:], (['image', 'save'], [], True))
+
     def test_closed_operations_and_names(self):
         with self.assertRaisesRegex(Rejected, 'unapproved_tool'):
             prepare(Task(id='x', server='orchestrator', tool='run_workflow'))
@@ -108,6 +142,32 @@ class Jobs(IsolatedAsyncioTestCase):
 
     async def finish(self):
         await asyncio.gather(*list(engine._active))
+
+    async def test_dispatch_every_registered_pair(self):
+        # Exercise the workflow and host dispatch paths without invoking real peer writes.
+        seen = []
+        info = NS(protocol_version='p', server_info=NS(version='1'))
+        desc = NS(input_schema=dict(type='object', properties={}), output_schema=None)
+
+        def session(server):
+            async def call(tool, args):
+                seen.append((server, tool))
+                return NS(structured_content={'status': 'ok'}, is_error=False)
+            return NS(call_tool=call)
+
+        clients = {s: (session(s), dict.fromkeys(names, desc), info) for s, names in ALLOWED.items()}
+        pairs = sorted(REGISTRY)
+        flow = Workflow(steps=[Task(id=f't{i}', server=public(s), tool=t)
+                               for i, (s, t) in enumerate(pairs)])
+        job = state_root()
+        roots = dict(state=job, source=self.src, output=self.dst)
+        host = Host(clients, roots, {}, job / 'receipts')
+        compiled = compile_steps(clients, flow)
+        handlers = {task.id: engine.binding(task, job, self.dst) for task in flow.steps}
+        report = await host.run(manifest(host, compiled), handlers)
+        self.assertEqual(seen, pairs)
+        self.assertEqual(report, {t.id: 'verified' for t in flow.steps})
+        host.verify()
 
     async def test_approval_lock_output_and_private_results(self):
         job_id, token = await self.plan()
