@@ -88,4 +88,24 @@ Record the unchanged gate, result, date and commit in `evidence`. See [the goal]
 
 ## Resume notes
 
-(none)
+The operator verified the seven peer trees. Use the original wave for
+the required gates. Keep the candidates pinned to that evidence. For
+the separate release replay, ORCHESTRATOR_REPOS points to clean detached
+copies of the published revisions in step 14. REPOS_ROOT is the original
+wave location. Its main references still identify the seed bases.
+Use the commits for legacy fixtures, not the current working files.
+Never change a checkout. Check that each release tree has the exact
+peer code, approved plans and revisions. Reject dirty or substituted
+copies. Provide a documented way to run all three live checks against
+these revisions after the temporary wave is gone. Preserve all checks
+on the original wave when it is selected.
+
+A mixed installation confirmed that the GPX addition matches the
+write_kml fixture. The WebP roles staged and final match the handoff.
+The old discovery roster rejects the additions. With the new archive
+policy, the original catalog and discovery tests failed on the old
+counts, seed roster and inactive route fixture. The other ten focused
+gates passed. Test both 126 original and 134 current routes. Preserve
+the original stale and disabled fixtures. Keep that refusal for
+unknown changes. Use the reviewed delta and compare every policy and
+both schemas. Keep old queries and legacy snapshots separate.
