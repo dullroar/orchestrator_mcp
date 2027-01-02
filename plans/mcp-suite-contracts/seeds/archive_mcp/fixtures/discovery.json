@@ -1,0 +1,188 @@
+{
+  "protocol": "2025-11-25",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "contract_version": {
+        "type": "integer",
+        "const": 1,
+        "default": null
+      },
+      "tool": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "default": null
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 20
+      },
+      "cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "default": null
+      },
+      "allow_appdata_write": {
+        "default": false,
+        "type": "boolean"
+      },
+      "allow_hydration": {
+        "default": false,
+        "type": "boolean"
+      },
+      "include_hidden": {
+        "default": false,
+        "type": "boolean"
+      },
+      "input_root": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "output_root": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "request": {
+    "contract_version": 1,
+    "tool": "capabilities",
+    "limit": 20
+  },
+  "response": {
+    "contract_version": 1,
+    "server": "archive",
+    "status": "ok",
+    "operations": [
+      {
+        "tool": "capabilities",
+        "action": "discover",
+        "subject": "archive.capabilities",
+        "meaning": "support",
+        "inputs": [],
+        "outputs": [],
+        "schema_digest": "8d185b900aba0855c3261706698624457271c251647b65b33d6a3c345633f308",
+        "options": [
+          {
+            "field": "contract_version",
+            "type": "integer",
+            "required": false
+          },
+          {
+            "field": "tool",
+            "type": "string",
+            "required": false
+          },
+          {
+            "field": "limit",
+            "type": "integer",
+            "required": false
+          },
+          {
+            "field": "cursor",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "units": {},
+        "continuation": {
+          "field": "cursor",
+          "type": "string",
+          "next": "next_cursor",
+          "terminal": null,
+          "query": "same_selection"
+        },
+        "approval": "none",
+        "availability": "unknown",
+        "reason": "not_probed",
+        "effect": "read",
+        "private": false,
+        "probe": null,
+        "proofs": [
+          "native_status"
+        ],
+        "limits": {
+          "request_bytes": 524288,
+          "timeout_seconds": 600
+        },
+        "native_only": null,
+        "details": {}
+      }
+    ],
+    "next_cursor": null,
+    "warnings": []
+  },
+  "stale_request": {
+    "contract_version": 1,
+    "tool": "capabilities",
+    "limit": 20,
+    "cursor": "invalid"
+  },
+  "stale_response": {
+    "contract_version": 1,
+    "server": "archive",
+    "status": "error",
+    "operations": [],
+    "next_cursor": null,
+    "warnings": [
+      "stale_cursor"
+    ]
+  },
+  "pagination": {
+    "request": {
+      "contract_version": 1,
+      "limit": 1
+    },
+    "order": [
+      "cache_extraction_plan",
+      "capabilities",
+      "compare_archives",
+      "convert_archive",
+      "create_zip",
+      "extract",
+      "index_blogger_page",
+      "inspect_archive",
+      "inspect_manifest",
+      "inventory",
+      "list_archive_formats",
+      "list_members",
+      "list_roots",
+      "plan_extraction",
+      "run_extraction_job",
+      "verify_extraction",
+      "verify_files"
+    ],
+    "terminal": null,
+    "expired": {
+      "contract_version": 1,
+      "server": "archive",
+      "status": "error",
+      "operations": [],
+      "next_cursor": null,
+      "warnings": [
+        "stale_cursor"
+      ]
+    }
+  }
+}
