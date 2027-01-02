@@ -1,6 +1,6 @@
 ---
 id: 11-verify-children
-status: pending
+status: done
 depends_on: [07b-selection, 10-host-seed]
 requirements: [S1, S2, S3, S4, S5, S6]
 touches:
@@ -8,9 +8,9 @@ touches:
 lane: peer-wave
 agent: operator
 gate: python3 "$RALPH_REPO/lib/fanout.py" verify --plan-dir plans/mcp-suite-contracts --wave peers
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2027-01-02T04:30:02Z"
+evidence: gate passed 2027-01-02 at tree 25e1a4867c76 (operator step, driver-verified)
 ---
 
 # Verify the operator-run peer wave
