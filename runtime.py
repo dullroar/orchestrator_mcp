@@ -6,7 +6,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 from typing import Annotated, Any
 
 REPOS = Path(os.environ.get('ORCHESTRATOR_REPOS', Path(__file__).resolve().parent.parent))
@@ -48,13 +48,31 @@ Key = Annotated[str, Field(pattern=r'^[a-f0-9]{64}$')]
 
 
 class Task(BaseModel):
-    model_config = ConfigDict(extra='forbid', strict=True)
+    model_config = ConfigDict(extra='forbid', strict=True, json_schema_extra={
+        'not': {'required': ['request', 'arguments']},
+        'if': {'required': ['request']}, 'then': {'properties': {'request': {'type': 'object'}}},
+    })
     id: Name
     server: Name
     tool: Name
     arguments: dict[str, Any] = Field(default_factory=dict)
+    request: dict[str, Any] | None = None
     depends: list[Name] = Field(default_factory=list, max_length=500)
     retries: int = Field(default=0, ge=0, le=2)
+
+    @model_validator(mode='after')
+    def one_syntax(self):
+        # Older no-argument steps omit both fields.
+        if 'request' in self.model_fields_set and (self.request is None or 'arguments' in self.model_fields_set):
+            raise ValueError('choose_one_syntax')
+        return self
+
+    @model_serializer(mode='wrap')
+    def serialize(self, handler):
+        # Preserve the exact legacy template, approval and receipt identities.
+        data = handler(self)
+        data.pop('request' if self.request is None else 'arguments', None)
+        return data
 
 
 class Workflow(BaseModel):

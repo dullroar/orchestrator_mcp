@@ -172,9 +172,10 @@ async def resume_workflow(job_id: Key, token: Key) -> dict[str, Any]:
 
 
 @tool
-async def workflow_status(job_id: Key, result_step: Name | None = None) -> dict[str, Any]:
-    """Get progress and errors. Opt in to one verified private result and its output paths by step ID."""
-    return status(job_id, result_step)
+async def workflow_status(job_id: Key, result_step: Name | None = None,
+                          contract_version: Literal[1] | None = None) -> dict[str, Any]:
+    """Request v1 for bounded summaries. Set result_step only to read a private result."""
+    return await asyncio.to_thread(status, job_id, result_step, contract_version)
 
 
 @tool
