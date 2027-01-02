@@ -7,7 +7,8 @@ import stat
 from contextlib import ExitStack
 from pathlib import Path
 
-from bindings import attach_roots, compile_workflow, describe, manifest, prepare
+from bindings import (METADATA_SCANS, attach_roots, compile_workflow, describe, directory_files,
+                      directory_scan, manifest, prepare)
 from runtime import (REGISTRY, Host, Workflow, artifact, connect,
                      exclusive, folder, fs, identity, internal, plain, public, read, require,
                      safe_error, separate, state_root, write)
@@ -147,7 +148,27 @@ def check_evidence(area, op, args, view, value, refs, outputs, approved):
                     files[args['destination']].sha256, 'changed')
 
 
-def binding(task, job, area, tasks=None):
+def check_directory(host, step, request, refs, result=None):
+    """A prior step or the peer itself can change membership after preflight."""
+    root = host.roots['source']
+    expected = [ref for ref in refs if ref.root == 'source']
+    selected = directory_files(root, step, request)
+    names = sorted(ref.path for ref in expected)
+    require([path.relative_to(root).as_posix() for path in selected] == names, 'inputs_changed')
+    if result is None:
+        # Host.run has already verified the input digests before dispatch.
+        return
+    if step.server == 'vips':
+        require([item.get('input_path') for item in result['results']] == names, 'selection_mismatch')
+    elif step.tool == 'export_metadata_csv':
+        require(result['file_count'] == len(names), 'selection_mismatch')
+    else:
+        require([item['path'] for item in result['files']] == names, 'selection_mismatch')
+    for ref in expected:
+        ref.verify(host.roots)
+
+
+def binding(task, job, area, tasks=None, request=None):
     async def invoke(host, step, refs):
         if (job / 'cancel').exists():
             host.cancel()
@@ -163,6 +184,9 @@ def binding(task, job, area, tasks=None):
             op = operation(owner, step.tool)
             seen = cursor_history(task, tasks, job, op)
             failure.unlink(missing_ok=True)
+        scan = typed and request is not None and directory_scan(step.server, step.tool, op['inputs'])
+        if scan:
+            await asyncio.to_thread(check_directory, host, step, request, refs)
         write(job / 'status', dict(status='running', step=step.id))
         if not REGISTRY[step.server, step.tool].retryable:
             check_intent(job, host.receipts)
@@ -192,10 +216,12 @@ def binding(task, job, area, tasks=None):
             outputs.extend(await asyncio.to_thread(collect, host, area, step.id))
         if typed:
             try:
+                if scan:
+                    await asyncio.to_thread(check_directory, host, step, request, refs, value)
                 preview = task.arguments.get('expected_preview')
                 approved = previous[preview['$result']]['result'] if preview else None
                 check_evidence(area, op, args, view, value, refs, outputs[1:], approved)
-            except ValueError:
+            except (OSError, ValueError):
                 if step.role != 'read':
                     host.cancel()
                 write(failure, dict(view, status='error', errors=['verification_failed']))
@@ -248,7 +274,14 @@ async def prepare_host(job, clients, flow, src, dst):
             grant = await host.call(step.server, 'list_roots')
             require(any(host.roots['output'].is_relative_to(Path(p)) for p in grant['input_roots']),
                     'handoff_not_granted')
-    checked = await asyncio.to_thread(manifest, host, compiled, flow)
+    if any(t.request is not None and internal(t.server) == 'metadata' and t.tool in METADATA_SCANS
+           for t in flow.steps):
+        # Named read-only trees are excluded from default scans. The peer
+        # reports their aliases but does not disclose which paths they cover.
+        caps = await host.call('metadata', 'capabilities')
+        require(caps.get('input_roots') == ['default'], 'unbound_metadata_aliases')
+    checked = await asyncio.to_thread(manifest, host, compiled, flow,
+                                      vips_limit=grants['limits'].get('vips', 32))
     await asyncio.to_thread(host.plan, checked)
     return host, checked, compiled, tasks
 
@@ -289,7 +322,7 @@ async def run(job, plan, mode):
             return dict(status='verified', steps=host.status())
         if (job / 'cancel').exists():
             return dict(status='cancelled')
-        handlers = {t.id: binding(t, job, area, tasks) for t in tasks.values()}
+        handlers = {t.id: binding(tasks[t.id], job, area, tasks, t.request) for t in flow.steps}
         report = await host.run(checked, handlers)
         if 'failed' in report.values() or 'blocked' in report.values():
             if any(row.get('error') == 'StopRequested' for row in host.receipts.values()):
