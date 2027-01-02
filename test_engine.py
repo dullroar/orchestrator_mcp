@@ -11,7 +11,7 @@ from unittest.mock import patch
 import engine
 from bindings import compile_steps, expand, manifest, prepare
 from runtime import (ALLOWED, REGISTRY, Host, Rejected, Task, Workflow, fleet_summary, public,
-                     safe_error, state_root, write)
+                     read, safe_error, state_root, write)
 
 
 def operation(**args):
@@ -19,6 +19,22 @@ def operation(**args):
 
 
 class Validation(TestCase):
+    def test_status_replacement_uses_host_without_replaying_on_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            status = Path(tmp) / 'status'
+            with patch.object(Host, 'replace_state', side_effect=os.replace, create=True) as replace:
+                write(status, dict(status='running'))
+                replace.assert_called_once()
+                self.assertEqual(replace.call_args.args[1], status)
+            with patch.object(Host, 'replace_state', side_effect=PermissionError, create=True) as blocked:
+                with self.assertRaises(PermissionError):
+                    write(status, dict(status='verified'))
+                blocked.assert_called_once()
+                self.assertEqual(read(status), dict(status='running'))
+            with patch('runtime.Host', object):
+                write(status, dict(status='cancelled'))
+                self.assertEqual(read(status), dict(status='cancelled'))
+
     def test_fleet_requires_exact_names(self):
         peers = {public(name): dict(available=sorted(tools), host_enabled=sorted(tools),
                                     server_missing=[], unclassified=[]) for name, tools in ALLOWED.items()}

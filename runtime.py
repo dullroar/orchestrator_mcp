@@ -107,7 +107,10 @@ def write(path, obj):
         stream.write(data)
         stream.flush()
         os.fsync(stream.fileno())
-    os.replace(stream.name, path)
+    # Use the same bounded rename as the receipt writer. Historical
+    # release checkouts predate the helper and retain their original rename.
+    replace = getattr(Host, 'replace_state', os.replace)
+    replace(stream.name, path)
 
 
 @contextmanager

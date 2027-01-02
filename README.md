@@ -28,6 +28,11 @@ intersection). `in_sync` requires the exact same names on the same peers.
 Check each peer's `error`, `server_missing` and `unclassified` before using
 `describe_tool`. A match does not guarantee codec support or access to a file.
 
+On Windows a status poll can briefly hold a file open. With the current
+Archive host, the coordinator and host retry only the local state file
+rename. They wait up to 315 ms in total. Persistent errors stop the update.
+They never repeat a tool call to resolve a file sharing error.
+
 The host loads the archive registry at startup and launches peers for
 discovery. After a registry update, restart the orchestrator when jobs
 have stopped. Restart changed direct servers and refresh the client's
