@@ -1,6 +1,6 @@
 ---
 id: 02-vocabulary
-status: pending
+status: done
 depends_on: [01-catalog]
 requirements: [S1, S2, S3, S4]
 touches:
@@ -11,9 +11,9 @@ touches:
 lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_contract
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC | e64cd1b75370ecb6c185ccc23520ffac957174b5 | python3 -m unittest -v test_suite_contract | exit 0, 14 tests, 0 skips"
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T00:48:57Z"
+evidence: gate passed 2027-01-02 at tree cd11ec68c10c (driver-verified)
 ---
 
 # Define one vocabulary without losing native meaning
