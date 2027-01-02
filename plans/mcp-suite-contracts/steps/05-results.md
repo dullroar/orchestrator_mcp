@@ -1,6 +1,6 @@
 ---
 id: 05-results
-status: pending
+status: done
 depends_on: [02-vocabulary]
 requirements: [S4, S5]
 touches:
@@ -10,9 +10,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_results
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC at 018d6f77532f127aae9aeb4788e62e1bcb3d59a8. python3 -m unittest -v test_suite_results ran 16 tests with exit 0 and no skips. See S4 and S5 evidence."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:12:36Z"
+evidence: gate passed 2027-01-02 at tree 6cc8032209d1 (driver-verified)
 ---
 
 # Keep errors and evidence when projecting native results
