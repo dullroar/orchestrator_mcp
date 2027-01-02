@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dullroar/archive_mcp
-          ref: 71280ab917a5de7d5d024c3a3b3ad1dc79f025b0
+          ref: 1d3b7d2e4aae7dc3020be787361209c0c935915b
           path: archive_mcp
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
