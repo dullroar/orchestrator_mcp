@@ -1,6 +1,6 @@
 ---
 id: 13-webp-roundtrip
-status: pending
+status: done
 depends_on: [12-live-contracts]
 requirements: [S4, S5, S6]
 touches:
@@ -13,9 +13,9 @@ lane: peer-wave
 agent: codex
 gate: python3 suite_webp.py verify --wave peers
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC, 72fd2554d03b916b5b4b70bb2428ab47745b320d, python3 suite_webp.py verify --wave peers, exit 0, 15 tests, 7 verified scopes, 23 holds, no skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T05:19:47Z"
+evidence: gate passed 2027-01-02 at tree 0e3340ba7623 (driver-verified)
 ---
 
 # Exercise the WebP proof end to end
