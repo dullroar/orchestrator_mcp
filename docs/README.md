@@ -10,3 +10,4 @@ Edit this index by hand. Add one line each time you add a file.
 | [ralph-looper.md](./ralph-looper.md) | How agents run a plan with the `ralph-looper` tool. |
 | [routing.md](./routing.md) | Which executor does which kind of work. |
 | [shortcuts.md](./shortcuts.md) | How to record and report deliberate shortcuts. |
+| [suite-contracts.md](./suite-contracts.md) | Discover the eight servers, migrate a workflow, check compatibility and roll back. |

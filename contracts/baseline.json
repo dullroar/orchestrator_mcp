@@ -1,0 +1,5821 @@
+{
+  "operations": [
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "cursor": null,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "output_root": null,
+          "routes": false,
+          "selected": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "cursor": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "output_root": "string|null",
+          "routes": "boolean",
+          "selected": "array[string]|null"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 86400
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "61105cf6063ab049e0debb196e9ebffb11179ee8e27da69b29fbc4cce85f1bd4",
+      "server": "archive",
+      "tool": "cache_extraction_plan",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "752438dea7f565922193498185c2bf32bb6e3ed937737409be371cd6f3b5a842",
+      "server": "archive",
+      "tool": "capabilities",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "limit": 50,
+          "loose[].root": "default",
+          "output_root": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "limit": "integer",
+          "loose": "array[object]",
+          "loose[].id": "string",
+          "loose[].path": "string",
+          "loose[].root": "string",
+          "output_root": "string|null",
+          "start": "integer"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path",
+          "loose",
+          "loose[].id",
+          "loose[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "1cb01f862487cd3d5bd0b5a356f92c337fad334b6240776960b2b75d0678ba5b",
+      "server": "archive",
+      "tool": "compare_archives",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "item.root": "default",
+          "limit": 100,
+          "output_root": null,
+          "start": 0,
+          "token": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "item": "object",
+          "item.id": "string",
+          "item.path": "string",
+          "item.root": "string",
+          "limit": "integer",
+          "output_root": "string|null",
+          "start": "integer",
+          "to": "string",
+          "token": "string|null"
+        },
+        "required": [
+          "destination",
+          "item",
+          "item.id",
+          "item.path",
+          "to"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f9260f23d460a9b1cfda1f4a7b830d455795e47a59183229aadfabf8dff907f1",
+      "server": "archive",
+      "tool": "convert_archive",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "method": "deflate",
+          "output_root": null,
+          "token": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].member": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "method": "string",
+          "output_root": "string|null",
+          "token": "string|null"
+        },
+        "required": [
+          "destination",
+          "items",
+          "items[].id",
+          "items[].member",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "a80ade91065e780e2859e2b2ba942534e01a6255b9c08d50e11f879e447678b3",
+      "server": "archive",
+      "tool": "create_zip",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "limit": 100,
+          "output_root": null,
+          "recover_album_periods": false,
+          "recover_album_spaces": false,
+          "routes": false,
+          "selected": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "limit": "integer",
+          "output_root": "string|null",
+          "recover_album_periods": "boolean",
+          "recover_album_spaces": "boolean",
+          "routes": "boolean",
+          "selected": "array[string]|null",
+          "token": "string"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path",
+          "token"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 86400
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "54f285a0a41c6ea742ab7ded1b5f6947b3783b0b32845ff4ff23357390654f85",
+      "server": "archive",
+      "tool": "extract",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "anchors": null,
+          "include_hidden": false,
+          "input_root": null,
+          "item.root": "default",
+          "limit": 50,
+          "output_root": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "anchors": "array[object]|null",
+          "anchors[].body_fingerprint": "string",
+          "anchors[].id": "string",
+          "anchors[].media_fingerprint": "string",
+          "anchors[].permalink": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "item": "object",
+          "item.id": "string",
+          "item.path": "string",
+          "item.root": "string",
+          "limit": "integer",
+          "output_root": "string|null",
+          "start": "integer"
+        },
+        "required": [
+          "anchors[].body_fingerprint",
+          "anchors[].id",
+          "anchors[].media_fingerprint",
+          "anchors[].permalink",
+          "item",
+          "item.id",
+          "item.path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "7e393876b783948324ea0f0d0d6df3c3f168b929b22a9497ecdb5af1cf04506a",
+      "server": "archive",
+      "tool": "index_blogger_page",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "item.root": "default",
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "item": "object",
+          "item.id": "string",
+          "item.path": "string",
+          "item.root": "string",
+          "output_root": "string|null"
+        },
+        "required": [
+          "item",
+          "item.id",
+          "item.path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "193dc9c986c126dc10cadd2aeead74579b412ad4f7ad1c3be74fbd9f52aa956a",
+      "server": "archive",
+      "tool": "inspect_archive",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "hashes": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "output_root": null,
+          "previous": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "hashes": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "output_root": "string|null",
+          "previous": "object|null",
+          "start": "integer"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8be6871cb613e4c5edcec0a6eb506dbe68ea12cf6f7cd1bde989b358df26789d",
+      "server": "archive",
+      "tool": "inspect_manifest",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "after": "",
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "directory": "",
+          "include_hidden": false,
+          "input_root": null,
+          "limit": 100,
+          "output_root": null,
+          "root": "default"
+        },
+        "paths": {
+          "after": "string",
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "directory": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "limit": "integer",
+          "output_root": "string|null",
+          "root": "string"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "54846bcd95b675fc28b94dbfe0b63ee92a23a2acf5200a03ddd5e5b3343a7f19",
+      "server": "archive",
+      "tool": "inventory",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "752438dea7f565922193498185c2bf32bb6e3ed937737409be371cd6f3b5a842",
+      "server": "archive",
+      "tool": "list_archive_formats",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "inventory_digest": null,
+          "items[].root": "default",
+          "limit": 50,
+          "mode": "list",
+          "output_root": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "inventory_digest": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "limit": "integer",
+          "mode": "string",
+          "output_root": "string|null",
+          "start": "integer"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "4a27dc7bc7613bbaf1ffab036e79e40a12afd48c10ad81182e6cc3c3f203fa36",
+      "server": "archive",
+      "tool": "list_members",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "archive",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "limit": 50,
+          "output_root": null,
+          "recover_album_periods": false,
+          "recover_album_spaces": false,
+          "routes": false,
+          "selected": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "limit": "integer",
+          "output_root": "string|null",
+          "recover_album_periods": "boolean",
+          "recover_album_spaces": "boolean",
+          "routes": "boolean",
+          "selected": "array[string]|null",
+          "start": "integer"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "893a5aff45ff7ba58d6eb6743c4e0e8e3e0f28a3f19c3c5dff002e44a9aa74d2",
+      "server": "archive",
+      "tool": "plan_extraction",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "batch_size": 50000,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "output_root": null,
+          "routes": false,
+          "selected": null
+        },
+        "paths": {
+          "action": "string",
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "batch_size": "integer",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "output_root": "string|null",
+          "plan_id": "string",
+          "routes": "boolean",
+          "selected": "array[string]|null",
+          "token": "string"
+        },
+        "required": [
+          "action",
+          "items",
+          "items[].id",
+          "items[].path",
+          "plan_id",
+          "token"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 86400
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "5f24a9fe3f4da9fa5e06049c36150f66fdcc6baf8956630e3ba0ebfe081faf84",
+      "server": "archive",
+      "tool": "run_extraction_job",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "output_root": null,
+          "recover_album_periods": false,
+          "recover_album_spaces": false,
+          "routes": false,
+          "selected": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "output_root": "string|null",
+          "recover_album_periods": "boolean",
+          "recover_album_spaces": "boolean",
+          "routes": "boolean",
+          "selected": "array[string]|null",
+          "token": "string"
+        },
+        "required": [
+          "items",
+          "items[].id",
+          "items[].path",
+          "token"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "05766df3a760f33136144c2bbc1e41935b2c7c993fd0dcf77e0400e8c9555d25",
+      "server": "archive",
+      "tool": "verify_extraction",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "items[].root": "default",
+          "limit": 300,
+          "output_root": null,
+          "start": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "items": "array[object]",
+          "items[].expected_sha256": "string",
+          "items[].expected_size": "integer",
+          "items[].id": "string",
+          "items[].path": "string",
+          "items[].root": "string",
+          "limit": "integer",
+          "output_root": "string|null",
+          "start": "integer"
+        },
+        "required": [
+          "items",
+          "items[].expected_sha256",
+          "items[].expected_size",
+          "items[].id",
+          "items[].path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 21600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f0d656cd962755bf901bed628ba4c841de9ae4e436b52e4ff0fd1ab5a426ab40",
+      "server": "archive",
+      "tool": "verify_files",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "subtitles": "string",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output",
+          "subtitles"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "87d4c4a7a82ad803b1c2f42ba605d1dab2454d85d3c2a4b2f739f5ee2188e2ef",
+      "server": "ffmpeg",
+      "tool": "burn_subtitles",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "profile": "mp4_share",
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "profile": "string",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "50c4432752cf9a239deddd5fa1c227ecd654a29b08f89fe32018f8ec36329334",
+      "server": "ffmpeg",
+      "tool": "compress_video",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "profile": "flac_lossless"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "profile": "string"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "4da49ebdb5e7701ac91140907df78348ae881eb95a3a5b18ce8d594f091c6efb",
+      "server": "ffmpeg",
+      "tool": "convert_audio",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "profile": "mp4_playback",
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "profile": "string",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "f59fe897435eb7e3890d50e2e066906af6ef6a204f3401f2076f9140cff48892",
+      "server": "ffmpeg",
+      "tool": "convert_video",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "columns": 3,
+          "rows": 2,
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "columns": "integer",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "rows": "integer",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "b496575f471403af184a564e51c15b673082b1e83b03b367167d8ce3a7c32c14",
+      "server": "ffmpeg",
+      "tool": "create_contact_sheet",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "duration_seconds": null,
+          "height": 160,
+          "start_seconds": 0,
+          "width": 640
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "duration_seconds": "number|null",
+          "height": "integer",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "start_seconds": "number",
+          "width": "integer"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "37d1235f645df804b9a48ab88c9d1bf2442e83e5cc81ffbb0491d9e94d03fb60",
+      "server": "ffmpeg",
+      "tool": "create_waveform",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "duration_seconds": null,
+          "profile": "flac_lossless",
+          "start_seconds": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "duration_seconds": "number|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "profile": "string",
+          "start_seconds": "number"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "8f24ca5b41b620988d5a6ba07f545ef8ca1b31fcbc987b6d2474ffce8279134d",
+      "server": "ffmpeg",
+      "tool": "extract_audio",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "subtitle_index": "integer"
+        },
+        "required": [
+          "input",
+          "output",
+          "subtitle_index"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "e5ad6a47677ed318697140854236af9f07660b435f28d69d6cf312238ec3ef81",
+      "server": "ffmpeg",
+      "tool": "extract_subtitles",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "timestamp_seconds": "number",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output",
+          "timestamp_seconds"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "b17a1800f3353492c7ef9e000a80682044a7db5dd80a325f26a309924e064e24",
+      "server": "ffmpeg",
+      "tool": "generate_thumbnail",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "mode": "normalize"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input": "array[string]",
+          "input_root": "string",
+          "mode": "string",
+          "output": "string",
+          "output_root": "string"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "5e72ba269a0a6a6a85dd68fb21e8a91e861d430717776810908a744dd31335ea",
+      "server": "ffmpeg",
+      "tool": "join_clips",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "282e249d6ce509897f818af438423d561752c6df9f73e27cca9e2c9efa043ccb",
+      "server": "ffmpeg",
+      "tool": "list_media_formats",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "282e249d6ce509897f818af438423d561752c6df9f73e27cca9e2c9efa043ccb",
+      "server": "ffmpeg",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "preset": "speech"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "preset": "string"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "c92e0f6233d9970cf59429d633cd8ee0f81b63315161000d26d6e8e48339b9df",
+      "server": "ffmpeg",
+      "tool": "normalize_audio",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output_root": "string"
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "376196fdbeb6a78108d6a94448d58e7782f18f01ae4bc46cd4cf20c008832669",
+      "server": "ffmpeg",
+      "tool": "probe",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "profile": "mp4_copy",
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "profile": "string",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "93d40320dc61475f8a8a4931d20a62fdc56f02af922e898aeb1b42167b11c575",
+      "server": "ffmpeg",
+      "tool": "remux_video",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "height": 720,
+          "mode": "fit",
+          "video_index": null,
+          "width": 1280
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "height": "integer",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "mode": "string",
+          "output": "string",
+          "output_root": "string",
+          "video_index": "integer|null",
+          "width": "integer"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "ee127a01065e1a792b0772f699dd7542f2225e5a2d8389a223930fb72eebb72f",
+      "server": "ffmpeg",
+      "tool": "resize_video",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "turn": "string",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "input",
+          "output",
+          "turn"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "71f844362f64174c8db5f0a56e408cdc4cdf4394098142b683e51c430b12a2d4",
+      "server": "ffmpeg",
+      "tool": "rotate_video",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "mode": "split"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "mode": "string",
+          "output": "string",
+          "output_root": "string"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "63732546c9ca61de92886f1f06fe4a314216f9684c2ccc4a1aeb8b7afc84c207",
+      "server": "ffmpeg",
+      "tool": "split_audio_channels",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "video_index": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "end_seconds": "number",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string",
+          "start_seconds": "number",
+          "video_index": "integer|null"
+        },
+        "required": [
+          "end_seconds",
+          "input",
+          "output",
+          "start_seconds"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "3b36d961d9eeebf6f9f9b9cf3b2a91d7106fdf08bd89539a75f779aec4bec834",
+      "server": "ffmpeg",
+      "tool": "trim_media",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "audio_index": null,
+          "edges": "both"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "audio_index": "integer|null",
+          "edges": "string",
+          "include_hidden": "boolean",
+          "input": "string",
+          "input_root": "string",
+          "output": "string",
+          "output_root": "string"
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "e4597110e53256b09c9f0a81107b2af986094c66f3c3b320ab71d5553498a728",
+      "server": "ffmpeg",
+      "tool": "trim_silence",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true,
+          "records[].expected_preview": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "records": "array[object]",
+          "records[].destination": "string",
+          "records[].expected_preview": "string|null",
+          "records[].operations": "array[object]",
+          "records[].operations[].field": "string",
+          "records[].operations[].op": "string",
+          "records[].operations[].value": "string",
+          "records[].source": "string"
+        },
+        "required": [
+          "records",
+          "records[].destination",
+          "records[].operations",
+          "records[].operations[].field",
+          "records[].operations[].op",
+          "records[].operations[].value",
+          "records[].source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "e86270a1323a90048edcc352308fb70a285e48c33be553d9f8977b30a281a078",
+      "server": "file_metadata",
+      "tool": "apply_metadata_manifest",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "cursor": null,
+          "depth": 0,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "page_size": 100
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "cursor": "string|null",
+          "depth": "integer",
+          "directory": "string",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "page_size": "integer"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "27ed7f75344e3f06b4e03c71b092e983aff63cd0905f2cc30988bbc9c8a72f09",
+      "server": "file_metadata",
+      "tool": "audit_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "depth": 0,
+          "fields": null,
+          "include_hidden": false,
+          "include_values": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "depth": "integer",
+          "directory": "string",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "include_values": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "5a62f730942cf96491324fc4d4947b485decdca9fe3b57bd1fd8b3782b111df2",
+      "server": "file_metadata",
+      "tool": "audit_sensitive_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "1fce1475430102f059b6e227f8f43b9006eaca03f454181d9c4b3a295e69c3a9",
+      "server": "file_metadata",
+      "tool": "capabilities",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "left": "string",
+          "output_root": "string|null",
+          "right": "string"
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "9f3d0772d1374a41d93ba39fdbcae078f90418c1f72320ce9255885d63fb662b",
+      "server": "file_metadata",
+      "tool": "compare_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "limit": 4,
+          "offset": 0,
+          "output_root": null,
+          "pairs[].left.root_id": "default",
+          "pairs[].right.root_id": "default"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "limit": "integer",
+          "offset": "integer",
+          "output_root": "string|null",
+          "pairs": "array[object]",
+          "pairs[].left": "object",
+          "pairs[].left.path": "string",
+          "pairs[].left.root_id": "string",
+          "pairs[].left.source_id": "string",
+          "pairs[].right": "object",
+          "pairs[].right.path": "string",
+          "pairs[].right.root_id": "string",
+          "pairs[].right.source_id": "string"
+        },
+        "required": [
+          "pairs",
+          "pairs[].left",
+          "pairs[].left.path",
+          "pairs[].left.source_id",
+          "pairs[].right",
+          "pairs[].right.path",
+          "pairs[].right.source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "451c302ba7ef6e67665944af8f870f1404444e56d1bcf4c83597879635b93e5c",
+      "server": "file_metadata",
+      "tool": "compare_photo_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_destination_sha256": null,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "overwrite": "reject",
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "donor": "string",
+          "expected_destination_sha256": "string|null",
+          "expected_preview": "string|null",
+          "fields": "array[string]",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "overwrite": "string",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "destination",
+          "donor",
+          "fields",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "85154b36b10163ab060613e080cd6ea9789856bf3e71e38a18a7551298795de7",
+      "server": "file_metadata",
+      "tool": "copy_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "depth": 0,
+          "expected_preview": null,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "depth": "integer",
+          "destination": "string",
+          "directory": "string",
+          "expected_preview": "string|null",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean"
+        },
+        "required": [
+          "destination",
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "d949ddcd3ff8deb14707d73c9a12e046bfefc6a25029ced657c958e3a37c658c",
+      "server": "file_metadata",
+      "tool": "export_metadata_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "depth": 0,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "depth": "integer",
+          "directory": "string",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "92727427fb743f5502b7c1f581437c9afc2918eae5ba2d08a42b3888cccf27b5",
+      "server": "file_metadata",
+      "tool": "find_inconsistent_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "depth": 0,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "depth": "integer",
+          "directory": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "13cdc833549d77cd9e3e27dec4ccd5b2b22f34072d1aafbf6231b4ee874a787d",
+      "server": "file_metadata",
+      "tool": "find_missing_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "path": "string"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "940176b2b0dd2e49b1aab7a16133f72c05351d7736ab2fda12f01903dcc7a555",
+      "server": "file_metadata",
+      "tool": "inspect_container",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "blame_end_line": null,
+          "blame_start_line": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "root_id": "default"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "blame_end_line": "integer|null",
+          "blame_start_line": "integer|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "path": "string",
+          "root_id": "string"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "481c48b094e338856d64211f86a7e4696fdd1a5f33744eedc6f435aeb389fb55",
+      "server": "file_metadata",
+      "tool": "inspect_file",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "depth": 0,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "depth": "integer",
+          "directory": "string",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "0f9426fccf916c35355ca5167d0738d03fb17bad6b9d52ed05e01fab34e82ad5",
+      "server": "file_metadata",
+      "tool": "inventory_document_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "directory": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "b676436909e5398d082d66dcca657ac0c827eb3bba5ae4e822ce2fd41dcf0293",
+      "server": "file_metadata",
+      "tool": "inventory_suffixes",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "destination": null,
+          "expected_preview": null,
+          "explorer": false,
+          "include_hidden": false,
+          "input_root": null,
+          "limit": 20,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string|null",
+          "directory": "string",
+          "expected_preview": "string|null",
+          "explorer": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "limit": "integer",
+          "output_root": "string|null",
+          "preview": "boolean"
+        },
+        "required": [
+          "directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "e7d368e04e17a153759fe2768be2e8cd922a89b2814ba8717f7e4af88b680aae",
+      "server": "file_metadata",
+      "tool": "largest_files",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "1fce1475430102f059b6e227f8f43b9006eaca03f454181d9c4b3a295e69c3a9",
+      "server": "file_metadata",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true,
+          "source_offset": null,
+          "target_timezone": "UTC"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string",
+          "source_offset": "string|null",
+          "target_timezone": "string"
+        },
+        "required": [
+          "destination",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f4d41aeffcb3aae591cd1a44bb3dcf2b4ad13dd6684b75adc5222ce87a5be213",
+      "server": "file_metadata",
+      "tool": "normalize_metadata_dates",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "destination",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "67ab9442e83467aa054662e1ec0df9b87fce1bd99f20b9216facc6b18c4719de",
+      "server": "file_metadata",
+      "tool": "preserve_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "limit": 50,
+          "output_root": null,
+          "sql": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "limit": "integer",
+          "output_root": "string|null",
+          "path": "string",
+          "sql": "string|null"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "0458ac717e8a939435c3d14814bf05f8329a17dd35d88d099165e067f94fe6b8",
+      "server": "file_metadata",
+      "tool": "query_sqlite",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "limit": 10,
+          "offset": 0,
+          "output_root": null,
+          "records[].root_id": "default",
+          "records[].selection": null,
+          "records[].selection.favorite": null,
+          "records[].selection.picked": null,
+          "records[].selection.sequence": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "limit": "integer",
+          "offset": "integer",
+          "output_root": "string|null",
+          "records": "array[object]",
+          "records[].path": "string",
+          "records[].root_id": "string",
+          "records[].selection": "object|null",
+          "records[].selection.favorite": "boolean|null",
+          "records[].selection.origin": "string",
+          "records[].selection.picked": "boolean|null",
+          "records[].selection.sequence": "integer|null",
+          "records[].selection.sha256": "string",
+          "records[].source_id": "string"
+        },
+        "required": [
+          "records",
+          "records[].path",
+          "records[].selection.origin",
+          "records[].selection.sha256",
+          "records[].source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "e0dae80457a705ed4939a6e3731e58dde530cf34abb0cd70fc78fcf4d493bd41",
+      "server": "file_metadata",
+      "tool": "read_burst_manifest",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "include_place": false,
+          "input_root": null,
+          "output_root": null,
+          "records[].root_id": "default"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "include_place": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "records": "array[object]",
+          "records[].path": "string",
+          "records[].root_id": "string",
+          "records[].source_id": "string"
+        },
+        "required": [
+          "records",
+          "records[].path",
+          "records[].source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "de113489724a14c325fe2051082aa0ac620c9546f222e404c75c7082d8bdd483",
+      "server": "file_metadata",
+      "tool": "read_date_manifest",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "source_format": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "path": "string",
+          "source_format": "string|null"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "62938f00993d33609fbd8cf6483deeb8fd7b5f79c26a63ae65495f1ab580e15d",
+      "server": "file_metadata",
+      "tool": "read_document_attributes",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "fields": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "root_id": "default"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "fields": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "path": "string",
+          "root_id": "string"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "fce4502fc16abce1a7a85fde6fc064185e658b914eb349f2ddcf7616da01df93",
+      "server": "file_metadata",
+      "tool": "read_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "candidates[].camera_id": null,
+          "candidates[].root_id": "default",
+          "candidates[].stale_position": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "radius_m": 750,
+          "references[].camera_id": null,
+          "references[].root_id": "default",
+          "references[].stale_position": false,
+          "window_seconds": 300
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "candidates": "array[object]",
+          "candidates[].camera_id": "string|null",
+          "candidates[].path": "string",
+          "candidates[].root_id": "string",
+          "candidates[].source_id": "string",
+          "candidates[].stale_position": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "radius_m": "integer",
+          "references": "array[object]",
+          "references[].camera_id": "string|null",
+          "references[].path": "string",
+          "references[].root_id": "string",
+          "references[].source_id": "string",
+          "references[].stale_position": "boolean",
+          "window_seconds": "integer"
+        },
+        "required": [
+          "candidates",
+          "candidates[].path",
+          "candidates[].source_id",
+          "references",
+          "references[].path",
+          "references[].source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "cbb5608f8dda17bf8c03017d2e92662d191f442c29ed747214467636ec132fa9",
+      "server": "file_metadata",
+      "tool": "search_landmarks",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "author": "string",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "author",
+          "destination",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "5a71777a25ca89c4721057fcb98f14a296ba61a9caf95837d8d88a58dba7aee4",
+      "server": "file_metadata",
+      "tool": "set_author",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "copyright": "string",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "copyright",
+          "destination",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "cfcc1994f84f8dd09a7181285b330ad459f064baff6d76c0cb5eb0ab6c7513e9",
+      "server": "file_metadata",
+      "tool": "set_copyright",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "description": "string",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "description",
+          "destination",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "98d84cf8e7f9b69b69bf4173181a87bf8985e8832fe2bbfbcc8698ca8e3be86a",
+      "server": "file_metadata",
+      "tool": "set_description",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "altitude": null,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "altitude": "number|null",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "latitude": "number",
+          "longitude": "number",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "destination",
+          "latitude",
+          "longitude",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "94db17ea0a4035ab84d878f52f8f0a6db9ff16524264eddf65bfc718b4cbb886",
+      "server": "file_metadata",
+      "tool": "set_gps",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "profile": "string",
+          "source": "string"
+        },
+        "required": [
+          "destination",
+          "profile",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8cbce5d4a9ec854efae7663bf90ad9068fbd6bd2e0d72383a5c4797d89484d70",
+      "server": "file_metadata",
+      "tool": "strip_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "record": "string",
+          "source": "string"
+        },
+        "required": [
+          "record",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "9857d3f6e447b6cf0c426421fc2096db8111b87d6a977793fa5f349eafaf0679",
+      "server": "file_metadata",
+      "tool": "verify_metadata_record",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {
+          "result": "string"
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "schema_digest": "58f3d9881706deb1cb2bc393d92c701f55cee7df2d9b18ef4b2e621625d5aa5d",
+      "server": "file_metadata",
+      "tool": "version",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "expected_preview": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "preview": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "destination": "string",
+          "expected_preview": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "operations": "array[object]",
+          "operations[].field": "string",
+          "operations[].op": "string",
+          "operations[].value": "string",
+          "output_root": "string|null",
+          "preview": "boolean",
+          "source": "string"
+        },
+        "required": [
+          "destination",
+          "operations",
+          "operations[].field",
+          "operations[].op",
+          "operations[].value",
+          "source"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "7fbb8f26546c95846200554269bf08f17e51ba79c5d0413ccacaeaac8c5e4bfd",
+      "server": "file_metadata",
+      "tool": "write_metadata",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "object_kind",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f3fa9697cb73fd9569dea5c1e548fa82ccc86a1baa87e329ef2afb9419fa863b",
+      "server": "gpx",
+      "tool": "aggregate_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "track",
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_root": "string|null",
+          "path_a": "string",
+          "path_b": "string"
+        },
+        "required": [
+          "path_a",
+          "path_b"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "9751d2ffaa1267b061f70dfe647b0c6a3efff56f2cd3cd453130aec11fa99659",
+      "server": "gpx",
+      "tool": "compare_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "track",
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8967079e2cc7be0dd3827256eb96ce0f54dfab9b8f606da23d36845f537ccdfc",
+      "server": "gpx",
+      "tool": "export_elevation_profile",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "lap_length": 1.0,
+          "lap_unit": "km",
+          "object_kind": "track",
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "lap_length": "number",
+          "lap_unit": "string",
+          "object_kind": "string",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "7dd02cb6e5d1298f96f5026050c3aa42b50b4f6666203e6f0c980598b1797c0b",
+      "server": "gpx",
+      "tool": "export_laps_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "m",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "track",
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "a5f9949f9c99116a6457ab53f7ce9ff49228d9ebf8013f11e79977f904408dcf",
+      "server": "gpx",
+      "tool": "export_points_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "track",
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8967079e2cc7be0dd3827256eb96ce0f54dfab9b8f606da23d36845f537ccdfc",
+      "server": "gpx",
+      "tool": "export_segment_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "both",
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "bd7b409f85b0d33ed8939797dc1d770e8f081b8d373a7cc9fdead5ed26cf793b",
+      "server": "gpx",
+      "tool": "export_summary_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "elevation_unit": "m",
+          "include_elevation": true,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null,
+          "overwrite": false,
+          "skip_failed": false
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "elevation_unit": "string",
+          "include_elevation": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_path": "string",
+          "output_root": "string|null",
+          "overwrite": "boolean",
+          "paths": "array[string]",
+          "skip_failed": "boolean"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8b42091375bc0a0b279cf91716fd0a3af65b22892d36a385d5b3d02009acb218",
+      "server": "gpx",
+      "tool": "export_waypoints_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "afb2d5843c819be27e26d79c504a1542b06ed027461df33ac02b5666100b00d0",
+      "server": "gpx",
+      "tool": "inspect_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "gpx",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "elevation_unit": "m",
+          "include_hidden": false,
+          "input_root": null,
+          "object_kind": "both",
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "elevation_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "object_kind": "string",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "24b5b6ce1c288cec003b0189a51017b0c86f7df798aad9597f80ea26fc8eff27",
+      "server": "gpx",
+      "tool": "summarize_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "distance_unit": "km",
+          "include_hidden": false,
+          "input_root": null,
+          "max_gap_s": 600.0,
+          "max_speed_mps": 15.0,
+          "moving_threshold_mps": 0.5,
+          "object_kind": "both",
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "distance_unit": "string",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "max_gap_s": "number",
+          "max_speed_mps": "number",
+          "moving_threshold_mps": "number",
+          "object_kind": "string",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "7d6194ad364312f8ccf0bafdec675cdbf59d1a8733c920f749e8e4a1414711de",
+      "server": "gpx",
+      "tool": "summarize_timing",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "afb2d5843c819be27e26d79c504a1542b06ed027461df33ac02b5666100b00d0",
+      "server": "gpx",
+      "tool": "validate_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_path": "string",
+          "output_root": "string|null",
+          "paths": "array[string]"
+        },
+        "required": [
+          "output_path",
+          "paths"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "c830d57f688c9a416e6af45158e886705da326024586672f51c9bd084a741f42",
+      "server": "gpx",
+      "tool": "write_gpx",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "mbox",
+      "tool": "capabilities",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "index": "integer",
+          "input_root": "string|null",
+          "output_path": "string",
+          "output_root": "string|null",
+          "path": "string",
+          "source_id": "string"
+        },
+        "required": [
+          "index",
+          "output_path",
+          "path",
+          "source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "09f42e41767a8efeaa987cba186037c2538a9fc33d470374d79022ead3e8aff6",
+      "server": "mbox",
+      "tool": "export_attachment",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "offset": "integer",
+          "output_path": "string",
+          "output_root": "string|null",
+          "path": "string",
+          "source_id": "string"
+        },
+        "required": [
+          "offset",
+          "output_path",
+          "path",
+          "source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "1603d3b946f64b251204cad8ce66942a3c657196b08de43c0ce40876562c440b",
+      "server": "mbox",
+      "tool": "export_eml",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "cursor": null,
+          "include_hidden": false,
+          "input_root": null,
+          "max_messages": 10000,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "cursor": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "max_messages": "integer",
+          "output_path": "string",
+          "output_root": "string|null",
+          "path": "string"
+        },
+        "required": [
+          "output_path",
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "8750a90353ed87194e4b227d138d7e82b671429d883a513897c14c85ae22baa7",
+      "server": "mbox",
+      "tool": "export_metadata_csv",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "as_of": null,
+          "compare_label": null,
+          "identities_path": null,
+          "include_hidden": false,
+          "include_mime": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "as_of": "string|null",
+          "compare_label": "string|null",
+          "identities_path": "string|null",
+          "include_hidden": "boolean",
+          "include_mime": "boolean",
+          "input_root": "string|null",
+          "output_path": "string",
+          "output_root": "string|null",
+          "path": "string"
+        },
+        "required": [
+          "output_path",
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": 86400
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "15e8dc8ffe44db35b78e2fe985044a130166732376790ffd88775dfd72bd8c73",
+      "server": "mbox",
+      "tool": "export_review_index",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "include_hidden": false,
+          "input_root": null,
+          "output_root": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_root": "string|null",
+          "path": "string"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "c7c59e18b78c3f48d5fc626a7977708a28a348b72662a75b000a69056d90b525",
+      "server": "mbox",
+      "tool": "inspect_eml",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "cursor": null,
+          "include_hidden": false,
+          "input_root": null,
+          "max_messages": 10000,
+          "output_root": null,
+          "top_n": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "cursor": "string|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "max_messages": "integer",
+          "output_root": "string|null",
+          "path": "string",
+          "top_n": "integer"
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "e5a2b9a30e626fc9b6766218ad02b347defa6b3fc564d506aad69b100d155be7",
+      "server": "mbox",
+      "tool": "inspect_mbox",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "mbox",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "job_id": "string"
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f01b7acd2fd1edbadf055e35a3e5889245ddb936c3260d3aec68deb66ba1ce56",
+      "server": "orchestrator",
+      "tool": "cancel_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "server": "string",
+          "tool": "string"
+        },
+        "required": [
+          "server",
+          "tool"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "7ba132d4e1bfc0cebdc0a0ac5bd47fbb8385eaefecb9381819a419e6d84222fa",
+      "server": "orchestrator",
+      "tool": "describe_tool",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "orchestrator",
+      "tool": "discover_servers",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "offset": 0,
+          "workflow_id": null
+        },
+        "paths": {
+          "offset": "integer",
+          "workflow_id": "string|null"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "db90b8e79bd50fd0bd285679616b701f7a63870e87ce98f71f3dc375f1f94549",
+      "server": "orchestrator",
+      "tool": "list_workflows",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "parameters": null,
+          "workflow": null,
+          "workflow.steps[].retries": 0,
+          "workflow_id": null
+        },
+        "paths": {
+          "output_root": "string",
+          "parameters": "object|null",
+          "source_root": "string",
+          "workflow": "object|null",
+          "workflow.steps": "array[object]",
+          "workflow.steps[].arguments": "object",
+          "workflow.steps[].depends": "array[string]",
+          "workflow.steps[].id": "string",
+          "workflow.steps[].retries": "integer",
+          "workflow.steps[].server": "string",
+          "workflow.steps[].tool": "string",
+          "workflow_id": "string|null"
+        },
+        "required": [
+          "output_root",
+          "source_root",
+          "workflow.steps",
+          "workflow.steps[].id",
+          "workflow.steps[].server",
+          "workflow.steps[].tool"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "463c6ea895f1e58c08683629d2205acd3c3e298e9021e65e589a85e8a1a64a75",
+      "server": "orchestrator",
+      "tool": "plan_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "job_id": "string",
+          "token": "string"
+        },
+        "required": [
+          "job_id",
+          "token"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "9b4b114de7a851e4abb99219753fae4c443256fddaa6944f9d8ffe077874158d",
+      "server": "orchestrator",
+      "tool": "resume_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "job_id": "string",
+          "token": "string"
+        },
+        "required": [
+          "job_id",
+          "token"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "9b4b114de7a851e4abb99219753fae4c443256fddaa6944f9d8ffe077874158d",
+      "server": "orchestrator",
+      "tool": "run_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "parameters": null,
+          "workflow.steps[].retries": 0
+        },
+        "paths": {
+          "name": "string",
+          "parameters": "object|null",
+          "workflow": "object",
+          "workflow.steps": "array[object]",
+          "workflow.steps[].arguments": "object",
+          "workflow.steps[].depends": "array[string]",
+          "workflow.steps[].id": "string",
+          "workflow.steps[].retries": "integer",
+          "workflow.steps[].server": "string",
+          "workflow.steps[].tool": "string"
+        },
+        "required": [
+          "name",
+          "workflow",
+          "workflow.steps",
+          "workflow.steps[].id",
+          "workflow.steps[].server",
+          "workflow.steps[].tool"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "369e04a1310c298b82e0b81385a12b65feab70b88662af038da41512263dd555",
+      "server": "orchestrator",
+      "tool": "save_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "parameters": null,
+          "workflow": null,
+          "workflow.steps[].retries": 0,
+          "workflow_id": null
+        },
+        "paths": {
+          "parameters": "object|null",
+          "workflow": "object|null",
+          "workflow.steps": "array[object]",
+          "workflow.steps[].arguments": "object",
+          "workflow.steps[].depends": "array[string]",
+          "workflow.steps[].id": "string",
+          "workflow.steps[].retries": "integer",
+          "workflow.steps[].server": "string",
+          "workflow.steps[].tool": "string",
+          "workflow_id": "string|null"
+        },
+        "required": [
+          "workflow.steps",
+          "workflow.steps[].id",
+          "workflow.steps[].server",
+          "workflow.steps[].tool"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "00300e0b0eac9ef394c28d5a71bf5cd377049282db138be31ab445207603758b",
+      "server": "orchestrator",
+      "tool": "validate_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "job_id": "string"
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f01b7acd2fd1edbadf055e35a3e5889245ddb936c3260d3aec68deb66ba1ce56",
+      "server": "orchestrator",
+      "tool": "verify_workflow",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "result_step": null
+        },
+        "paths": {
+          "job_id": "string",
+          "result_step": "string|null"
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": false,
+        "timeout_seconds": null
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "f3641d7409511043ef3a4cc00f050b165d0632f4edc3c51c5191a5830ced8982",
+      "server": "orchestrator",
+      "tool": "workflow_status",
+      "version": "1.0.0"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "archive_only": false
+        },
+        "paths": {
+          "archive_only": "boolean"
+        },
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {
+          "result": "string"
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "schema_digest": "c23c1456e27f6cd899a0772809177f2a290b76c93831b6a0508797286285f24c",
+      "server": "pandoc",
+      "tool": "list_pandoc_formats",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+      "server": "pandoc",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_appdata_write": false,
+          "allow_hydration": false,
+          "extra_args": null,
+          "include_hidden": false,
+          "input_root": null,
+          "output_file": null,
+          "output_root": null,
+          "source_format": null,
+          "source_is_file": true
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "extra_args": "array[string]|null",
+          "include_hidden": "boolean",
+          "input_root": "string|null",
+          "output_file": "string|null",
+          "output_root": "string|null",
+          "source": "string",
+          "source_format": "string|null",
+          "source_is_file": "boolean",
+          "to": "string"
+        },
+        "required": [
+          "source",
+          "to"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 3600
+      },
+      "result": {
+        "declared": true,
+        "defaults": {},
+        "paths": {
+          "result": "string"
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "schema_digest": "04ba9a776c350c75ac852df89e5fda6241b800e0c53803e559b9dd31429feebf",
+      "server": "pandoc",
+      "tool": "pandoc_convert",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0,
+          "preset": "scan_lighten"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "preset": "string"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "31a24825512f22e0cbe6f02769e6a565c80ebe44e3c33f78f021d13380ba9a8e",
+      "server": "vips",
+      "tool": "adjust_tone",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "f3e221d55518180578d383b7d68cf277178e7455da3b79c559cb3b360571c787",
+      "server": "vips",
+      "tool": "capabilities",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "limit": 2,
+          "offset": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string",
+          "limit": "integer",
+          "offset": "integer",
+          "output_root": "string",
+          "pairs": "array[object]",
+          "pairs[].left": "object",
+          "pairs[].left.path": "string",
+          "pairs[].left.source_id": "string",
+          "pairs[].right": "object",
+          "pairs[].right.path": "string",
+          "pairs[].right.source_id": "string"
+        },
+        "required": [
+          "pairs",
+          "pairs[].left",
+          "pairs[].left.path",
+          "pairs[].left.source_id",
+          "pairs[].right",
+          "pairs[].right.path",
+          "pairs[].right.source_id"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "6207699df7110beeb4073b149e14f7f3b8e04a12c17bcb559a59c68c62695145",
+      "server": "vips",
+      "tool": "compare_renderings",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "anchor": "se",
+          "inset": 0,
+          "opacity_percent": 100,
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "anchor": "string",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "inset": "integer",
+          "opacity_percent": "integer",
+          "output_file": "string",
+          "output_root": "string",
+          "overlay_path": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file",
+          "overlay_path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "ad7e401232149925eabe07d3aaa776a09a93623dba99053c4b256b1392a37024",
+      "server": "vips",
+      "tool": "compose_overlay",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0,
+          "profile": "use_srgb"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "profile": "string"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "7660e1795440f363e41cb1cd6787629a9cbbcffea8d2c080f2a167bd2fed7f05",
+      "server": "vips",
+      "tool": "convert_color_profile",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "background": null,
+          "page_index": 0,
+          "profile": "preserve",
+          "webp_mode": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "background": "string|array[integer]|null",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_format": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "profile": "string",
+          "webp_mode": "string|null"
+        },
+        "required": [
+          "input_path",
+          "output_file",
+          "output_format"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "0ca8aa6374697e3f5eb1ffac9b46c85af82594e0ce701f32fdefef3f63fafaeb",
+      "server": "vips",
+      "tool": "convert_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "background": "white",
+          "columns": 4,
+          "order": "path",
+          "spacing": 4,
+          "tile_height": 256,
+          "tile_ids": null,
+          "tile_width": 256
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "background": "string|array[integer]",
+          "columns": "integer",
+          "include_hidden": "boolean",
+          "input_paths": "array[string|null]",
+          "input_root": "string",
+          "order": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "spacing": "integer",
+          "tile_height": "integer",
+          "tile_ids": "array[integer|null]|null",
+          "tile_width": "integer"
+        },
+        "required": [
+          "input_paths",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "a0a35a8ac3b7b4dc29219a13f61dc712c92b3525e160474520b40b912bb69e86",
+      "server": "vips",
+      "tool": "create_contact_sheet",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "height": "integer",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "left": "integer",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "top": "integer",
+          "width": "integer"
+        },
+        "required": [
+          "height",
+          "input_path",
+          "left",
+          "output_file",
+          "top",
+          "width"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "bdce329fb5940e89ad8b3462c6ff59b59824ad626ee6a6f350ad680c028a5123",
+      "server": "vips",
+      "tool": "crop_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0,
+          "preset": "median3"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "preset": "string"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "c18270cdd22c221c4a10f7f5b4e5a8cd6f564255147690051ae0a63d57f23da0",
+      "server": "vips",
+      "tool": "denoise_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file",
+          "page_index"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "278a3eaa9da704172e06c79a54288bf99e95c7081068065e9b476e4a32089841",
+      "server": "vips",
+      "tool": "extract_page",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "background": "string|array[integer]",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "background",
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "531cd1ae46eedb168018ea5213572e34278c35183f9f25d880e4e99f0db5efd9",
+      "server": "vips",
+      "tool": "flatten_alpha",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "direction": "string",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "direction",
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "7057612c11acbf422f79aaacb6e30343d0f2c1546e02e6bf6d15dfe164274e80",
+      "server": "vips",
+      "tool": "flip_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "f3d1384d8c6febdab3289bdba5132edb541d23d763d9d498f5322e334739bcc3",
+      "server": "vips",
+      "tool": "get_info",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "bins": 16,
+          "channel": "luma",
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "bins": "integer",
+          "channel": "string",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "0135b28a5367c08b98f521a3a3af162134aa697b0830835a29f0c6d4cf21ab17",
+      "server": "vips",
+      "tool": "image_histogram",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "db86d66b05fe3fe6828ac199097c2e804c7fb2165820b0aabf3ef7b332010362",
+      "server": "vips",
+      "tool": "list_image_formats",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {},
+        "required": [],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": true,
+        "retryable": true,
+        "timeout_seconds": 600
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "9ad04a7cad998dc88f20160ecca38e814ae82095728ba7e314dd3a1f864945d0",
+      "server": "vips",
+      "tool": "list_roots",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "background": null,
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "background": "string|array[integer]|null",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_directory": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "6fcab3d8710d9bfac1bcd1700e46b81ade48836ddf77d7a4f97c2838fb5ec6d2",
+      "server": "vips",
+      "tool": "make_image_pyramid",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "threshold": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file",
+          "threshold"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "01d22166b32d0b1ea9569c66b16943fc29bb5011c9cf6910ffec4c1cc2d6ff29",
+      "server": "vips",
+      "tool": "make_mask",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "compression": "deflate",
+          "page_index": 0,
+          "pyramid": false,
+          "tile_size": 128
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "compression": "string",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "pyramid": "boolean",
+          "tile_size": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "c44839c1976be5833189c626bbb79a323d00eb5b2b0cf84b9200781fcd760ed4",
+      "server": "vips",
+      "tool": "make_tiled_tiff",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_upscale": false,
+          "background": "white",
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "allow_upscale": "boolean",
+          "background": "string|array[integer]",
+          "height": "integer",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "width": "integer"
+        },
+        "required": [
+          "height",
+          "input_path",
+          "output_file",
+          "width"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "9fcebbe818a6e3d0348df1de9d62f73325186e5a02ed7614fc3f1635d4d6e62c",
+      "server": "vips",
+      "tool": "pad_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {},
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_root": "string",
+          "operation": "string",
+          "output_file": "string",
+          "output_root": "string"
+        },
+        "required": [
+          "operation",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "c8023cc6db9b79c7bb05c21cb2c3f41f68c80b79f1af1415d356817593c02621",
+      "server": "vips",
+      "tool": "preflight_publish",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "dry_run": false,
+          "recipe.background": null,
+          "recipe.fit": null,
+          "recipe.fit.allow_upscale": false,
+          "recipe.profile": "preserve",
+          "recipe.scale_percent": null,
+          "recipe.webp_mode": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "dry_run": "boolean",
+          "include_hidden": "boolean",
+          "input_directory": "string",
+          "input_root": "string",
+          "output_directory": "string",
+          "output_root": "string",
+          "recipe": "object",
+          "recipe.background": "string|array[integer]|null",
+          "recipe.fit": "object|null",
+          "recipe.fit.allow_upscale": "boolean",
+          "recipe.fit.height": "integer",
+          "recipe.fit.width": "integer",
+          "recipe.output_format": "string",
+          "recipe.profile": "string",
+          "recipe.scale_percent": "integer|null",
+          "recipe.webp_mode": "string|null"
+        },
+        "required": [
+          "input_directory",
+          "output_directory",
+          "recipe",
+          "recipe.fit.height",
+          "recipe.fit.width",
+          "recipe.output_format"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "4fb97e651cf5b5ad489c7962eb42e39a0af18d321453caf09677f110d0d63169",
+      "server": "vips",
+      "tool": "prepare_image_batch",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "acknowledge_partial": "boolean",
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "width": "integer"
+        },
+        "required": [
+          "acknowledge_partial",
+          "input_path",
+          "output_file",
+          "width"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "a1c531ee4a381840758638a3a788e0abbcea60f1e24fac7e313a79f489c8259e",
+      "server": "vips",
+      "tool": "recover_preview",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "fit": null,
+          "fit.allow_upscale": false,
+          "page_index": 0,
+          "scale_percent": null
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "fit": "object|null",
+          "fit.allow_upscale": "boolean",
+          "fit.height": "integer",
+          "fit.width": "integer",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "scale_percent": "integer|null"
+        },
+        "required": [
+          "fit.height",
+          "fit.width",
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "b963f8dd9af84259c40b3db52cfe381f723f5f8b83f687e4ff343d667a1c9b44",
+      "server": "vips",
+      "tool": "resize_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "dry_run": true,
+          "max_input_bytes": 268435456,
+          "max_input_pixels": 160000000,
+          "start_index": 0,
+          "width": 256
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "dry_run": "boolean",
+          "include_hidden": "boolean",
+          "input_paths": "array[string]",
+          "input_root": "string",
+          "max_input_bytes": "integer",
+          "max_input_pixels": "integer",
+          "output_directory": "string",
+          "output_root": "string",
+          "start_index": "integer",
+          "width": "integer"
+        },
+        "required": [
+          "input_paths",
+          "output_directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "preview",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "c9bb183fcd27ced8ae8ad887fcda18e71acf06538d0a0a885e3d2f19b3b5bf96",
+      "server": "vips",
+      "tool": "review_images",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0,
+          "rotation": "auto"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "rotation": "integer|string"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "6aa195e9b6bcebc66aae0a9eba1c3ebf01d6b1ca570d0d90868be8cc86be4be3",
+      "server": "vips",
+      "tool": "rotate_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0,
+          "preset": "mild"
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "preset": "string"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "f99c4f8faff04d5709007343bea2049e1d3b04534c87976d70af780e1eaab52e",
+      "server": "vips",
+      "tool": "sharpen_image",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "channels": "array[string]",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_directory": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "channels",
+          "input_path",
+          "output_directory"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "a3705bd3381b5173280c1041eb8cbd70009d546dd6eae1acdcfdaa4a4b1990ba",
+      "server": "vips",
+      "tool": "split_channels",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "11f58a2f7273b13de2a33591f9d2cb1e6dc113bcc8f525bed5b0c1f90458bdd7",
+      "server": "vips",
+      "tool": "strip_icc",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "allow_upscale": false,
+          "crop": null,
+          "height": null,
+          "mode": "fit",
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "allow_upscale": "boolean",
+          "crop": "string|null",
+          "height": "integer|null",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "mode": "string",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "width": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file",
+          "width"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "e5bb23ede1f93744f7311697b55457ea3788e31a000b437c23db1d1139628546",
+      "server": "vips",
+      "tool": "thumbnail",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "background": "white",
+          "min_height": 1,
+          "min_width": 1,
+          "page_index": 0,
+          "threshold": 10
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "background": "string|array[integer]",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "min_height": "integer",
+          "min_width": "integer",
+          "output_file": "string",
+          "output_root": "string",
+          "page_index": "integer",
+          "threshold": "integer"
+        },
+        "required": [
+          "input_path",
+          "output_file"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "write",
+        "private": false,
+        "retryable": false,
+        "timeout_seconds": 7200
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "1de46db3c5aa17afc1961c0af13370548005fb70d939bdee5193fab5df4bdb37",
+      "server": "vips",
+      "tool": "trim_border",
+      "version": "2.4.1"
+    },
+    {
+      "inputs": {
+        "defaults": {
+          "page_index": 0
+        },
+        "paths": {
+          "allow_appdata_write": "boolean",
+          "allow_hydration": "boolean",
+          "include_hidden": "boolean",
+          "input_path": "string",
+          "input_root": "string",
+          "output_root": "string",
+          "page_index": "integer"
+        },
+        "required": [
+          "input_path"
+        ],
+        "type": "object"
+      },
+      "policy": {
+        "effect": "read",
+        "private": false,
+        "retryable": true,
+        "timeout_seconds": 1800
+      },
+      "result": {
+        "declared": false,
+        "type": "object"
+      },
+      "schema_digest": "808b4bc33531624a90c829a6f19634313e5d42f8215e195caf3acf6d7c304614",
+      "server": "vips",
+      "tool": "verify_decode",
+      "version": "2.4.1"
+    }
+  ],
+  "revisions": {
+    "archive": "0aa2c8645bb8bd8eb17fab0edf0e073bbf730987",
+    "ffmpeg": "527d968956040dae04447f5e036a8d2c46199844",
+    "file_metadata": "c433dea4463512379b139b8653a4522038088544",
+    "gpx": "7ab0b3ba2d9c313b03e22f8ce545bc15e2ac46a0",
+    "mbox": "46701016c52d667a896be490952e7c30db6a57f5",
+    "orchestrator": "cb32b370a1032f7d6236786ef738949dd2d8eebb",
+    "pandoc": "c707e1e4dad6faac301b99ee2fc068ce4575ed65",
+    "vips": "8100e5108494a073357c8b70eb42f7684a3bbacb"
+  }
+}

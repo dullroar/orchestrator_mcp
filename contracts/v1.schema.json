@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP suite v1",
+  "description": "Select a named definition for each boundary. Only private results and proofs allow domain extensions, in details. Native options require a qualified operation.",
+  "anyOf": [
+    {"$ref":"#/$defs/discovery_request"}, {"$ref":"#/$defs/discovery"},
+    {"$ref":"#/$defs/operation"}, {"$ref":"#/$defs/request"}, {"$ref":"#/$defs/step"},
+    {"$ref":"#/$defs/result"}, {"$ref":"#/$defs/proof"}
+  ],
+  "$defs": {
+    "version": {"type":"integer","const":1},
+    "server": {"enum":["archive","ffmpeg","file_metadata","gpx","mbox","orchestrator","pandoc","vips"]},
+    "name": {"type":"string","pattern":"^[a-z][a-z0-9_-]{0,63}$"},
+    "code": {"type":"string","pattern":"^[a-zA-Z0-9_.-]{1,128}$"},
+    "digest": {"type":"string","pattern":"^[a-f0-9]{64}$","maxLength":64},
+    "cursor": {"type":"string","minLength":1,"maxLength":4096},
+    "codes": {"type":"array","maxItems":256,"items":{"$ref":"#/$defs/code"}},
+    "details": {"type":"object","maxProperties":128},
+    "discovery_request": {
+      "type":"object","additionalProperties":false,"required":["contract_version"],
+      "properties":{
+        "contract_version":{"$ref":"#/$defs/version"}, "tool":{"$ref":"#/$defs/name"},
+        "limit":{"type":"integer","minimum":1,"maximum":100,"default":20},
+        "cursor":{"$ref":"#/$defs/cursor"}
+      }
+    },
+    "discovery": {
+      "type":"object","additionalProperties":false,
+      "required":["contract_version","server","status","operations","next_cursor","warnings"],
+      "properties":{
+        "contract_version":{"$ref":"#/$defs/version"}, "server":{"$ref":"#/$defs/server"},
+        "status":{"enum":["ok","error"]},
+        "operations":{"type":"array","maxItems":100,"items":{"$ref":"#/$defs/operation"}},
+        "next_cursor":{"oneOf":[{"$ref":"#/$defs/cursor"},{"type":"null"}]},
+        "warnings":{"$ref":"#/$defs/codes"}
+      }
+    },
+    "binding": {
+      "type":"object","additionalProperties":false,
+      "required":["role","field","kind","many","glob","required","min_count","max_resolved"],
+      "properties":{
+        "role":{"enum":["source","destination","loose","subtitles","donor","record","left","right","pairs","references","candidates","identities","overlay","staged","final"]},
+        "field":{"$ref":"#/$defs/name"},
+        "kind":{"enum":["file","directory","new_directory","file_or_new_directory","message","mailbox","document","item","expected_file","member","pair","identified_file","patch","selection","landmark"]},
+        "many":{"type":"boolean"}, "glob":{"type":"boolean"}, "required":{"type":"boolean"},
+        "min_count":{"type":"integer","minimum":0,"maximum":2},
+        "max_resolved":{"type":"integer","minimum":1,"maximum":10000},
+        "on_glob":{"enum":["existing_directory","directory"]},
+        "selector":{"const":"source_is_file"}, "redacted":{"const":true}
+      }
+    },
+    "bindings": {"type":"array","maxItems":16,"items":{"$ref":"#/$defs/binding"}},
+    "option": {
+      "type":"object","additionalProperties":false,"required":["field","type","required"],
+      "properties":{
+        "field":{"$ref":"#/$defs/name"}, "type":{"type":"string","pattern":"^[a-z|\\[\\]]{1,64}$"},
+        "required":{"type":"boolean"}
+      }
+    },
+    "page": {
+      "type":"object","additionalProperties":false,"required":["field","type","next","terminal","query"],
+      "properties":{
+        "field":{"enum":["start","offset","after","cursor","start_index"]},
+        "type":{"enum":["string","integer"]}, "next":{"enum":["next","next_offset","next_cursor","next_index"]},
+        "terminal":{"type":"null"}, "query":{"const":"same_selection"}
+      }
+    },
+    "operation": {
+      "type":"object","additionalProperties":false,
+      "required":["tool","action","subject","inputs","outputs","options","units","meaning","schema_digest",
+                  "effect","approval","availability","reason","private","probe","limits","proofs","continuation","details","native_only"],
+      "properties":{
+        "tool":{"$ref":"#/$defs/name"},
+        "action":{"enum":["discover","inspect","compare","compose","convert","apply","preview","export","verify","validate","cancel","resume"]},
+        "subject":{"type":"string","pattern":"^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$","maxLength":128},
+        "meaning":{"$ref":"#/$defs/name"},
+        "inputs":{"$ref":"#/$defs/bindings"}, "outputs":{"$ref":"#/$defs/bindings"},
+        "options":{"type":"array","maxItems":64,"items":{"$ref":"#/$defs/option"}},
+        "units":{"type":"object","maxProperties":64,"propertyNames":{"$ref":"#/$defs/code"},
+                 "additionalProperties":{"type":"string","pattern":"^[a-z_/|]{1,32}$"}},
+        "schema_digest":{"$ref":"#/$defs/digest"}, "effect":{"enum":["read","write","preview"]},
+        "approval":{"enum":["none","dry_run","preview_token","token","job_token"]},
+        "availability":{"enum":["available","unavailable","unknown"]}, "reason":{"$ref":"#/$defs/code"},
+        "private":{"type":"boolean"}, "probe":{"oneOf":[{"$ref":"#/$defs/name"},{"type":"null"}]},
+        "limits":{
+          "type":"object","additionalProperties":false,"required":["request_bytes","timeout_seconds"],
+          "properties":{"request_bytes":{"const":524288},"timeout_seconds":{"type":["integer","null"],"minimum":1}}
+        },
+        "proofs":{"$ref":"#/$defs/codes"},
+        "continuation":{"oneOf":[{"$ref":"#/$defs/page"},{"type":"null"}]},
+        "native_only":{"type":["string","null"],"minLength":1,"maxLength":256},
+        "details":{
+          "type":"object","additionalProperties":false,
+          "properties":{"order":{"const":"path"},"accepted_order":{"const":["path","given"]},
+                        "reference_option":{"const":"--reference-doc="}}
+        }
+      }
+    },
+    "path": {"type":"string","minLength":1,"maxLength":4096,
+             "pattern":"^(?![~/]|.*(?:^|/)\\.\\.(?:/|$))[^\\\\:*?\\u0000-\\u001f]+$"},
+    "file": {
+      "type":"object","additionalProperties":false,"required":["path"],
+      "properties":{"path":{"$ref":"#/$defs/path"},"$file":{"$ref":"#/$defs/name"}}
+    },
+    "directory": {
+      "type":"object","additionalProperties":false,"required":["directory"],
+      "properties":{"directory":{"$ref":"#/$defs/path"}}
+    },
+    "glob": {
+      "type":"object","additionalProperties":false,"required":["glob"],
+      "properties":{"glob":{"type":"string","maxLength":4096,
+        "pattern":"^(?![~/]|.*(?:^|/)\\.\\.(?:/|$))(?:[^/\\\\:*?\\u0000-\\u001f]+/)*[^/\\\\:\\u0000-\\u001f]*[?*][^/\\\\:\\u0000-\\u001f]*$"}}
+    },
+    "inline": {
+      "type":"object","additionalProperties":false,"required":["text"],
+      "properties":{"text":{"type":"string","maxLength":524288}}
+    },
+    "identified_file": {
+      "type":"object","additionalProperties":false,"required":["source_id","path"],
+      "properties":{"path":{"$ref":"#/$defs/path"},"source_id":{"type":"string","minLength":1,"maxLength":128},
+                    "$file":{"$ref":"#/$defs/name"}}
+    },
+    "pair": {
+      "type":"object","additionalProperties":false,"required":["left","right"],
+      "properties":{"left":{"$ref":"#/$defs/identified_file"},"right":{"$ref":"#/$defs/identified_file"}}
+    },
+    "item": {
+      "type":"object","additionalProperties":false,"required":["id","path"],
+      "properties":{"id":{"type":"string","minLength":1,"maxLength":128},"path":{"$ref":"#/$defs/path"},
+                    "$file":{"$ref":"#/$defs/name"},"member":{"$ref":"#/$defs/path"},
+                    "expected_size":{"type":"integer","minimum":0},"expected_sha256":{"$ref":"#/$defs/digest"}},
+      "dependentRequired":{"expected_size":["expected_sha256"],"expected_sha256":["expected_size"]}
+    },
+    "value": {
+      "oneOf":[{"$ref":"#/$defs/file"},{"$ref":"#/$defs/directory"},{"$ref":"#/$defs/glob"},
+               {"$ref":"#/$defs/inline"},{"$ref":"#/$defs/item"},{"$ref":"#/$defs/identified_file"},
+               {"$ref":"#/$defs/pair"},{"const":{"redacted":true}}]
+    },
+    "request": {
+      "type":"object","additionalProperties":false,"required":["contract_version"],
+      "properties":{
+        "contract_version":{"$ref":"#/$defs/version"},
+        "inputs":{"type":"object","maxProperties":16,"propertyNames":{"$ref":"#/$defs/name"},
+                  "additionalProperties":{"oneOf":[{"$ref":"#/$defs/value"},{"type":"array","maxItems":10000,"items":{"$ref":"#/$defs/value"}}]}},
+        "outputs":{"type":"object","additionalProperties":false,
+                   "properties":{"destination":{"oneOf":[{"$ref":"#/$defs/file"},{"$ref":"#/$defs/directory"}]}}},
+        "options":{"type":"object","maxProperties":64,"propertyNames":{"$ref":"#/$defs/name"}}
+      }
+    },
+    "step": {
+      "type":"object","additionalProperties":false,"required":["server","tool","id"],
+      "oneOf":[{"required":["arguments"]},{"required":["request"]}],
+      "properties":{
+        "server":{"$ref":"#/$defs/server"}, "tool":{"$ref":"#/$defs/name"}, "id":{"$ref":"#/$defs/name"},
+        "depends":{"type":"array","maxItems":500,"uniqueItems":true,"items":{"$ref":"#/$defs/name"}},
+        "retries":{"type":"integer","minimum":0,"maximum":2},
+        "arguments":{"type":"object"}, "request":{"$ref":"#/$defs/request"}
+      }
+    },
+    "proof": {
+      "type":"object","additionalProperties":false,"required":["scope","status","evidence","limits"],
+      "properties":{
+        "scope":{"$ref":"#/$defs/code"}, "status":{"enum":["verified","failed","unknown","unavailable","absent"]},
+        "evidence":{"$ref":"#/$defs/codes"}, "limits":{"$ref":"#/$defs/codes"},
+        "details":{"$ref":"#/$defs/details"}
+      },
+      "if":{"properties":{"status":{"const":"verified"}}},
+      "then":{"properties":{"evidence":{"minItems":1}}}
+    },
+    "item_result": {
+      "type":"object","additionalProperties":false,"required":["id","status","details"],
+      "properties":{
+        "id":{"type":"string","minLength":1,"maxLength":2048},
+        "status":{"enum":["ok","preview","partial","error","cancelled"]},
+        "details":{"$ref":"#/$defs/details"}, "warnings":{"$ref":"#/$defs/codes"}, "errors":{"$ref":"#/$defs/codes"}
+      }
+    },
+    "artifact": {
+      "type":"object","additionalProperties":false,"required":["id","item_id","verified"],
+      "properties":{
+        "id":{"$ref":"#/$defs/code"}, "item_id":{"type":"string","minLength":1,"maxLength":2048},
+        "verified":{"type":"boolean"}, "sha256":{"$ref":"#/$defs/digest"}
+      },
+      "if":{"properties":{"verified":{"const":true}}},"then":{"required":["sha256"]}
+    },
+    "result": {
+      "type":"object","additionalProperties":false,
+      "required":["contract_version","server","tool","status","items","artifacts","warnings","errors","next_cursor","proofs","details"],
+      "properties":{
+        "contract_version":{"$ref":"#/$defs/version"}, "server":{"$ref":"#/$defs/server"},
+        "tool":{"$ref":"#/$defs/name"}, "status":{"enum":["ok","preview","partial","error","cancelled"]},
+        "items":{"type":"array","maxItems":10000,"items":{"$ref":"#/$defs/item_result"}},
+        "artifacts":{"type":"array","maxItems":10000,"items":{"$ref":"#/$defs/artifact"}},
+        "warnings":{"$ref":"#/$defs/codes"}, "errors":{"$ref":"#/$defs/codes"},
+        "next_cursor":{"oneOf":[{"$ref":"#/$defs/cursor"},{"type":"integer","minimum":0},{"type":"null"}]},
+        "proofs":{"type":"array","maxItems":256,"items":{"$ref":"#/$defs/proof"}},
+        "details":{"$ref":"#/$defs/details"}
+      }
+    }
+  }
+}

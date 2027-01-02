@@ -1,0 +1,569 @@
+{
+  "discovery": {
+    "archive": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1,
+            "default": null
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          },
+          "allow_appdata_write": {
+            "default": false,
+            "type": "boolean"
+          },
+          "allow_hydration": {
+            "default": false,
+            "type": "boolean"
+          },
+          "include_hidden": {
+            "default": false,
+            "type": "boolean"
+          },
+          "input_root": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "output_root": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": true
+      }
+    ],
+    "ffmpeg": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "contract_version"
+        ]
+      },
+      null
+    ],
+    "file_metadata": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1,
+            "default": null
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        },
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "additionalProperties": true
+      }
+    ],
+    "gpx": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        },
+        "required": [
+          "contract_version"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": true
+      }
+    ],
+    "mbox": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1,
+            "default": null
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": true
+      }
+    ],
+    "pandoc": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        },
+        "required": [
+          "contract_version"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": true
+      }
+    ],
+    "vips": [
+      {
+        "type": "object",
+        "properties": {
+          "contract_version": {
+            "type": "integer",
+            "const": 1,
+            "default": null
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "default": null
+          }
+        },
+        "additionalProperties": false
+      },
+      null
+    ]
+  },
+  "write_kml": [
+    {
+      "properties": {
+        "allow_appdata_write": {
+          "default": false,
+          "type": "boolean"
+        },
+        "allow_hydration": {
+          "default": false,
+          "type": "boolean"
+        },
+        "include_hidden": {
+          "default": false,
+          "type": "boolean"
+        },
+        "input_root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "output_path": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "output_root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "paths": {
+          "description": "GPX file paths or file-name wildcards under the input roots.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths",
+        "output_path"
+      ],
+      "type": "object"
+    },
+    {
+      "type": "object",
+      "additionalProperties": true
+    }
+  ],
+  "handoffs": {
+    "ffmpeg": {
+      "producer": {
+        "id": "make",
+        "server": "ffmpeg",
+        "tool": "generate_thumbnail",
+        "request": {
+          "contract_version": 1,
+          "options": {
+            "timestamp_seconds": 2,
+            "video_index": 0
+          },
+          "inputs": {
+            "source": {
+              "path": "clip.mp4"
+            }
+          },
+          "outputs": {
+            "destination": {
+              "path": "frame.jpg"
+            }
+          }
+        }
+      },
+      "arguments": {
+        "timestamp_seconds": 2,
+        "video_index": 0,
+        "input": "clip.mp4",
+        "output": "frame.jpg"
+      },
+      "verified_file": "frame.jpg",
+      "consumer": {
+        "id": "check",
+        "server": "vips",
+        "tool": "get_info",
+        "request": {
+          "contract_version": 1,
+          "options": {},
+          "inputs": {
+            "source": {
+              "$file": "make",
+              "path": "frame.jpg"
+            }
+          }
+        }
+      },
+      "consumer_arguments": {
+        "input_path": "frame.jpg"
+      },
+      "consumer_schema_digest": "f3d1384d8c6febdab3289bdba5132edb541d23d763d9d498f5322e334739bcc3"
+    },
+    "gpx": {
+      "producer": {
+        "id": "make",
+        "server": "gpx",
+        "tool": "write_gpx",
+        "request": {
+          "contract_version": 1,
+          "options": {},
+          "inputs": {
+            "source": [
+              {
+                "path": "track.gpx"
+              }
+            ]
+          },
+          "outputs": {
+            "destination": {
+              "path": "copy.gpx"
+            }
+          }
+        }
+      },
+      "arguments": {
+        "paths": [
+          "track.gpx"
+        ],
+        "output_path": "copy.gpx"
+      },
+      "verified_file": "copy.gpx",
+      "consumer": {
+        "id": "check",
+        "server": "file_metadata",
+        "tool": "inspect_file",
+        "request": {
+          "contract_version": 1,
+          "options": {},
+          "inputs": {
+            "source": {
+              "$file": "make",
+              "path": "copy.gpx"
+            }
+          }
+        }
+      },
+      "consumer_arguments": {
+        "path": "copy.gpx"
+      },
+      "consumer_schema_digest": "481c48b094e338856d64211f86a7e4696fdd1a5f33744eedc6f435aeb389fb55"
+    },
+    "mbox": {
+      "producer": {
+        "id": "make",
+        "server": "mbox",
+        "tool": "export_review_index",
+        "request": {
+          "contract_version": 1,
+          "options": {},
+          "inputs": {
+            "source": {
+              "path": "box.mbox"
+            }
+          },
+          "outputs": {
+            "destination": {
+              "path": "review.sqlite"
+            }
+          }
+        }
+      },
+      "arguments": {
+        "path": "box.mbox",
+        "output_path": "review.sqlite"
+      },
+      "verified_file": "review.sqlite",
+      "consumer": {
+        "id": "check",
+        "server": "file_metadata",
+        "tool": "query_sqlite",
+        "request": {
+          "contract_version": 1,
+          "options": {
+            "sql": "SELECT count(*) AS total FROM messages"
+          },
+          "inputs": {
+            "source": {
+              "$file": "make",
+              "path": "review.sqlite"
+            }
+          }
+        }
+      },
+      "consumer_arguments": {
+        "sql": "SELECT count(*) AS total FROM messages",
+        "path": "review.sqlite"
+      },
+      "consumer_schema_digest": "0458ac717e8a939435c3d14814bf05f8329a17dd35d88d099165e067f94fe6b8"
+    },
+    "pandoc": {
+      "producer": {
+        "id": "make",
+        "server": "pandoc",
+        "tool": "pandoc_convert",
+        "request": {
+          "contract_version": 1,
+          "options": {
+            "to": "html5",
+            "extra_args": [
+              "--standalone"
+            ]
+          },
+          "inputs": {
+            "source": {
+              "path": "note.md"
+            }
+          },
+          "outputs": {
+            "destination": {
+              "path": "note.html"
+            }
+          }
+        }
+      },
+      "arguments": {
+        "to": "html5",
+        "extra_args": [
+          "--standalone"
+        ],
+        "source_is_file": true,
+        "source": "note.md",
+        "output_file": "note.html"
+      },
+      "verified_file": "note.html",
+      "consumer": {
+        "id": "check",
+        "server": "file_metadata",
+        "tool": "read_document_attributes",
+        "request": {
+          "contract_version": 1,
+          "options": {
+            "fields": [
+              "title"
+            ]
+          },
+          "inputs": {
+            "source": {
+              "$file": "make",
+              "path": "note.html"
+            }
+          }
+        }
+      },
+      "consumer_arguments": {
+        "fields": [
+          "title"
+        ],
+        "path": "note.html"
+      },
+      "consumer_schema_digest": "62938f00993d33609fbd8cf6483deeb8fd7b5f79c26a63ae65495f1ab580e15d",
+      "batch": {
+        "native": "[a.md] → Written to a.html\n[b.md] → Error: denied",
+        "status": "partial",
+        "items": [
+          {
+            "id": "0",
+            "status": "ok",
+            "details": {},
+            "warnings": [],
+            "errors": []
+          },
+          {
+            "id": "1",
+            "status": "error",
+            "details": {},
+            "warnings": [],
+            "errors": [
+              "conversion_failed"
+            ]
+          }
+        ],
+        "artifacts": []
+      }
+    }
+  }
+}

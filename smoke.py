@@ -1,4 +1,4 @@
-"""Exercise all eleven tools over stdio with synthetic files and a server restart."""
+"""Exercise discovery and all eleven workflow tools with synthetic files and a restart."""
 import asyncio
 import os
 from pathlib import Path
@@ -20,7 +20,7 @@ def check_fleet(live):
     assert live['in_sync'] and live['available'] == live['enabled'] == live['registered'] == len(REGISTRY), live
 
 
-async def smoke(base, full):
+async def smoke(base, full, *, clip=None):
     source, out = base / 'inputs', base / 'derivatives'
     source.mkdir()
     out.mkdir()
@@ -61,6 +61,15 @@ async def smoke(base, full):
             dict(id='mail', server='mbox', tool='capabilities'),
             dict(id='routes', server='gpx', tool='list_roots'),
         ])
+    if clip is not None:
+        (source / 'sample.mp4').write_bytes(clip.read_bytes())
+        steps.extend([
+            dict(id='probe', server='ffmpeg', tool='probe', arguments=dict(input='sample.mp4')),
+            dict(id='frame', server='ffmpeg', tool='generate_thumbnail', depends=['probe'],
+                 arguments=dict(input='sample.mp4', timestamp_seconds=2, output='frame.jpg')),
+            dict(id='dimensions', server='vips', tool='get_info',
+                 arguments=dict(input_path={'$file': 'frame', 'path': 'frame.jpg'})),
+        ])
     sample = dict(doc='tiny.md')
 
     async def call(name, /, **args):
@@ -79,9 +88,18 @@ async def smoke(base, full):
         raise TimeoutError('workflow_status')
 
     async with stdio_client(command) as streams, ClientSession(*streams) as client:
-        await client.initialize()
+        info = await client.initialize()
         tools = (await client.list_tools()).tools
-        assert len(tools) == 11, [t.name for t in tools]
+        from runtime import identity
+        from suite_catalog import READS, WRITES
+        from suite_contract import validate
+        names = READS | WRITES | {'capabilities'}
+        assert sorted(t.name for t in tools) == sorted(names)
+        page = await call('capabilities', contract_version=1)
+        validate('discovery', page)
+        assert page['server'] == 'orchestrator' and page['status'] == 'ok' and page['next_cursor'] is None
+        assert {op['tool']: op['schema_digest'] for op in page['operations']} == {
+            t.name: identity([t.input_schema, t.output_schema, info.protocol_version]) for t in tools}
         live = await call('discover_servers')
         print(live['enabled'], 'enabled', flush=True)
         if full:
@@ -110,6 +128,10 @@ async def smoke(base, full):
         assert report['status'] == 'verified', report
         assert (await call('verify_workflow', job_id=job_id))['status'] == 'verified'
         assert (await call('workflow_status', job_id=job_id, result_step='pack'))['file_count'] == 1
+        if clip is not None:
+            dimensions = (await call('workflow_status', job_id=job_id, result_step='dimensions'))['result']
+            assert (dimensions['width'], dimensions['height']) == (320, 180)
+            assert clip.read_bytes() == (source / 'sample.mp4').read_bytes()
         if full:
             saved = await call('workflow_status', job_id=job_id, result_step='save_record')
             verified = await call('workflow_status', job_id=job_id, result_step='verify_record')
@@ -122,7 +144,7 @@ async def smoke(base, full):
         target.write_bytes(b'changed')
         failed = await client.call_tool('verify_workflow', dict(job_id=job_id))
         assert failed.structured_content['error'] == 'changed', failed
-        print('11 tools, plan, cancellation, restart, resume, output verification and tamper rejection passed.')
+        print('Discovery, 11 workflow tools, cancellation, restart, resume and tamper rejection passed.')
 
 
 if __name__ == '__main__':

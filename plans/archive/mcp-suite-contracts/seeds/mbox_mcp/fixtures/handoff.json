@@ -1,0 +1,48 @@
+{
+  "producer": {
+    "id": "make",
+    "server": "mbox",
+    "tool": "export_review_index",
+    "request": {
+      "contract_version": 1,
+      "options": {},
+      "inputs": {
+        "source": {
+          "path": "box.mbox"
+        }
+      },
+      "outputs": {
+        "destination": {
+          "path": "review.sqlite"
+        }
+      }
+    }
+  },
+  "arguments": {
+    "path": "box.mbox",
+    "output_path": "review.sqlite"
+  },
+  "verified_file": "review.sqlite",
+  "consumer": {
+    "id": "check",
+    "server": "file_metadata",
+    "tool": "query_sqlite",
+    "request": {
+      "contract_version": 1,
+      "options": {
+        "sql": "SELECT count(*) AS total FROM messages"
+      },
+      "inputs": {
+        "source": {
+          "$file": "make",
+          "path": "review.sqlite"
+        }
+      }
+    }
+  },
+  "consumer_arguments": {
+    "sql": "SELECT count(*) AS total FROM messages",
+    "path": "review.sqlite"
+  },
+  "consumer_schema_digest": "0458ac717e8a939435c3d14814bf05f8329a17dd35d88d099165e067f94fe6b8"
+}
