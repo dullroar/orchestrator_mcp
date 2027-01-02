@@ -130,6 +130,15 @@ environment with both the orchestrator and archive requirements. Set
 each peer interpreter explicitly. Install the native backends. Keep
 the baseline commits in each local Git history.
 
+The optional seed tests in `python -m unittest -v` check the peer
+catalogs before implementation. To replay them after cleanup, use separate
+local checkouts with `main` at each peer revision in
+[baseline.json](../contracts/baseline.json). Set `REPOS_ROOT` to their
+parent, `RALPH_REPO` to the runner and `RALPH_WORK` to a new empty directory
+outside the checkouts. Keep `ORCHESTRATOR_REPOS` pointed at the installed
+peers. This test setup reads the old catalogs and tests the current host.
+It does not require the old rollout branches or change the recorded evidence.
+
 For the original wave set `REPOS_ROOT` to the checkout parent,
 `RALPH_REPO` to the runner and `RALPH_WORK` to the private wave directory.
 Run `python3 suite_live.py acceptance --wave peers`.

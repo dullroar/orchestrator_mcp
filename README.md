@@ -182,6 +182,10 @@ of [hold](docs/suite-contracts.md#webp-review).
 
 Run the [template gate](AGENTS.md#local-and-hosted-verification), then use
 the orchestrator environment for `python -m unittest -v` and `python smoke.py`.
+The restart test uses the configured Archive interpreter or its sibling
+`.venv`. The hosted job installs both projects in one environment.
+Leave `REPOS_ROOT` and `RALPH_REPO` unset for the ordinary product suite.
+These runner settings enable the [original seed checks](docs/suite-contracts.md#release-checks).
 The unit tests route every reviewed pair through simulated peer sessions.
 The smoke test exercises discovery and all eleven workflow tools against a real archive server.
 Use `python smoke.py --fleet` with seven stable checkouts to check exact

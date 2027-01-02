@@ -30,7 +30,29 @@ BASE = Path(__file__).resolve().parent
 SHA = 'a' * 64
 
 
+def archive_python():
+    # Use the same peer interpreter as production. CI installs both projects
+    # in the test interpreter and has no sibling virtual environment.
+    executable, _ = runtime.commands(runtime.REPOS, ['archive'])['archive']
+    if 'ORCHESTRATOR_ARCHIVE_PYTHON' in os.environ or executable.is_file():
+        return str(executable)
+    return sys.executable
+
+
 class Syntax(unittest.TestCase):
+    def test_archive_interpreter_selection(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ):
+            os.environ.pop('ORCHESTRATOR_ARCHIVE_PYTHON', None)
+            with patch.object(runtime, 'REPOS', Path(tmp).resolve()):
+                self.assertEqual(archive_python(), sys.executable)
+                peer, _ = runtime.commands(runtime.REPOS, ['archive'])['archive']
+                peer.parent.mkdir(parents=True)
+                peer.touch()
+                self.assertEqual(archive_python(), str(peer))
+                override = str(peer.with_name('explicit'))
+                os.environ['ORCHESTRATOR_ARCHIVE_PYTHON'] = override
+                self.assertEqual(archive_python(), override)
+
     def test_cold_import(self):
         for order in ('suite_arguments, server', 'server, suite_arguments'):
             subprocess.run([sys.executable, '-c', f'import {order}'], cwd=BASE, check=True, timeout=30)
@@ -72,7 +94,7 @@ class Wire(Workspace):
     @asynccontextmanager
     async def session(self):
         env = dict(ORCHESTRATOR_STATE=os.environ['ORCHESTRATOR_STATE'],
-                   ORCHESTRATOR_REPOS=str(runtime.REPOS), ORCHESTRATOR_ARCHIVE_PYTHON=sys.executable)
+                   ORCHESTRATOR_REPOS=str(runtime.REPOS), ORCHESTRATOR_ARCHIVE_PYTHON=archive_python())
         command = StdioServerParameters(command=sys.executable, args=[str(BASE / 'server.py')],
                                         env=env, cwd=self.base)
         async with stdio_client(command) as streams, ClientSession(*streams) as client:
