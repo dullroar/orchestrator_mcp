@@ -9,7 +9,7 @@ from mcp.server import MCPServer
 from bindings import compile_steps, describe, expand
 from engine import load, plan_job, root_for, run, servers, start, status
 from runtime import (ALLOWED, REGISTRY, Key, Name, Workflow, connect, contract, exclusive,
-                     identity, internal, public, read, require, safe_error, state_root, write)
+                     fleet_summary, identity, internal, public, read, require, safe_error, state_root, write)
 
 
 mcp = MCPServer('orchestrator', version='1.0.0', log_level='WARNING', instructions=(
@@ -46,8 +46,7 @@ async def discover_servers() -> dict[str, Any]:
             return public(name), {'error': safe_error(exc), 'host_enabled': []}
 
     peers = dict(await asyncio.gather(*(check(name) for name in ALLOWED)))
-    return dict(servers=peers, registered=len(REGISTRY),
-                enabled=sum(len(info['host_enabled']) for info in peers.values()))
+    return fleet_summary(peers)
 
 
 @tool

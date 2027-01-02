@@ -4,7 +4,7 @@ gist: "Read me when: you change test setup, CI coverage or merge evidence."
 
 # Test and CI efficiency
 
-These practices apply to this template as of mid-December 2026.
+These practices apply to the template checks and workflow server.
 
 - Profile the complete path before you remove work or claim a speedup. Separate
   local samples from hosted results and note changes in test coverage.
@@ -15,7 +15,7 @@ These practices apply to this template as of mid-December 2026.
 - Require successful evidence from the trusted workflow and named jobs for the
   current revision. Reject missing, stale, skipped or failed evidence. Recheck
   the candidate before merge. Do not reuse cached passes for a new revision.
-- Run `python3 -m unittest discover -s tests` for the complete suite. Run
+- Run `python3 -m unittest discover -s tests` for the template checks. Run
   `python3 scripts/check_context.py` and `python3 scripts/plan_preflight.py --all`
   for context and plan checks. Use `python3 scripts/secret_guard.py --tracked`
   for tracked files; the PR commit-range scan has a different input.
@@ -26,3 +26,9 @@ These practices apply to this template as of mid-December 2026.
   full suite to the gate of each step.
 - Full template history and the pinned controls library are needed for all
   smoke tests. A new repository can lack the template adoption history.
+- On 2027-01-01, the server tests in `test_engine.py` were outside `tests/`.
+  Use [the server checks](../README.md#verification) too. The hosted
+  `workflows` matrix and `context` job cover different paths. When a peer
+  adds a tool, compare the archive revision pinned in `workflows.yml` with
+  the installed registry. Test with fresh processes. Record the peer names
+  and revisions if the installed fleet and CI differ.

@@ -8,23 +8,36 @@ still accepts direct calls. No network service is required.
 | --- | ---: | --- |
 | [archive](https://github.com/dullroar/archive_mcp) | 17 | Archives, ZIP extraction and verification |
 | [ffmpeg](https://github.com/dullroar/ffmpeg_mcp) | 20 | Audio and video |
-| [file_metadata](https://github.com/dullroar/metadata_mcp) | 29 | File inspection, metadata and SQLite |
+| [file_metadata](https://github.com/dullroar/metadata_mcp) | 32 | File inspection, private metadata records and SQLite |
 | [gpx](https://github.com/dullroar/gpx_mcp) | 14 | Tracks, routes and waypoints |
 | [mbox](https://github.com/dullroar/mbox_mcp) | 8 | Mailboxes, attachments and review indexes |
 | [pandoc](https://github.com/dullroar/pandoc_mcp) | 3 | Document conversion |
 | [vips](https://github.com/dullroar/vips_mcp) | 32 | Image processing |
 
 The [shared registry](https://github.com/dullroar/archive_mcp/blob/main/tool_policy.py)
-defines 123 policies. A live server must also advertise the operation.
-New names stay disabled until reviewed. A missing peer does not disable
-workflows that use other servers.
+defines 126 policies at the revision below. Each key includes the server
+and the tool. The eleven workflow tools are separate. A missing peer does
+not disable workflows that use other servers.
+
+Call `discover_servers` after setup or an upgrade. Compare `available`
+(live names), `registered` (reviewed policies) and `enabled` (their
+intersection). `in_sync` requires the exact same names on the same peers.
+Check each peer's `error`, `server_missing` and `unclassified` before using
+`describe_tool`. A match does not guarantee codec support or access to a file.
+
+The host loads the archive registry at startup and launches peers for
+discovery. After a registry update, restart the orchestrator when jobs
+have stopped. Restart changed direct servers and refresh the client's
+tool list separately. If a tool is still unclassified, review its policy in
+`archive_mcp/tool_policy.py` before enabling it. A version or total alone
+can hide a stale process.
 
 ## Install
 
 Use Python 3.12 through 3.14. Clone this repository and
 [archive_mcp](https://github.com/dullroar/archive_mcp) as siblings.
 Archive supplies the host, policy registry, local path checks and transport.
-Use archive revision `b02e31894d275f761e89f9ec30e341dacae6ea86` or a compatible successor.
+Use archive revision `71280ab917a5de7d5d024c3a3b3ad1dc79f025b0` or a compatible successor.
 Install each required peer in its own checkout with its native dependencies.
 
 ```sh
@@ -103,6 +116,32 @@ inputs and settings. It cannot authenticate a person. Poll `workflow_status`
 with `job_id`. Set `result_step` to `dimensions` to see the verified result.
 Use `verify_workflow` with the same job ID for an independent readback.
 
+## Verify a private metadata record
+
+For a workflow that already produced `small.png` in step `small`, append
+these steps. Check the format and the scope of the private record before
+approving the job. The record can contain sensitive data.
+
+```json
+[
+  {"id":"review_record","server":"file_metadata","tool":"preserve_metadata",
+   "arguments":{"source":{"$file":"small","path":"small.png"},"destination":"small.metadata.json"}},
+  {"id":"save_record","server":"file_metadata","tool":"preserve_metadata",
+   "arguments":{"source":{"$file":"small","path":"small.png"},"destination":"small.metadata.json",
+                "preview":false,"expected_preview":{"$result":"review_record"}}},
+  {"id":"verify_record","server":"file_metadata","tool":"verify_metadata_record",
+   "arguments":{"source":{"$file":"small","path":"small.png"},
+                "record":{"$file":"save_record","path":"small.metadata.json"}}}
+]
+```
+
+Both inputs to the last step come from verified job files. For an existing
+source and record under the source root, use two relative paths instead.
+Read the private result with `workflow_status` and check `verified`, coverage,
+exclusions and source identity. This checks the record against that PNG.
+It cannot prove that a conversion retained the original's embedded tags.
+In particular, a pixel-checked WebP still needs a sidecar and stays a derivative.
+
 ## Workflow rules
 
 - List 1–500 steps in dependency order. Each step names a registered server
@@ -136,9 +175,12 @@ Use `verify_workflow` with the same job ID for an independent readback.
 
 Run the [template gate](AGENTS.md#local-and-hosted-verification), then use
 the orchestrator environment for `python -m unittest -v` and `python smoke.py`.
+The unit tests route every reviewed pair through simulated peer sessions.
 The smoke test exercises all eleven tools against a real archive server.
-Use `python smoke.py --fleet` to check all seven local peers, including
-document, image and metadata handoffs. Tests use temporary synthetic files.
+Use `python smoke.py --fleet` with seven stable checkouts to check exact
+tool names and run real document, image, suffix and private record handoffs.
+The test uses temporary synthetic files. It fails if a peer changes during
+the job. The hosted workflow tests the pinned registry and archive server.
 
 ## License
 
