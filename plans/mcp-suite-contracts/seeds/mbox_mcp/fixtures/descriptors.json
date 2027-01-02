@@ -1,0 +1,450 @@
+{
+  "capabilities": {
+    "tool": "capabilities",
+    "action": "discover",
+    "subject": "mail.capabilities",
+    "meaning": "support",
+    "inputs": [],
+    "outputs": [],
+    "schema_digest": "87ae336551c7b2413f5853b5a7d4608faa971171abaa2dd0c97a8d0a922710e7",
+    "options": [
+      {
+        "field": "contract_version",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "tool",
+        "type": "string",
+        "required": false
+      },
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "cursor",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "cursor",
+      "type": "string",
+      "next": "next_cursor",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": false,
+    "probe": null,
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "export_attachment": {
+    "tool": "export_attachment",
+    "action": "export",
+    "subject": "mail.attachment",
+    "meaning": "attachment_file",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "output_path",
+        "kind": "file",
+        "required": true
+      }
+    ],
+    "schema_digest": "09f42e41767a8efeaa987cba186037c2538a9fc33d470374d79022ead3e8aff6",
+    "options": [
+      {
+        "field": "index",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "field": "source_id",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "units": {
+      "index": "part_index"
+    },
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 3600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "export_eml": {
+    "tool": "export_eml",
+    "action": "export",
+    "subject": "mail.message",
+    "meaning": "stored_message",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "mailbox",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "output_path",
+        "kind": "file",
+        "required": true
+      }
+    ],
+    "schema_digest": "1603d3b946f64b251204cad8ce66942a3c657196b08de43c0ce40876562c440b",
+    "options": [
+      {
+        "field": "offset",
+        "type": "integer",
+        "required": true
+      },
+      {
+        "field": "source_id",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "units": {
+      "offset": "bytes"
+    },
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 3600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "export_metadata_csv": {
+    "tool": "export_metadata_csv",
+    "action": "export",
+    "subject": "mailbox.metadata_csv",
+    "meaning": "header_csv_page",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "mailbox",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "output_path",
+        "kind": "file",
+        "required": true
+      }
+    ],
+    "schema_digest": "8750a90353ed87194e4b227d138d7e82b671429d883a513897c14c85ae22baa7",
+    "options": [
+      {
+        "field": "cursor",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "max_messages",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "cursor",
+      "type": "string",
+      "next": "next_cursor",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 3600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "export_review_index": {
+    "tool": "export_review_index",
+    "action": "export",
+    "subject": "mailbox.index",
+    "meaning": "sqlite_snapshot",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "mailbox",
+        "required": true
+      },
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "identities",
+        "field": "identities_path",
+        "kind": "file",
+        "required": false
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "output_path",
+        "kind": "file",
+        "required": true
+      }
+    ],
+    "schema_digest": "15e8dc8ffe44db35b78e2fe985044a130166732376790ffd88775dfd72bd8c73",
+    "options": [
+      {
+        "field": "as_of",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "compare_label",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "include_mime",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 86400
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "inspect_eml": {
+    "tool": "inspect_eml",
+    "action": "inspect",
+    "subject": "mail.message",
+    "meaning": "attachment_index",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "message",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "c7c59e18b78c3f48d5fc626a7977708a28a348b72662a75b000a69056d90b525",
+    "options": [],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 3600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "inspect_mbox": {
+    "tool": "inspect_mbox",
+    "action": "inspect",
+    "subject": "mail.mailbox",
+    "meaning": "page_summary",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "path",
+        "kind": "mailbox",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "e5a2b9a30e626fc9b6766218ad02b347defa6b3fc564d506aad69b100d155be7",
+    "options": [
+      {
+        "field": "cursor",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "max_messages",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "top_n",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "cursor",
+      "type": "string",
+      "next": "next_cursor",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "capabilities",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 3600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "list_roots": {
+    "tool": "list_roots",
+    "action": "discover",
+    "subject": "mail.roots",
+    "meaning": "root_grants",
+    "inputs": [],
+    "outputs": [],
+    "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+    "options": [],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": null,
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 600
+    },
+    "native_only": null,
+    "details": {}
+  }
+}
