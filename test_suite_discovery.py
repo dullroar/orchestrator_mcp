@@ -1,9 +1,12 @@
 """Exercise the wire method and the host reader with synthetic client sessions."""
 import asyncio
 import json
+import subprocess
+import sys
 import unittest
 from contextlib import asynccontextmanager
 from copy import deepcopy
+from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import AsyncMock, patch
 
@@ -26,6 +29,13 @@ PRIVATE = '/private/input.txt'
 
 
 class Local(unittest.IsolatedAsyncioTestCase):
+    def test_runtime_first_keeps_local_server(self):
+        # Use a new interpreter so an earlier import cannot mask a path collision.
+        subprocess.run([sys.executable, '-c',
+                        'from pathlib import Path; import runtime, server; '
+                        'assert Path(server.__file__).samefile("server.py")'],
+                       cwd=Path(__file__).resolve().parent, check=True, timeout=30)
+
     async def test_direct_call_without_session(self):
         query = dict(contract_version=1, tool=CAP)
         response = await server.mcp.call_tool(CAP, query)

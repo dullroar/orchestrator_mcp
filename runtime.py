@@ -12,13 +12,16 @@ from typing import Annotated, Any
 REPOS = Path(os.environ.get('ORCHESTRATOR_REPOS', Path(__file__).resolve().parent.parent))
 if not REPOS.is_absolute() or not (REPOS / 'archive_mcp' / 'tool_policy.py').is_file():
     raise RuntimeError('Install archive_mcp beside orchestrator_mcp or set ORCHESTRATOR_REPOS.')
+# Resolve the shared host modules here. Both projects also have a server.py.
 sys.path.insert(0, str(REPOS / 'archive_mcp'))
-
-import mcp_fs_policy as fs
-from host import Host, Manifest, Step, artifact, contract, fleet
-from intake import Rejected, component, digest, identity, plain, require
-from tool_policy import ALLOWED, REGISTRY
-from verify_registry import commands
+try:
+    import mcp_fs_policy as fs
+    from host import Host, Manifest, Step, artifact, contract, fleet
+    from intake import Rejected, component, digest, identity, plain, require
+    from tool_policy import ALLOWED, REGISTRY
+    from verify_registry import commands
+finally:
+    sys.path.remove(str(REPOS / 'archive_mcp'))
 
 
 def internal(name):
