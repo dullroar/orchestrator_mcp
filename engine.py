@@ -1,15 +1,19 @@
 """Plan, execute and verify one immutable workflow under private state."""
 import asyncio
+import json
 import os
 import secrets
 import stat
 from contextlib import ExitStack
 from pathlib import Path
 
-from bindings import attach_roots, compile_steps, describe, manifest, prepare
+from bindings import attach_roots, compile_workflow, describe, manifest, prepare
 from runtime import (REGISTRY, Host, Workflow, artifact, connect,
-                     exclusive, folder, fs, identity, internal, plain, read, require,
+                     exclusive, folder, fs, identity, internal, plain, public, read, require,
                      safe_error, separate, state_root, write)
+from host import Artifact, ToolFailure
+from suite_contract import operation
+from suite_results import project_result, public_summary
 
 
 class StopRequested(ValueError):
@@ -69,39 +73,133 @@ def raise_error(exc):
     raise exc
 
 
-def prior(job, receipts, deps):
+def prior(job, receipts, deps, tasks):
     records = {}
     for key in deps:
         receipt = receipts[key]
         files = {Path(item['path']).relative_to(job.name).as_posix()
                  for item in receipt['outputs'] if item['root'] == 'output'}
-        records[key] = dict(files=files, result=read(job / ('result-' + key)))
+        value = read(job / ('result-' + key))
+        producer = tasks[key]
+        view = project_result(public(producer.server), producer.tool, value)
+        records[key] = dict(files=files, result=value, status=view['status'])
     return records
 
 
-def binding(task, job, area):
+def cursor_history(task, tasks, job, op):
+    """Follow only the checked continuation chain for this selection."""
+    page = op['continuation']
+    seen = set()
+    if page:
+        while True:
+            value = task.arguments.get(page['field'])
+            if not isinstance(value, dict):
+                if value is not None:
+                    seen.add(value)
+                break
+            task = tasks[value['$result']]
+            seen.add(read(job / ('result-' + task.id))[page['next']])
+    return seen
+
+
+def check_evidence(area, op, args, view, value, refs, outputs, approved):
+    """Compare the peer's claims with the selected inputs and actual new files."""
+    files = {Path(obj.path).relative_to(area.name).as_posix(): obj for obj in outputs}
+    preview = view['status'] == 'preview'
+    if op['approval'] == 'preview_token':
+        require(preview == args.get('preview', True), 'preview_mismatch')
+    if op['approval'] == 'token':
+        require(not preview or args.get('token') is None, 'preview_mismatch')
+    if preview:
+        require(not files, 'unexpected_output')
+    else:
+        for rule in op['outputs']:
+            dest = args.get(rule['field'])
+            if not dest:
+                continue
+            batch = any(isinstance(args.get(i['field']), str) and i['glob']
+                        and args.get(i.get('selector'), True)
+                        and any(c in args[i['field']] for c in '*?') for i in op['inputs'])
+            kind = rule.get('on_glob', rule['kind']) if batch else rule['kind']
+            if kind == 'file':
+                require(dest in files, 'missing_output')
+                require(len(files) == 1, 'unexpected_output')
+                reported = value.get(rule['field'])
+                if isinstance(reported, str):
+                    require(Path(reported) in (Path(dest), area / dest), 'wrong_destination')
+                if view['server'] == 'ffmpeg' and 'artifact' in value:
+                    require(value['artifact']['size_bytes'] == files[dest].size, 'changed')
+            elif 'directory' in kind:
+                require(all(Path(path).is_relative_to(dest) for path in files), 'unexpected_output')
+    if view['server'] == 'archive' and op['tool'] == 'create_zip' and not preview:
+        require(value['sha256'] == files[args['destination']].sha256
+                and value['token'] == args.get('token'), 'changed')
+    if view['server'] == 'file_metadata' and op['tool'] in ('preserve_metadata', 'verify_metadata_record'):
+        root = 'output' if args.get('input_root') == str(area) else 'source'
+        inputs = {obj.path if root == 'source' else Path(obj.path).relative_to(area.name).as_posix():
+                  obj.sha256 for obj in refs if obj.root == root}
+        require(value['source_sha256'] == inputs[args['source']], 'changed')
+        if op['tool'] == 'verify_metadata_record':
+            if 'record_sha256' in value:
+                require(value['record_sha256'] == inputs[args['record']], 'changed')
+        elif not preview:
+            require(approved['record_sha256'] == value['record_sha256'] ==
+                    files[args['destination']].sha256, 'changed')
+
+
+def binding(task, job, area, tasks=None):
     async def invoke(host, step, refs):
         if (job / 'cancel').exists():
             host.cancel()
             raise StopRequested('cancelled')
-        args, _, _, chained = prepare(task, prior(job, host.receipts, step.depends))
+        previous = prior(job, host.receipts, step.depends, tasks)
+        args, _, _, chained = prepare(task, previous)
         schema = host.clients[step.server][1][step.tool].input_schema
         args = attach_roots(schema, args, area if chained else host.roots['source'], area)
+        typed = 'mapping' in host.local_policy
+        owner = public(step.server)
+        failure = job / ('failure-' + step.id)
+        if typed:
+            op = operation(owner, step.tool)
+            seen = cursor_history(task, tasks, job, op)
+            failure.unlink(missing_ok=True)
         write(job / 'status', dict(status='running', step=step.id))
         if not REGISTRY[step.server, step.tool].retryable:
             check_intent(job, host.receipts)
             write(job / 'intent', dict(step=step.id))
         try:
             value = await host.call(step.server, step.tool, **args)
-        except Exception:
+        except Exception as exc:
             if step.role != 'read':
                 host.cancel()
+            if typed:
+                error = isinstance(exc, (ToolFailure, ValueError))
+                code = exc.code if isinstance(exc, ToolFailure) else 'tool_failed'
+                write(failure, project_result(owner, step.tool, dict(code=code),
+                                              is_error=error, transport_error=not error))
             raise
         write(job / ('result-' + step.id), value)
+        if typed:
+            view = project_result(owner, step.tool, value, seen_cursors=seen)
+            if view['status'] not in ('ok', 'preview'):
+                write(failure, view)
+                if step.role != 'read':
+                    host.cancel()
+                require(False, 'incomplete_result')
         outputs = [artifact(host.roots, 'state', 'result-' + step.id, 'application/json',
                             step.id, step.id)]
         if step.role != 'read':
             outputs.extend(await asyncio.to_thread(collect, host, area, step.id))
+        if typed:
+            try:
+                preview = task.arguments.get('expected_preview')
+                approved = previous[preview['$result']]['result'] if preview else None
+                check_evidence(area, op, args, view, value, refs, outputs[1:], approved)
+            except ValueError:
+                if step.role != 'read':
+                    host.cancel()
+                write(failure, dict(view, status='error', errors=['verification_failed']))
+                raise
         if (job / 'cancel').exists():
             host.cancel()
         return outputs
@@ -109,23 +207,40 @@ def binding(task, job, area):
 
 
 def receipt_check(host, plan, area, completed):
+    require(host.receipts.keys() <= {s.id for s in plan.steps}, 'unknown_receipt')
     if completed:
-        require(set(host.receipts) == {s.id for s in plan.steps}, 'incomplete')
+        require(len(host.receipts) == len(plan.steps), 'incomplete')
+    for step in plan.steps:
+        receipt = host.receipts.get(step.id, {})
+        if receipt.get('status') != 'verified':
+            require(not completed, 'incomplete')
+            continue
+        # Host.run executes again on a cache miss. A changed verified key
+        # must stop resume before the host can repeat a write.
+        deps = [host.receipts.get(key, {}) for key in step.depends]
+        require(all(dep.get('status') == 'verified' for dep in deps), 'incomplete')
+        refs = [plan.artifacts[k].model_dump() for k in step.inputs]
+        refs.extend(obj for dep in deps for obj in dep['outputs'])
+        require(receipt['policy'] == host.policy and receipt['fleet'] == host.snapshot
+                and receipt['contract'] == step.schema_digest and receipt['version'] == step.version
+                and receipt['key'] == identity([host.policy, host.snapshot, step.model_dump(), refs, deps]),
+                'stale')
+        outputs = receipt['outputs']
+        require(outputs and outputs[0]['path'] == 'result-' + step.id
+                and outputs[0]['root'] == 'state', 'wrong_result')
+        for index, obj in enumerate(outputs):
+            require(obj['producer'] == step.id and (not index or obj['root'] == 'output'
+                    and Path(obj['path']).is_relative_to(area.name)), 'wrong_producer')
+            if not completed:
+                Artifact.model_validate(obj).verify(host.roots)
+    if completed:
         host.verify()
-    else:
-        for key, receipt in host.receipts.items():
-            if receipt['status'] == 'verified':
-                require(receipt['policy'] == host.policy and receipt['fleet'] == host.snapshot, 'stale')
-                for obj in receipt['outputs']:
-                    from host import Artifact
-                    Artifact.model_validate(obj).verify(host.roots)
     require(not collect(host, area, 'unclaimed'), 'untracked_output')
 
 
 async def prepare_host(job, clients, flow, src, dst):
-    host = Host(clients, roots(src, dst, job), {'workflow': identity(flow.model_dump()), 'version': 1},
-                job / 'receipts')
-    compiled = compile_steps(clients, flow)
+    tasks, compiled, policy = compile_workflow(clients, flow)
+    host = Host(clients, roots(src, dst, job), policy, job / 'receipts')
     grants = await host.preflight('source', 'output', files=[], servers=sorted(servers(flow)))
     require(not grants['stage_for'], 'source_not_granted')
     for step, _, prior_input in compiled:
@@ -133,9 +248,9 @@ async def prepare_host(job, clients, flow, src, dst):
             grant = await host.call(step.server, 'list_roots')
             require(any(host.roots['output'].is_relative_to(Path(p)) for p in grant['input_roots']),
                     'handoff_not_granted')
-    checked = await asyncio.to_thread(manifest, host, compiled)
+    checked = await asyncio.to_thread(manifest, host, compiled, flow)
     await asyncio.to_thread(host.plan, checked)
-    return host, checked, compiled
+    return host, checked, compiled, tasks
 
 
 async def plan_job(flow, source, output):
@@ -146,9 +261,11 @@ async def plan_job(flow, source, output):
     names = servers(flow)
     job.mkdir(mode=0o700)
     async with connect(names, job) as clients:
-        host, checked, compiled = await prepare_host(job, clients, flow, source, output)
+        host, checked, compiled, _ = await prepare_host(job, clients, flow, source, output)
         document = dict(job=job.name, workflow=flow.model_dump(), source=source, output=output,
                         snapshot=host.snapshot, manifest=identity(checked.model_dump()))
+        if 'mapping' in host.local_policy:
+            document['mapping'] = host.local_policy['mapping']
         token = identity(document)
         write(job / 'plan', dict(plan=document, token=token))
         write(job / 'status', dict(status='planned'))
@@ -159,7 +276,8 @@ async def plan_job(flow, source, output):
 async def run(job, plan, mode):
     flow = Workflow.model_validate(plan['workflow'])
     async with connect(servers(flow), job) as clients:
-        host, checked, _ = await prepare_host(job, clients, flow, plan['source'], plan['output'])
+        host, checked, _, tasks = await prepare_host(job, clients, flow, plan['source'], plan['output'])
+        require(plan.get('mapping') == host.local_policy.get('mapping'), 'mapping_changed')
         require(plan['snapshot'] == host.snapshot, 'fleet_changed')
         require(plan['manifest'] == identity(checked.model_dump()), 'inputs_changed')
         area = host.roots['output'] / job.name
@@ -171,7 +289,7 @@ async def run(job, plan, mode):
             return dict(status='verified', steps=host.status())
         if (job / 'cancel').exists():
             return dict(status='cancelled')
-        handlers = {t.id: binding(t, job, area) for t in flow.steps}
+        handlers = {t.id: binding(t, job, area, tasks) for t in tasks.values()}
         report = await host.run(checked, handlers)
         if 'failed' in report.values() or 'blocked' in report.values():
             if any(row.get('error') == 'StopRequested' for row in host.receipts.values()):
@@ -222,9 +340,42 @@ def start(job_id, token, mode):
     return dict(job_id=job_id, status='starting')
 
 
-def status(job_id, result_step=None):
+def result_view(job, plan, task, receipt):
+    if receipt['status'] == 'failed':
+        failure = job / ('failure-' + task.id)
+        if not failure.exists():
+            return None
+        view = read(failure)
+        require((view['server'], view['tool']) == (public(task.server), task.tool)
+                and view['status'] in ('partial', 'error', 'cancelled')
+                and not view['artifacts'], 'wrong_result')
+        return view
+    if receipt['status'] != 'verified':
+        return None
+    require(receipt['fleet'] == plan['snapshot'], 'stale')
+    result, *files = [Artifact.model_validate(obj) for obj in receipt['outputs']]
+    require(result.root == 'state' and result.path == 'result-' + task.id
+            and result.producer == task.id, 'wrong_result')
+    native = read(result.verify({'state': job}))
+    owner = public(task.server)
+    view = project_result(owner, task.tool, native)
+    # A batch receipt does not identify which item wrote each file.
+    # Do not infer that association from sorted paths or peer text.
+    if files and view['status'] == 'ok' and len(view['items']) == 1:
+        artifacts = []
+        for index, obj in enumerate(files):
+            require(obj.producer == task.id and obj.root == 'output'
+                    and Path(obj.path).is_relative_to(job.name), 'wrong_producer')
+            obj.verify({'output': Path(plan['output'])})
+            artifacts.append(dict(id=f'file.{index}', item_id=view['items'][0]['id'],
+                                  verified=True, sha256=obj.sha256))
+        view = project_result(owner, task.tool, native, artifacts=artifacts)
+    return view
+
+
+def status(job_id, result_step=None, contract_version=None):
     job = root_for(job_id)
-    load(job)
+    plan = load(job)
     current = read(job / 'status')
     receipts = results(job)
     if current['status'] in ('running', 'starting'):
@@ -239,9 +390,27 @@ def status(job_id, result_step=None):
                         for key, row in receipts.items()}
     current['job_id'] = job_id
     current['cancel_requested'] = (job / 'cancel').exists()
+    if contract_version is not None:
+        require(contract_version == 1, 'unsupported_version')
+        for task in Workflow.model_validate(plan['workflow']).steps:
+            if task.id not in receipts:
+                continue
+            row = current['steps'][task.id]
+            row.pop('error', None)
+            view = result_view(job, plan, task, receipts[task.id])
+            if view is not None:
+                row['summary'] = public_summary(view)
+                if task.id == result_step:
+                    if len(json.dumps(view)) <= 256 * 1024:
+                        current['result'] = view
+                    else:
+                        prefix = 'failure-' if row['status'] == 'failed' else 'result-'
+                        current['private_result_path'] = str(job / (prefix + task.id))
+        require(result_step is None or 'result' in current or 'private_result_path' in current,
+                'result_unavailable')
+        return current
     if result_step is not None:
         require(receipts.get(result_step, {}).get('status') == 'verified', 'result_unavailable')
-        from host import Artifact
         result = Artifact.model_validate(receipts[result_step]['outputs'][0])
         require(result.path == 'result-' + result_step and result.root == 'state', 'wrong_result')
         path = result.verify({'state': job})

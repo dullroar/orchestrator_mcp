@@ -15,6 +15,15 @@ LEGACY = {'archive', 'file_metadata', 'mbox', 'vips'}
 ADDITIONS = {'ffmpeg': 'media', 'gpx': 'gpx', 'pandoc': 'document', COORDINATOR: 'workflow'}
 CAP = 'capabilities'
 
+# Reviewed coordinator changes from the original catalog. Three tools
+# accept Task.request. Only workflow_status adds a top-level option.
+WORKFLOW_DIGESTS = {
+    'validate_workflow': '4dc7faa1d3d6120010505a99125e4a09a2fe4ff7da0a71c6eb4ea528bc0f7950',
+    'save_workflow': '6f2c58e8d8b3a4939382a8afff8816454fadb76e065166c41ac143182c85449b',
+    'plan_workflow': 'ec8fd39b9c25e2209229d0de3ae131783fa53eca986ac91e37d3ccb9dd57d517',
+    'workflow_status': '9bcc94afa51c053d8a4a93d3e1b9c13afab38ea35543e164f7d3bc95adbf3c29',
+}
+
 
 def discovery_signature(server):
     """Return the proposed tools/list schemas for a seed or the coordinator."""
@@ -65,13 +74,18 @@ def export_descriptors(server, *, legacy=False):
     require(result, 'unknown_server')
     if not legacy:
         result[CAP] = _capability(server)
+        if server == COORDINATOR:
+            for tool, digest in WORKFLOW_DIGESTS.items():
+                result[tool]['schema_digest'] = digest
+            result['workflow_status']['options'].append(
+                dict(field='contract_version', type='integer|null', required=False))
     return result
 
 
 def _check_route(clients, name, op):
     tool = op['tool']
     rule = REGISTRY.get((name, tool))
-    require(rule and tool in clients.diagnostics[name]['host_enabled'], 'disabled')
+    require(rule and name in clients and tool in clients.diagnostics[name]['host_enabled'], 'disabled')
     require((rule.effect, rule.private, rule.timeout_seconds) ==
             (op['effect'], op['private'], op['limits']['timeout_seconds']), 'policy_changed')
     require(contract(clients, name, tool)[1] == op['schema_digest'], 'contract_changed')
