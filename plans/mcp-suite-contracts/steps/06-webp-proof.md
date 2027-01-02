@@ -1,6 +1,6 @@
 ---
 id: 06-webp-proof
-status: pending
+status: done
 depends_on: [02-vocabulary]
 requirements: [S4, S6]
 touches:
@@ -11,9 +11,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_webp_proof
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC, e5cdad6d09326b9fc0c644449ca4903cda96fe14, python3 -m unittest -v test_webp_proof, exit 0, 12 tests, 0 skips"
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:10:48Z"
+evidence: gate passed 2027-01-02 at tree b211928fcd7b (driver-verified)
 ---
 
 # Define the independent embedded metadata verifier
