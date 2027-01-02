@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "id": "draft", "server": "pandoc", "tool": "fingerprint_document_text",
+      "arguments": {"paths": ["draft.md"]}
+    },
+    {
+      "id": "print", "server": "pandoc", "tool": "fingerprint_document_text",
+      "arguments": {"paths": ["print.pdf"]}
+    },
+    {
+      "id": "left", "server": "pandoc", "tool": "export_document_text",
+      "arguments": {
+        "path": "draft.md", "profile": "text_v1",
+        "expected_source_sha256": {"$result": "draft"}, "output_path": "draft.txt"
+      }
+    },
+    {
+      "id": "right", "server": "pandoc", "tool": "export_document_text",
+      "arguments": {
+        "path": "print.pdf", "profile": "text_v1",
+        "expected_source_sha256": {"$result": "print"}, "output_path": "print.txt"
+      }
+    },
+    {
+      "id": "changes", "server": "text_match", "tool": "compare_passages",
+      "arguments": {
+        "path_a": {"$file": "left", "path": "draft.txt"},
+        "path_b": {"$file": "right", "path": "print.txt"}
+      }
+    }
+  ]
+}
