@@ -1,0 +1,2 @@
+# suite_catalog.encode writes this snapshot as canonical UTF-8 bytes.
+/contracts/baseline.json text eol=lf
