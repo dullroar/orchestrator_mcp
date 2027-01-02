@@ -1,6 +1,6 @@
 ---
 id: 04-arguments
-status: pending
+status: done
 depends_on: [02-vocabulary]
 requirements: [S3, S5]
 touches:
@@ -10,9 +10,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_arguments
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC, 1dab0451ed476f27ec6d4ad280f3ce10e48f8897, python3 -m unittest -v test_suite_arguments, exit 0, 10 tests, 0 skips"
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T00:57:28Z"
+evidence: gate passed 2027-01-02 at tree 305b3350c680 (driver-verified)
 ---
 
 # Map typed roles to the native argument sets
