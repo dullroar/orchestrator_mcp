@@ -1,0 +1,8 @@
+repo	base	child_plan	mode	source	run
+archive_mcp	main	suite-contracts-v1	seed	seeds/archive_mcp	yes
+ffmpeg_mcp	main	suite-contracts-v1	seed	seeds/ffmpeg_mcp	yes
+gpx_mcp	main	suite-contracts-v1	seed	seeds/gpx_mcp	yes
+mbox_mcp	main	suite-contracts-v1	seed	seeds/mbox_mcp	yes
+metadata_mcp	main	suite-contracts-v1	seed	seeds/metadata_mcp	yes
+pandoc_mcp	main	suite-contracts-v1	seed	seeds/pandoc_mcp	yes
+vips_mcp	main	suite-contracts-v1	seed	seeds/vips_mcp	yes

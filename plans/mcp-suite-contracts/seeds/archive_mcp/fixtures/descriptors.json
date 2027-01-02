@@ -1,0 +1,987 @@
+{
+  "cache_extraction_plan": {
+    "tool": "cache_extraction_plan",
+    "action": "compose",
+    "subject": "archive.extraction_plan",
+    "meaning": "cached_plan",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "61105cf6063ab049e0debb196e9ebffb11179ee8e27da69b29fbc4cce85f1bd4",
+    "options": [
+      {
+        "field": "cursor",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "routes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "selected",
+        "type": "array[string]|null",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "cursor",
+      "type": "string",
+      "next": "next_cursor",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 86400
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "capabilities": {
+    "tool": "capabilities",
+    "action": "discover",
+    "subject": "archive.capabilities",
+    "meaning": "support",
+    "inputs": [],
+    "outputs": [],
+    "schema_digest": "8d185b900aba0855c3261706698624457271c251647b65b33d6a3c345633f308",
+    "options": [
+      {
+        "field": "contract_version",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "tool",
+        "type": "string",
+        "required": false
+      },
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "cursor",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "cursor",
+      "type": "string",
+      "next": "next_cursor",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": false,
+    "probe": null,
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "compare_archives": {
+    "tool": "compare_archives",
+    "action": "compare",
+    "subject": "archive.contents",
+    "meaning": "duplicate_groups",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      },
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 0,
+        "max_resolved": 200,
+        "role": "loose",
+        "field": "loose",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "1cb01f862487cd3d5bd0b5a356f92c337fad334b6240776960b2b75d0678ba5b",
+    "options": [
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "convert_archive": {
+    "tool": "convert_archive",
+    "action": "convert",
+    "subject": "archive.container",
+    "meaning": "converted_archive",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "item",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "destination",
+        "kind": "file_or_new_directory",
+        "required": true
+      }
+    ],
+    "schema_digest": "f9260f23d460a9b1cfda1f4a7b830d455795e47a59183229aadfabf8dff907f1",
+    "options": [
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "to",
+        "type": "string",
+        "required": true
+      },
+      {
+        "field": "token",
+        "type": "string|null",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "token",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "preview",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": "The container type selects a file or a new folder and changes the approval scope.",
+    "details": {}
+  },
+  "create_zip": {
+    "tool": "create_zip",
+    "action": "compose",
+    "subject": "archive.zip",
+    "meaning": "verified_zip",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1000,
+        "role": "source",
+        "field": "items",
+        "kind": "member",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "destination",
+        "field": "destination",
+        "kind": "file",
+        "required": true
+      }
+    ],
+    "schema_digest": "a80ade91065e780e2859e2b2ba942534e01a6255b9c08d50e11f879e447678b3",
+    "options": [
+      {
+        "field": "method",
+        "type": "string",
+        "required": false
+      },
+      {
+        "field": "token",
+        "type": "string|null",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": null,
+    "approval": "token",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "preview",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "extract": {
+    "tool": "extract",
+    "action": "export",
+    "subject": "archive.members",
+    "meaning": "extracted_files",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "54f285a0a41c6ea742ab7ded1b5f6947b3783b0b32845ff4ff23357390654f85",
+    "options": [
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "recover_album_periods",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "recover_album_spaces",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "routes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "selected",
+        "type": "array[string]|null",
+        "required": false
+      },
+      {
+        "field": "token",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "units": {},
+    "continuation": null,
+    "approval": "token",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 86400
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "index_blogger_page": {
+    "tool": "index_blogger_page",
+    "action": "inspect",
+    "subject": "archive.blogger_page",
+    "meaning": "article_index",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "item",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "7e393876b783948324ea0f0d0d6df3c3f168b929b22a9497ecdb5af1cf04506a",
+    "options": [
+      {
+        "field": "anchors",
+        "type": "array[object]|null",
+        "required": false
+      },
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "inspect_archive": {
+    "tool": "inspect_archive",
+    "action": "inspect",
+    "subject": "archive.container",
+    "meaning": "container_summary",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "item",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "193dc9c986c126dc10cadd2aeead74579b412ad4f7ad1c3be74fbd9f52aa956a",
+    "options": [],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "inspect_manifest": {
+    "tool": "inspect_manifest",
+    "action": "inspect",
+    "subject": "archive.manifest",
+    "meaning": "file_statuses",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 10000,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "8be6871cb613e4c5edcec0a6eb506dbe68ea12cf6f7cd1bde989b358df26789d",
+    "options": [
+      {
+        "field": "hashes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "previous",
+        "type": "object|null",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "inventory": {
+    "tool": "inventory",
+    "action": "inspect",
+    "subject": "archive.directory",
+    "meaning": "inventory_rows",
+    "inputs": [
+      {
+        "many": false,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 1,
+        "role": "source",
+        "field": "directory",
+        "kind": "directory",
+        "required": false
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "54846bcd95b675fc28b94dbfe0b63ee92a23a2acf5200a03ddd5e5b3343a7f19",
+    "options": [
+      {
+        "field": "after",
+        "type": "string",
+        "required": false
+      },
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "after",
+      "type": "string",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "list_archive_formats": {
+    "tool": "list_archive_formats",
+    "action": "discover",
+    "subject": "archive.formats",
+    "meaning": "format_support",
+    "inputs": [],
+    "outputs": [],
+    "schema_digest": "752438dea7f565922193498185c2bf32bb6e3ed937737409be371cd6f3b5a842",
+    "options": [],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": false,
+    "probe": null,
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "list_members": {
+    "tool": "list_members",
+    "action": "inspect",
+    "subject": "archive.members",
+    "meaning": "member_rows",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "4a27dc7bc7613bbaf1ffab036e79e40a12afd48c10ad81182e6cc3c3f203fa36",
+    "options": [
+      {
+        "field": "inventory_digest",
+        "type": "string|null",
+        "required": false
+      },
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "mode",
+        "type": "string",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "list_roots": {
+    "tool": "list_roots",
+    "action": "discover",
+    "subject": "archive.roots",
+    "meaning": "root_grants",
+    "inputs": [],
+    "outputs": [],
+    "schema_digest": "3eee68a994f38e2617d40afe093c2e6c5b15debdc3676f14eebf518678964ac1",
+    "options": [],
+    "units": {},
+    "continuation": null,
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": null,
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "plan_extraction": {
+    "tool": "plan_extraction",
+    "action": "preview",
+    "subject": "archive.members",
+    "meaning": "extraction_plan",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "893a5aff45ff7ba58d6eb6743c4e0e8e3e0f28a3f19c3c5dff002e44a9aa74d2",
+    "options": [
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "recover_album_periods",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "recover_album_spaces",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "routes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "selected",
+        "type": "array[string]|null",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "run_extraction_job": {
+    "tool": "run_extraction_job",
+    "action": "apply",
+    "subject": "archive.extraction_plan",
+    "meaning": "job_progress",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "5f24a9fe3f4da9fa5e06049c36150f66fdcc6baf8956630e3ba0ebfe081faf84",
+    "options": [
+      {
+        "field": "action",
+        "type": "string",
+        "required": true
+      },
+      {
+        "field": "batch_size",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "plan_id",
+        "type": "string",
+        "required": true
+      },
+      {
+        "field": "routes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "selected",
+        "type": "array[string]|null",
+        "required": false
+      },
+      {
+        "field": "token",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "units": {},
+    "continuation": null,
+    "approval": "token",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "write",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "artifact_receipt_if_written"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 86400
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "verify_extraction": {
+    "tool": "verify_extraction",
+    "action": "verify",
+    "subject": "archive.extraction",
+    "meaning": "ledger_checks",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 32,
+        "role": "source",
+        "field": "items",
+        "kind": "item",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "05766df3a760f33136144c2bbc1e41935b2c7c993fd0dcf77e0400e8c9555d25",
+    "options": [
+      {
+        "field": "recover_album_periods",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "recover_album_spaces",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "routes",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "field": "selected",
+        "type": "array[string]|null",
+        "required": false
+      },
+      {
+        "field": "token",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "units": {},
+    "continuation": null,
+    "approval": "token",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "ledger_checks"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  },
+  "verify_files": {
+    "tool": "verify_files",
+    "action": "verify",
+    "subject": "file.bytes",
+    "meaning": "byte_checks",
+    "inputs": [
+      {
+        "many": true,
+        "glob": false,
+        "min_count": 1,
+        "max_resolved": 10000,
+        "role": "source",
+        "field": "items",
+        "kind": "expected_file",
+        "required": true
+      }
+    ],
+    "outputs": [],
+    "schema_digest": "f0d656cd962755bf901bed628ba4c841de9ae4e436b52e4ff0fd1ab5a426ab40",
+    "options": [
+      {
+        "field": "limit",
+        "type": "integer",
+        "required": false
+      },
+      {
+        "field": "start",
+        "type": "integer",
+        "required": false
+      }
+    ],
+    "units": {},
+    "continuation": {
+      "field": "start",
+      "type": "integer",
+      "next": "next",
+      "terminal": null,
+      "query": "same_selection"
+    },
+    "approval": "none",
+    "availability": "unknown",
+    "reason": "not_probed",
+    "effect": "read",
+    "private": true,
+    "probe": "list_archive_formats",
+    "proofs": [
+      "native_status",
+      "byte_checks"
+    ],
+    "limits": {
+      "request_bytes": 524288,
+      "timeout_seconds": 21600
+    },
+    "native_only": null,
+    "details": {}
+  }
+}
