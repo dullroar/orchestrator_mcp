@@ -1,6 +1,6 @@
 ---
 id: 14-release-checks
-status: pending
+status: done
 depends_on: [13-webp-roundtrip]
 requirements: [S1, S2, S3, S4, S5, S6]
 touches:
@@ -14,9 +14,9 @@ lane: peer-wave
 agent: codex
 gate: python3 suite_live.py acceptance --wave peers
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC at fa92e515f8f3cd9fc3dcdba49c9031579639eefb - python3 suite_live.py acceptance --wave peers - exit 0, no skips"
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T05:34:33Z"
+evidence: gate passed 2027-01-02 at tree 7ebb4858d4b2 (driver-verified)
 ---
 
 # Prove compatibility and document the rollout
