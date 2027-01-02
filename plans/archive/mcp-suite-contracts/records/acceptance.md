@@ -119,11 +119,19 @@ final examples use PNG.
 
 - External client bindings remain unknown. Refresh and compare them
   before use. Positive GPS preservation remains unproved. Keep it on hold.
-- The driver owns the parent full checks. The operator owns fresh hosted
-  checks, the final tree comparison and
-  `python3 suite_live.py acceptance --wave published`. Those checks remain
-  open. The local wave gives no published replay result. Stop on a missing
-  check, skip or mismatch. Require fresh CI after any pin change.
+- The operator compared all seven tested PR trees with their squash
+  trees. Each pair matched. On 2027-01-02 the frozen plan head
+  `ad4bea11a615` passed the driver full level, all 161 product tests
+  and both smoke modes. One template comparison could not run because
+  the old plan history was unavailable.
+- The operator ran `python3 suite_live.py acceptance --wave published`
+  on that head against the seven published commits above. It passed in
+  175 seconds. All 77 simulated and negative checks and 15 WebP tests
+  passed without skips. Native replay confirmed the same routes,
+  example scores and 23 holds. The tagged still qualified for review.
+- The release workflow pins archive commit `1d3b7d2e4aae`. Require the
+  archived plan replay, the context job and both hosted workflow jobs
+  on the publication head. Require new results after a pin change.
 - Stop new jobs and wait for active writes. Preserve originals, private
   receipts and state. Disable v1 requests. Restore the prior coordinator,
   archive policy and peer revisions from `contracts/baseline.json`.
