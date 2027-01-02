@@ -1,6 +1,6 @@
 ---
 id: 09-domain-seeds
-status: pending
+status: done
 depends_on: [05b-result-coverage, 07-compose]
 requirements: [S1, S2, S3, S4, S5]
 touches:
@@ -12,9 +12,9 @@ touches:
 lane: none
 agent: codex
 gate: python3 -m unittest -v test_domain_seeds
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC, 5e1a5edd622152aaf8532e95b0c75d31ad0bc133, python3 -m unittest -v test_domain_seeds, exit 0, 10 tests, 0 skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:39:15Z"
+evidence: gate passed 2027-01-02 at tree 42482db062eb (driver-verified)
 ---
 
 # Prepare four domain plans for discovery and handoffs
