@@ -14,7 +14,7 @@ gate: python3 -m unittest -v test_wave
 test_level: full
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2027-01-02 UTC at 316a9517785efd13c51c5b77fed07d42b58699b2. python3 -m unittest -v test_wave exited 0. Ten tests ran in 14.348 seconds. No skips."
 ---
 
 # Complete the reviewed registry and wave definition
@@ -69,6 +69,60 @@ outside a private temporary area.
 ## Record
 
 Record the unchanged gate, result, date and commit in `evidence`. See [the goal](../goal.md) for stop and resume rules.
+
+### S1 through S6 evidence
+
+- `git status --short --branch`, `git log -5 --oneline` and
+  `git rev-parse HEAD` showed the clean step branch at `36025d3`.
+  No prior work needed a restart. `date -u +%F` gave 2027-01-02.
+  `python3 scripts/plan_preflight.py plans/mcp-suite-contracts`
+  reported zero errors and zero notes.
+- `cat`, `ls`, `rg`, `head`, `tail`, `sed` and `wc -c` traced the plan,
+  peer code, tests, fixtures and runner. Some searches had no match.
+  The tools folder and an optional target template spec were absent.
+  No seed had a loop configuration. One invalid `cat -m` option gave
+  no data. The descriptor checks used parsed JSON.
+  Read-only `python3 -c` and `python3 -B -c` probes checked the environment,
+  main refs, schemas, digests, policies and test levels. They also supplied
+  the archive examples from the parent exports and producer fixtures.
+- `python3 "$RALPH_REPO/lib/fanout.py" ready --plan-dir plans/mcp-suite-contracts --wave peers`
+  reported seven ready targets. The first
+  `python3 plans/mcp-suite-contracts/tools/check_wave.py ready` exited 1.
+  The new checker applied the parallel job restriction to a serial child.
+  The runner starts one job per child. Its wave pool runs separate children.
+  After the correction, the same command reported seven ready targets.
+  All seven main revisions supplied valid test levels and preflight checks.
+  No child gate changed.
+- `python3 -m unittest test_wave.Contracts test_wave.Local.targets test_wave.Local.mutations`
+  ran seven tests. `python3 -m unittest test_wave.Candidate.stage test_wave.Candidate.reject`
+  ran two. `python3 -m unittest discover -p test_wave.py -k Contracts`
+  ran nine with the local checks from the module loader.
+  `python3 -m unittest test_wave.Local.archive_reader test_wave.Candidate.stage test_wave.Candidate.reject`
+  ran three after the additional evidence checks. All exited 0.
+  `env -u REPOS_ROOT -u RALPH_REPO python3 -m unittest discover -p test_wave.py -v`
+  ran five portable tests with exit 0. This simulated hosted discovery.
+- The gate in `evidence` ran once. Elapsed time was 15.753 seconds.
+  It checked the 126 original policies and eight additions, both extraction
+  paths, seven storage implementations, the target readers and changed
+  seeds. The real runner verified synthetic evidence for seven temporary
+  repositories. The harness staged clean detached plan heads and removed
+  the temporary copies. Missing acceptance and stale records failed closed.
+  No check skipped. The driver owns the full level and timing under load.
+  Step 11 owns real child execution. Step 12 owns live route checks.
+- `git status --short --untracked-files=all`, `git ls-files --others --exclude-standard`,
+  `git diff --stat`, `git diff --check`, `git diff --cached --stat` and
+  `git diff --cached --check` showed only step files and clean whitespace.
+  `git add -- plans/mcp-suite-contracts/seeds/archive_mcp plans/mcp-suite-contracts/tools/check_wave.py plans/mcp-suite-contracts/waves/peers.tsv test_wave.py`
+  first exited 128 because the sandbox made the Git index read-only.
+  The same command outside the sandbox staged 16 files.
+  `python3 scripts/secret_guard.py --staged` found no issues or unscanned files.
+  `git commit -m "Seed archive discovery and host policies and verify the seven peer candidates"`
+  saved `316a951`. The branch was clean.
+- `python3 scripts/build_indexes.py` left all indexes unchanged.
+  `python3 scripts/check_context.py` reported five checks OK.
+  The evidence commit uses `git add -- plans/mcp-suite-contracts/steps/10-host-seed.md`
+  and `git commit -m "Record archive seed and peer wave verification for step 10"`.
+  Check both commits with `git diff --name-only 36025d3 HEAD`.
 
 ## Resume notes
 
