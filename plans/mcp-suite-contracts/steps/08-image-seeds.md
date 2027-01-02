@@ -1,6 +1,6 @@
 ---
 id: 08-image-seeds
-status: pending
+status: done
 depends_on: [05b-result-coverage, 06-webp-proof, 07-compose]
 requirements: [S2, S3, S4, S6]
 touches:
@@ -10,9 +10,9 @@ touches:
 lane: none
 agent: codex
 gate: python3 -m unittest -v test_image_seeds
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC | c0fe289 | python3 -m unittest -v test_image_seeds | exit 0, 4 tests, 0 skips. After the synthetic digest change, python3 -m unittest test_image_seeds ran all 4 with exit 0."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:39:36Z"
+evidence: gate passed 2027-01-02 at tree f150bd991c2c (driver-verified)
 ---
 
 # Prepare the image and metadata child plans
