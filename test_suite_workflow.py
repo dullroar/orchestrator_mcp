@@ -188,11 +188,13 @@ class Composition(Workspace):
             self.calls.append((tool, args))
             if tool == 'export_summary_csv':
                 (Path(args['output_root']) / self.output_name).write_text('private')
-                files = [dict(file='a.gpx', ok=True)]
+                files = [dict(file='a.gpx', ok=True, rows=1)]
                 if self.partial:
                     files.append(dict(file='b.gpx', ok=False, error='private'))
-                data = dict(files=files, published=True, output_path=str(Path(args['output_root']) / self.output_name),
-                            rows=len(files), columns=['file'], csv_schema='summary.v1')
+                data = dict(schema='gpx_mcp.v1', files=files, published=True,
+                            output_path=str(Path(args['output_root']) / self.output_name),
+                            rows=sum(row['rows'] for row in files if row['ok']),
+                            columns=['file'], csv_schema='summary.v1')
             elif tool == 'inspect_file':
                 data = dict(filesystem=dict(status='ok', path='private'), note='x' * (300000 if self.large else 1))
             elif tool == 'inspect_mbox':
