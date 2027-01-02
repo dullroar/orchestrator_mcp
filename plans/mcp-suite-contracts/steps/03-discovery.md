@@ -4,6 +4,7 @@ status: pending
 depends_on: [02-vocabulary]
 requirements: [S1, S2]
 touches:
+  - suite_advertise.py
   - server.py
   - runtime.py
   - suite_discovery.py

@@ -4,6 +4,20 @@ status: pending
 depends_on: [11-verify-children]
 requirements: [S1, S2, S3, S4, S5]
 touches:
+  - contracts/v1-delta.json
+  - contracts/roles.json
+  - contracts/v1.schema.json
+  - suite_contract.py
+  - suite_catalog.py
+  - suite_arguments.py
+  - suite_results.py
+  - suite_discovery.py
+  - bindings.py
+  - test_suite_arguments.py
+  - test_suite_results.py
+  - test_suite_contract.py
+  - test_suite_catalog.py
+  - test_suite_workflow.py
   - suite_live.py
   - test_suite_live.py
   - smoke.py

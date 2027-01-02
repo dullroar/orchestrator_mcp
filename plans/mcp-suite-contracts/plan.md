@@ -67,6 +67,40 @@ and under load on the first run. Budget small unit gates in seconds, peer
 startup in minutes and the native wave in tens of minutes. Reduce concurrency
 before raising timeouts. Do not treat a timeout or skip as proof.
 
+## Implementation handoff after the catalog
+
+Keep the original 137 entries in `contracts/baseline.json` as evidence.
+Use a separate reviewed delta for new tools and changed signatures. Validate
+the new entries with the same rules. Always compare live digests. Check the
+digest of both schemas and the negotiated protocol as in `host.contract`.
+
+- **03**. Give the seven seeds the same small, portable discovery code and
+  a way to export each peer's public descriptors from the reviewed vocabulary.
+  Keep the helper independent of the host, local paths and other checkouts.
+  Include a test that validates its responses with the parent schema. Handle
+  new discovery signatures explicitly. A live name alone grants no role.
+- **07**. Keep the original and v1 workflow tests. Exercise a cold import
+  of the server and the role compiler. The vocabulary reads constants from
+  the bindings module. Avoid circular imports.
+- **08 to 10**. Ship the portable helper and the peer's own descriptor data
+  in each seed. Give each child the same request, digest, cursor and response
+  examples. Generate each fixture from the parent code. Keep the peer usable
+  without the parent or its plan folder. The first child step must include
+  the generated plan index in its scope and run the index builder. Check the
+  target Docker copy list, test discovery and schema snapshots. GPX copies
+  named files and its package. Archive and mailbox copy top-level Python
+  modules. Include the exact new WebP tool names, fields and public evidence
+  shapes in both the producer and consumer instructions. Use synthetic data.
+- **12**. Add only reviewed changes to the vocabulary and compiler. Exercise
+  new tools through live discovery and the host. Preserve the existing
+  baseline, alias, native arguments and negative tests. Verify the original
+  gates for all updated helpers again.
+- **14**. Run local integration checks on the exact peer revisions. Test
+  with both an active and an archived plan path. Hosted product tests have
+  only the orchestrator and archive checkouts. Keep the real target parser
+  and native tests mandatory in the local gates. Keep the ordinary unit
+  tests portable. Never treat a missing prerequisite as a passing check.
+
 ## Test schedule
 
 | Level | Command or owner | When |
