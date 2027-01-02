@@ -1,7 +1,7 @@
 ---
 id: 08-image-seeds
 status: pending
-depends_on: [06-webp-proof, 07-compose]
+depends_on: [05b-result-coverage, 06-webp-proof, 07-compose]
 requirements: [S2, S3, S4, S6]
 touches:
   - plans/mcp-suite-contracts/seeds/vips_mcp/**

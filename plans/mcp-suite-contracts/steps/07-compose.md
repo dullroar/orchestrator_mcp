@@ -4,6 +4,7 @@ status: pending
 depends_on: [03-discovery, 04-arguments, 05-results]
 requirements: [S2, S3, S4, S5]
 touches:
+  - suite_discovery.py
   - bindings.py
   - engine.py
   - runtime.py
@@ -36,6 +37,15 @@ Keep the native result private. Project an optional v1 view only on request.
 Check partial and failed items before a handoff. Update old test setup only
 to supply the new optional schema and explicit proof fixtures. Preserve the
 old invalid-path, stale-plan, cancellation, write-hold and receipt assertions.
+
+Keep discovery usable after the workflow schema changes. Review the
+affected coordinator digests separately from the baseline. Pin the new
+values, reject drift and run the public capabilities check over stdio.
+Run the combined product tests with the runtime imported first. Keep the
+startup import regression test. Step 05b adds coverage for the other
+native shapes in parallel. Keep the projection API from 05. Inspect the
+host failure path for partial Pandoc results and record any host work
+needed in the archive seed.
 
 ## Done when
 

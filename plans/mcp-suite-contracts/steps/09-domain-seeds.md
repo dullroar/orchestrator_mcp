@@ -1,7 +1,7 @@
 ---
 id: 09-domain-seeds
 status: pending
-depends_on: [07-compose]
+depends_on: [05b-result-coverage, 07-compose]
 requirements: [S1, S2, S3, S4, S5]
 touches:
   - plans/mcp-suite-contracts/seeds/ffmpeg_mcp/**

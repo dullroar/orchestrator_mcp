@@ -33,10 +33,11 @@ pattern. Its launcher is historical.
 | [03](steps/03-discovery.md) | Serve and consume the shared discovery view | 02 |
 | [04](steps/04-arguments.md) | Compile common input and output roles into native arguments | 02 |
 | [05](steps/05-results.md) | Normalize success, partial results, errors and private evidence | 02 |
+| [05b](steps/05b-result-coverage.md) | Check every baseline native result, including negative cases | 05 |
 | [06](steps/06-webp-proof.md) | Define independent WebP preservation checks and negative fixtures | 02 |
 | [07](steps/07-compose.md) | Connect the compiler, receipts and resume path | 03, 04, 05 |
-| [08](steps/08-image-seeds.md) | Prepare the paired VIPS and file metadata plans | 06, 07 |
-| [09](steps/09-domain-seeds.md) | Prepare FFmpeg, GPX, mailbox and Pandoc plans | 07 |
+| [08](steps/08-image-seeds.md) | Prepare the paired VIPS and file metadata plans | 05b, 06, 07 |
+| [09](steps/09-domain-seeds.md) | Prepare FFmpeg, GPX, mailbox and Pandoc plans | 05b, 07 |
 | [10](steps/10-host-seed.md) | Prepare the archive host plan and validate the seven targets | 08, 09 |
 | [11](steps/11-verify-children.md) | Operator runs the children and verifies the exact candidates | 10 |
 | [12](steps/12-live-contracts.md) | Exercise direct and orchestrated calls against those candidates | 11 |
