@@ -7,17 +7,20 @@ still accepts direct calls. No network service is required.
 | Server | Tools | Role |
 | --- | ---: | --- |
 | [archive](https://github.com/dullroar/archive_mcp) | 17 | Archives, ZIP extraction and verification |
-| [ffmpeg](https://github.com/dullroar/ffmpeg_mcp) | 20 | Audio and video |
-| [file_metadata](https://github.com/dullroar/metadata_mcp) | 32 | File inspection, private metadata records and SQLite |
-| [gpx](https://github.com/dullroar/gpx_mcp) | 14 | Tracks, routes and waypoints |
+| [ffmpeg](https://github.com/dullroar/ffmpeg_mcp) | 21 | Audio and video |
+| [file_metadata](https://github.com/dullroar/metadata_mcp) | 35 | File inspection, private metadata records and SQLite |
+| [gpx](https://github.com/dullroar/gpx_mcp) | 16 | Tracks, routes and waypoints |
 | [mbox](https://github.com/dullroar/mbox_mcp) | 8 | Mailboxes, attachments and review indexes |
-| [pandoc](https://github.com/dullroar/pandoc_mcp) | 3 | Document conversion |
-| [vips](https://github.com/dullroar/vips_mcp) | 32 | Image processing |
+| [pandoc](https://github.com/dullroar/pandoc_mcp) | 4 | Document conversion |
+| [vips](https://github.com/dullroar/vips_mcp) | 33 | Image processing |
 
 The [shared registry](https://github.com/dullroar/archive_mcp/blob/main/tool_policy.py)
-defines 126 policies at the revision below. Each key includes the server
-and the tool. The eleven workflow tools are separate. A missing peer does
-not disable workflows that use other servers.
+defines 134 policies for the v1 fleet. Each key includes the server
+and the tool. The eleven workflow tools and coordinator discovery are
+separate. A missing peer does not disable workflows that use other servers.
+
+See [Suite contracts](docs/suite-contracts.md) for the native and v1
+examples, compatibility checks and rollback. Keep native calls for older peers.
 
 Call `discover_servers` after setup or an upgrade. Compare `available`
 (live names), `registered` (reviewed policies) and `enabled` (their
@@ -37,7 +40,8 @@ can hide a stale process.
 Use Python 3.12 through 3.14. Clone this repository and
 [archive_mcp](https://github.com/dullroar/archive_mcp) as siblings.
 Archive supplies the host, policy registry, local path checks and transport.
-Use archive revision `71280ab917a5de7d5d024c3a3b3ad1dc79f025b0` or a compatible successor.
+The original registry at `71280ab917a5de7d5d024c3a3b3ad1dc79f025b0`
+has 126 routes. For all v1 routes use the [reviewed fleet](docs/suite-contracts.md#release-checks).
 Install each required peer in its own checkout with its native dependencies.
 
 ```sh
@@ -78,6 +82,7 @@ Keep the server open. Check progress with `workflow_status`.
 | Tool | Operation |
 | --- | --- |
 | `cancel_workflow` | Request a stop at a step boundary. |
+| `capabilities` | List v1 descriptors for the coordinator. |
 | `describe_tool` | Inspect a live schema, contract digest and policy. |
 | `discover_servers` | Compare live names and revisions with the registry. |
 | `list_workflows` | List saved definitions or read a selected one. |
@@ -140,7 +145,8 @@ source and record under the source root, use two relative paths instead.
 Read the private result with `workflow_status` and check `verified`, coverage,
 exclusions and source identity. This checks the record against that PNG.
 It cannot prove that a conversion retained the original's embedded tags.
-In particular, a pixel-checked WebP still needs a sidecar and stays a derivative.
+Keep the original. A pixel check and a sidecar alone give a WebP decision
+of [hold](docs/suite-contracts.md#webp-review).
 
 ## Workflow rules
 
@@ -160,8 +166,9 @@ In particular, a pixel-checked WebP still needs a sidecar and stays a derivative
   Pass sample `parameters` to `save_workflow` with a name and workflow.
   Pass the returned `workflow_id` and actual `parameters` to plan the next job.
 - Keep the source tree stable. Exact inputs and expanded files are hashed.
-  Directory queries use the peer's own scan rules. A directory scan is not
-  a frozen inventory. Use an exact manifest for decisions about individual files.
+  Native directory queries use the peer's scan rules. A supported v1
+  directory request also pins the selected files and checks for changes.
+  Use an exact manifest for decisions about individual files.
 - Only reviewed reads allow `retries` (zero through two). A failed step blocks
   its dependents. Cancellation waits for the current step. An interrupted write
   without a verified receipt requires inspection and a new plan.
@@ -176,7 +183,7 @@ In particular, a pixel-checked WebP still needs a sidecar and stays a derivative
 Run the [template gate](AGENTS.md#local-and-hosted-verification), then use
 the orchestrator environment for `python -m unittest -v` and `python smoke.py`.
 The unit tests route every reviewed pair through simulated peer sessions.
-The smoke test exercises all eleven tools against a real archive server.
+The smoke test exercises discovery and all eleven workflow tools against a real archive server.
 Use `python smoke.py --fleet` with seven stable checkouts to check exact
 tool names and run real document, image, suffix and private record handoffs.
 The test uses temporary synthetic files. It fails if a peer changes during

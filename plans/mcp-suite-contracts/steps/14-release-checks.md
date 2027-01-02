@@ -1,6 +1,6 @@
 ---
 id: 14-release-checks
-status: pending
+status: done
 depends_on: [13-webp-roundtrip]
 requirements: [S1, S2, S3, S4, S5, S6]
 touches:
@@ -14,9 +14,9 @@ lane: peer-wave
 agent: codex
 gate: python3 suite_live.py acceptance --wave peers
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T05:34:33Z"
+evidence: gate passed 2027-01-02 at tree 7ebb4858d4b2 (driver-verified)
 ---
 
 # Prove compatibility and document the rollout
@@ -48,6 +48,62 @@ subject to the full and hosted gates in the plan.
 ## Record
 
 Record the unchanged gate, result, date and commit in `evidence`. See [the goal](../goal.md) for stop and resume rules.
+
+### Commands and results
+
+- `git status --short --branch`, `git log -5 --oneline` and
+  `git rev-parse HEAD` showed a clean step branch at `a0e9434`.
+  `date -u` gave 2027-01-02 UTC.
+  `python3 scripts/plan_preflight.py plans/mcp-suite-contracts`
+  reported zero errors and zero notes.
+  `python3 plans/mcp-suite-contracts/tools/check_wave.py verify`
+  returned the seven heads in [the record](../records/acceptance.md).
+- `cat`, `head`, `tail`, `wc -l`, `sed`, `rg`, `git show`,
+  `git -C "$REPOS_ROOT/archive_mcp" show`, `git -C` with `grep` on
+  archive and FFmpeg, and `python3 -c` and `python3 -B -c` probes
+  checked the instructions, environment, old host, policies, roles,
+  schemas, fixture calls and guide. Some searches had no match.
+  The first guide probe compiled both forms to the same arguments.
+- `timeout 8 python3 -c 'import asyncio,anyio;print(asyncio.run(anyio.to_thread.run_sync(str,1)))'`
+  exited 124 inside the sandbox and printed 1 outside.
+  `python3 -m unittest -v test_suite_examples` ran three tests with exit 0.
+  They included active and archived fixture lookup.
+  `python3 -m unittest test_suite_examples test_suite_arguments test_suite_results test_result_coverage test_engine.Jobs.test_approval_lock_output_and_private_results test_engine.Jobs.test_no_source_output_or_state_overlap`
+  stalled in the sandbox after 40 tests. `ps -eo pid,ppid,etime,comm --sort=-pid`
+  saw only sandbox processes. `pgrep -af` identified the test command.
+  `kill -TERM` stopped that process with exit 143. The same test command
+  ran all 42 tests outside the sandbox with exit 0.
+- Focused `timeout 200 python3 -B -c` probes ran outside the sandbox.
+  They staged `suite_live.candidates("peers")` before importing the host.
+  The first checked `legacy`, `old_host` and `live_examples`.
+  The public schema accepted JPEG for the video grid. The native call
+  returned `ffmpeg.create_contact_sheet.invalid_input`. The peer requires
+  PNG. Both guide forms now use PNG. The direct replay and the final
+  planned `live_examples` probe each exited 0.
+- `python3 suite_live.py acceptance --wave peers` ran once outside the
+  sandbox before the implementation commit. It exited 0 in about
+  178 seconds including launch and polling.
+  The [compatibility record](../records/acceptance.md) gives the results,
+  limits and release checks. No required check skipped. The driver owns
+  the repeat under load and the full level. The operator owns the
+  published replay and hosted verification.
+- `git diff --stat`, `git diff README.md`, `git diff suite_live.py`,
+  `git status --porcelain`, `git diff --name-only` and `git diff --check`
+  checked scope and whitespace. `python3 scripts/secret_guard.py --paths README.md docs/README.md docs/suite-contracts.md suite_live.py test_suite_examples.py`
+  found no issues. `python3 scripts/check_context.py` reported five checks OK.
+  `git add -- README.md docs/README.md docs/suite-contracts.md suite_live.py test_suite_examples.py`
+  staged the implementation. Git used the linked index outside the sandbox.
+  `git diff --cached --check`, `git diff --cached --stat` and
+  `python3 scripts/secret_guard.py --staged` checked both commits.
+  `git commit -m "Check suite compatibility and replay native and v1 guide examples"`
+  saved `fa92e51`.
+- `python3 scripts/build_indexes.py` left the indexes unchanged.
+  `python3 scripts/check_context.py` reported five checks OK.
+  The evidence commit uses
+  `git add -- plans/mcp-suite-contracts/records/acceptance.md plans/mcp-suite-contracts/steps/14-release-checks.md`
+  and `git commit -m "Record step 14 compatibility evidence"`.
+  Check both commits with `git diff --check a0e9434 HEAD`,
+  `git diff --name-only a0e9434 HEAD` and `git status --short --branch`.
 
 ## Resume notes
 
