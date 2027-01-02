@@ -1,0 +1,56 @@
+---
+id: 12-live-contracts
+status: pending
+depends_on: [11-verify-children]
+requirements: [S1, S2, S3, S4, S5]
+touches:
+  - suite_live.py
+  - test_suite_live.py
+  - smoke.py
+  - test_engine.py
+  - test_suite_discovery.py
+  - plans/mcp-suite-contracts/tools/check_wave.py
+lane: peer-wave
+agent: codex
+gate: python3 suite_live.py verify --wave peers
+test_level: full
+claimed_by: ""
+claimed_at: ""
+evidence: ""
+---
+
+# Verify the complete direct and orchestrated routes
+
+## Change
+
+Use the verified heads from 11. Prepare private clean candidate directories
+with the correct peer names and versions. Set the repo parent and native
+interpreter paths before importing the host. Keep existing sessions isolated.
+Launch fresh peers and the parent. Check `tools/list`, v1 discovery,
+`describe_tool`, registry policies, host routes and both input and output
+schemas for every qualified pair. Compare direct calls and planned calls on
+the same synthetic fixtures. Replay the original workflow examples. Keep
+the eleven baseline workflow methods and the original receipt checks.
+
+Run video frame to image inspection, ZIP extraction to GPX validation,
+mailbox to EML and attachment inspection, closed review index to SQLite
+schema, standalone document to attributes, and image to private record.
+Check pagination, hashes and grants at each edge. Test legacy peers, one
+missing peer, stale policy, a failed batch row, cancellation and restart.
+Read-only probes and simulated routes cannot count as native write evidence.
+Use explicit fixture approvals only for the named synthetic operations.
+
+## Done when
+
+Every expected key and schema is accounted for. The live check fails on
+equal-count substitution, fixture omission, changed source, stale grant,
+incomplete handoff and an unverified file. Report native, simulated and
+unavailable cases separately. No required case can skip.
+
+## Record
+
+Record the unchanged gate, result, date and commit in `evidence`. See [the goal](../goal.md) for stop and resume rules.
+
+## Resume notes
+
+(none)
