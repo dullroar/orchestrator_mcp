@@ -139,9 +139,13 @@ _CSV = dict(export_summary_csv='summary.v1', export_points_csv='points.v1',
 
 
 def _gpx(tool, data):
-    if tool == 'write_gpx':
+    if tool in ('write_gpx', 'write_kml'):
         _counts(data, 'points', 'segments', 'waypoints', 'bytes')
         _check(data['verified'] is True and data['bytes'] and _text(data['output_path']))
+        if tool == 'write_kml':
+            _counts(data, 'resolved_count')
+            _check(data['resolved_count'] == 1 and _strings(data['warnings'])
+                   and set(data['warnings']) <= {'times_omitted', 'metadata_omitted', 'grouping_omitted'})
         return [_item(0)]
     _check(data.get('schema', 'gpx_mcp.v1') == 'gpx_mcp.v1')
     if tool in ('aggregate_gpx', 'compare_gpx'):
@@ -1138,7 +1142,51 @@ def _coordinator(tool, data):
     return [_item(data['job_id'])]
 
 
+def _webp(tool, data):
+    # Check the private shape. Only the independent proof can decide preservation.
+    from webp_proof import VALIDATOR, SCHEMA
+
+    def member(key, kind=None):
+        schema = SCHEMA['$defs'][kind] if kind else SCHEMA['properties'][key]
+        _check(VALIDATOR.evolve(schema=schema).is_valid(data[key]))
+
+    if tool == 'transfer_webp_metadata' and data['status'] == 'preview':
+        member('preview')
+        _check(data['preview']['private'] is True and _text(data['preview_token']))
+        return [_item(0)]
+    _check(data['status'] == 'ok')
+    if tool == 'inventory_webp_source':
+        member('source', 'file')
+        member('inventory', 'inventory')
+    elif tool == 'verify_webp_pixels' and 'staged' in data:
+        _check('pixels' not in data)
+        member('staged', 'file')
+        member('encoder', 'tool')
+        member('pixel_reader', 'tool')
+    else:
+        key = {'verify_webp_pixels': 'pixels', 'verify_webp_metadata': 'embedded',
+               'transfer_webp_metadata': 'transfer'}[tool]
+        member(key)
+        receipt = data[key]
+        _check(receipt['status'] == 'verified')
+        if key == 'transfer':
+            _check(receipt['redacted'] is False and _text(data['destination']))
+        elif key == 'pixels':
+            _check(receipt['lossless'] and receipt['coverage'] == 'full_rgba8_including_transparent_rgb')
+        else:
+            _check(receipt['origin'] == 'final_webp')
+    return [_item(0)]
+
+
 def _items(server, tool, data, proofs):
+    if tool == 'capabilities' and 'contract_version' in data:
+        contract.validate('discovery', data)
+        _check(data['server'] == server and data['status'] == 'ok')
+        for op in data['operations']:
+            _check(op == contract.operation(server, op['tool']))
+        return [_item(op['tool']) for op in data['operations']]
+    if tool in ('inventory_webp_source', 'transfer_webp_metadata', 'verify_webp_metadata', 'verify_webp_pixels'):
+        return _webp(tool, data)
     if tool == 'list_roots':
         _check(_strings(data['input_roots']) and _strings(data['output_roots']))
         return [_item(0)]
@@ -1184,6 +1232,9 @@ def _project(result, data, op, seen_cursors, is_error):
     _check(data.get('ok', True) is True)
     _check(all(type(data[k]) is bool for k in ('dry_run', 'complete', 'partial') if k in data))
     page = op['continuation']
+    if tool == 'capabilities' and 'contract_version' not in data:
+        _check(server in ('archive', 'mbox', 'file_metadata', 'vips'))
+        page = None
     if page and not (server == 'orchestrator' and tool == 'list_workflows' and 'workflow' in data):
         cursor = data[page['next']]
         if cursor is not None:

@@ -5,6 +5,7 @@ ORCHESTRATOR_<INTERNAL_ID>_PYTHON to an absolute interpreter for staging.
 Pass the returned environment to a fresh process inside the context.
 """
 import argparse
+import hashlib
 from contextlib import contextmanager
 import os
 from pathlib import Path
@@ -15,6 +16,16 @@ import tempfile
 
 PLAN = Path(__file__).resolve().parents[1]
 CHILD = 'suite-contracts-v1'
+# Step 14 records the squash commits. Tree pins cover code and archived plans.
+PUBLISHED = {
+    'archive_mcp': ('1d3b7d2e4aae7dc3020be787361209c0c935915b', 'f40d1af6e3d38fbf7407026633887a54e6cb201b'),
+    'ffmpeg_mcp': ('a44c334bfb60fd5d821b88ea2d515c4a9741c967', '2506834d4da5126ce03b4c95112b96985dd1e90a'),
+    'gpx_mcp': ('cd6f492babe86e2687a6922de483f1adb92cdb2d', '6a63a0f69423c15aaac87b5089a87bd30c98ff38'),
+    'mbox_mcp': ('9486eb2b6855cfd983d81b8424b8c31e3d169ab5', '76e765254c6362d30fd3452a236771fe8e6c8aa5'),
+    'metadata_mcp': ('92a98ce366ad71f94d5f6cd1f04fbbf1036bb466', '09a401211a88ed2c91ea8b78531ec0797bdd5902'),
+    'pandoc_mcp': ('9bf1b7e58a216056fa1c869eb6a0e0dd85bad202', '21e6020cdcc8b4d94448645ef84fd1ed2734581c'),
+    'vips_mcp': ('8c7d752a73846ab3da8e7acb8cf70f7ca3805112', 'd054a029fe35b8f550ffea8ee720913b43a5ab71'),
+}
 # fanout.digest includes every path and byte, including the original gates.
 SEEDS = {
     'archive_mcp': '7309925cee589496ce4a70631c8989a36faea22046d1e233508d2adfce07bf3e',
@@ -181,9 +192,64 @@ def interpreters():
     return settings
 
 
+def published_heads(parent, plan=PLAN):
+    """Check independent release copies without needing a runner or wave state."""
+    require(parent.is_absolute() and parent.resolve(strict=True) == parent, 'invalid release parent')
+    require(PUBLISHED.keys() == SEEDS.keys(), 'wrong release set')
+    heads = {}
+    for name, (revision, tree) in PUBLISHED.items():
+        repo = parent / name
+        require(repo.resolve(strict=True) == repo, 'substituted checkout: ' + name)
+
+        def git(*args):
+            return subprocess.check_output(['git', '--no-replace-objects', '-C', str(repo), *args],
+                                           text=True, timeout=30).strip()
+
+        require(git('rev-parse', '--show-toplevel') == str(repo)
+                and git('rev-parse', 'HEAD', 'HEAD^{tree}').splitlines() == [revision, tree],
+                'wrong published revision: ' + name)
+        require(not git('status', '--porcelain', '--untracked-files=all')
+                and (repo / 'server.py').resolve(strict=True) == repo / 'server.py',
+                'dirty or substituted checkout: ' + name)
+        seed = plan / 'seeds' / name
+        require(seed.resolve(strict=True) == seed, 'substituted seed')
+        digest = hashlib.sha256()
+        for path in sorted(seed.rglob('*'), key=lambda p: p.as_posix()):
+            require(not path.is_symlink(), 'substituted seed file')
+            if path.is_file():
+                rel = path.relative_to(seed)
+                key = f'plans/{CHILD}/{rel.as_posix()}'
+                digest.update(key.encode() + b'\0' + hashlib.sha256(path.read_bytes()).hexdigest().encode() + b'\n')
+                if rel.parts[0] == 'steps':
+                    archived = repo / 'plans/archive' / CHILD / rel
+                    def gate(step):
+                        line, = (s for s in step.read_text(encoding='utf-8').splitlines() if s.startswith('gate: '))
+                        return line
+                    require(gate(archived) == gate(path), 'changed published gate: ' + name)
+        require(digest.hexdigest() == SEEDS[name], 'changed seed: ' + name)
+        heads[name] = revision
+    return heads
+
+
 @contextmanager
-def candidates(plan=PLAN):
+def candidates(plan=PLAN, *, published=None):
     """Yield (subprocess environment overrides, exact heads) for fresh, detached clones."""
+    if published is not None:
+        heads = published_heads(published, plan)
+        # Never import ignored files or caches from the supplied copies.
+        with tempfile.TemporaryDirectory(prefix='suite-release-') as tmp:
+            for name, head in heads.items():
+                dest = Path(tmp) / name
+                for command in (['init', '-q', str(dest)],
+                                ['-C', str(dest), 'fetch', '-q', '--no-tags', '--depth=1',
+                                 str(published / name), head],
+                                ['-C', str(dest), 'checkout', '--quiet', '--detach', head]):
+                    subprocess.run(['git', '--no-replace-objects', *command], check=True, timeout=60)
+            require(published_heads(Path(tmp), plan) == heads, 'release changed during staging')
+            yield dict(interpreters(), ORCHESTRATOR_REPOS=tmp), heads
+            require(published_heads(Path(tmp), plan) == heads, 'changed release')
+        require(published_heads(published, plan) == heads, 'published checkout changed')
+        return
     with runner() as (fanout, _):
         wave = reviewed(fanout, plan)
         heads = verified_heads(fanout, wave)
@@ -200,6 +266,10 @@ def candidates(plan=PLAN):
                         and (dest / 'server.py').resolve() == dest / 'server.py', 'invalid checkout: ' + name)
             require(verified_heads(fanout, wave) == heads, 'wave changed during staging')
             yield dict(settings, ORCHESTRATOR_REPOS=tmp), heads
+            require(verified_heads(fanout, wave) == heads, 'wave changed during replay')
+            for name, head in heads.items():
+                clean(fanout, parent / name)
+                require(fanout.ref(parent / name, 'HEAD') == head, 'changed candidate: ' + name)
 
 
 if __name__ == '__main__':

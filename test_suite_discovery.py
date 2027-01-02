@@ -113,10 +113,12 @@ class Local(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(read()['warnings'], ['contract_changed'])
 
     def test_seed_exports_for_all_seven_peers(self):
-        for name, tools in ALLOWED.items():
+        for name, installed in ALLOWED.items():
             owner = public(name)
-            ops = json.loads(json.dumps(export_descriptors(owner)))
+            tools = set(export_descriptors(owner, legacy=True))
+            ops = json.loads(json.dumps(export_descriptors(owner, seed=True)))
             self.assertEqual(ops.keys(), tools | {CAP})
+            self.assertIn(installed, (tools, export_descriptors(owner).keys()))
             for tool in tools - {CAP}:
                 self.assertEqual(ops[tool], operation(owner, tool))
             signature = discovery_signature(owner)
@@ -176,7 +178,7 @@ class Peer(unittest.IsolatedAsyncioTestCase):
                                 ('metadata', (dict(EMPTY[0], additionalProperties=False), output))]:
             clients = fleet(name, {CAP: signature})
             page = await read_peer(clients, name, CAP)
-            self.assertEqual(page['operations'], [operation(public(name), CAP)])
+            self.assertEqual(page['operations'], [operation(public(name), CAP, legacy=True)])
             self.assertEqual(page['server'], public(name))
             clients[name][0].call_tool.assert_not_called()
         for name, probe in [('ffmpeg', 'list_media_formats'), ('vips', 'list_image_formats'),
@@ -192,8 +194,8 @@ class Peer(unittest.IsolatedAsyncioTestCase):
             clients['mbox'][0].call_tool.assert_not_called()
         for name in ['gpx', 'mbox']:
             clients = fleet(name, {CAP: discovery_signature(name), 'list_roots': EMPTY})
-            if name == 'mbox':
-                clients.diagnostics[name]['host_enabled'] = ['list_roots']
+            # Simulate the original GPX host without a discovery route.
+            clients.diagnostics[name]['host_enabled'] = ['list_roots']
             self.assertEqual((await read_peer(clients, name, 'list_roots'))['status'], 'error')
             clients[name][0].call_tool.assert_not_called()
         self.clients['mbox'][1]['list_roots'].output_schema = None

@@ -119,6 +119,10 @@ def _describe(row, spec, table):
     inputs = [binding(name, False) for name in spec['inputs']]
     outputs = [binding(name, True) for name in spec['outputs']]
     options = spec['options']
+    if tool == 'capabilities' and 'contract_version' in paths:
+        options = ['contract_version', 'tool', 'limit', 'cursor']
+    if server == COORDINATOR and tool == 'workflow_status' and 'contract_version' in paths:
+        options = [*options, 'contract_version']
     reserved = set() if server == COORDINATOR else OPTIONS | {'root', 'root_id', 'overwrite'}
     require(covered | set(options) == {k for k in paths if '.' not in k} - reserved,
             'unclassified_field')
@@ -126,8 +130,9 @@ def _describe(row, spec, table):
              if k in paths and k.split('.')[0] in options}
     units.update(spec.get('units', {}))
     page = None
-    if 'page' in spec:
-        page = dict(table['pages'][spec['page']], terminal=None, query='same_selection')
+    page_key = 'cursor' if tool == 'capabilities' and 'cursor' in options else spec.get('page')
+    if page_key:
+        page = dict(table['pages'][page_key], terminal=None, query='same_selection')
         require(page['field'] in options and VALUES.get(page['field']) == page['next']
                 and page['type'] == paths[page['field']].split('|')[0], 'invalid_continuation')
     exception = spec.get('native_only')
@@ -141,7 +146,9 @@ def _describe(row, spec, table):
     proofs = ['native_status']
     if outputs or tool in {'extract', 'run_extraction_job', 'apply_metadata_manifest'}:
         proofs.append('artifact_receipt_if_written')
-    if spec['action'] == 'verify':
+    if 'proof' in spec:
+        proofs.append(spec['proof'])
+    elif spec['action'] == 'verify':
         proofs.append(spec['meaning'])
     op = dict(tool=tool, action=spec['action'], subject=spec['subject'], meaning=spec['meaning'],
               inputs=inputs, outputs=outputs, schema_digest=row['schema_digest'],
@@ -170,13 +177,23 @@ def build(catalog, table):
 
 
 @cache
-def _catalog():
-    return loads(BASELINE.read_text(encoding='utf-8'))
+def _catalog(legacy=False):
+    catalog = loads(BASELINE.read_text(encoding='utf-8'))
+    if legacy:
+        return catalog
+    rows = indexed(catalog)
+    changes = indexed(loads(BASELINE.with_name('v1-delta.json').read_text(encoding='utf-8')))
+    rows.update(changes)
+    return dict(operations=[rows[key] for key in sorted(rows)])
 
 
 @cache
-def _operations():
-    return build(_catalog(), ROLES)
+def _operations(legacy=False):
+    if not legacy:
+        return build(_catalog(), ROLES)
+    catalog = _catalog(True)
+    table = ROLES['operations']
+    return build(catalog, dict(ROLES, operations={s+'.'+t: table[s+'.'+t] for s, t in indexed(catalog)}))
 
 
 @cache
@@ -184,10 +201,11 @@ def _rows():
     return indexed(_catalog())
 
 
-def operation(server, tool):
+def operation(server, tool, *, legacy=False):
     """Return a fresh advisory descriptor. Never interpret a bare name as a route."""
-    require((server, tool) in _operations(), 'unknown_operation')
-    return deepcopy(_operations()[server, tool])
+    ops = _operations(True) if legacy else _operations()
+    require((server, tool) in ops, 'unknown_operation')
+    return deepcopy(ops[server, tool])
 
 
 def candidates(action, subject=None):

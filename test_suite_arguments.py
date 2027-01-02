@@ -88,6 +88,7 @@ class Arguments(unittest.TestCase):
             'clips': ('input', ['z.mp4', 'a.mp4', 'z.mp4']), 'subtitles': ('subtitles', 'en.srt'),
             'path': ('path', 'a.jpg'), 'source': ('source', 'a.jpg'), 'donor': ('donor', 'b.jpg'),
             'record': ('record', 'a.metadata.json'), 'left': ('left', 'a.jpg'), 'right': ('right', 'b.jpg'),
+            'staged': ('staged', 'stage.webp'), 'final': ('final', 'final.webp'),
             'tracks': ('paths', ['a.gpx', 'b.gpx']), 'geometry': ('paths', ['a.gpx']),
             'a': ('path_a', 'a.gpx'), 'b': ('path_b', 'b.gpx'),
             'mailbox': ('path', 'a.mbox'), 'message': ('path', 'a.eml'),
@@ -98,7 +99,9 @@ class Arguments(unittest.TestCase):
         destinations = dict(destination='destination', media_file='output', media_output='output',
                             output_path='output_path', document_output='output_file', image_file='output_file',
                             image_output='output_file', new_folder='output_directory', folder='output_directory')
-        options = dict(token=REF, plan_id=REF, action='verify', subtitle_index=0, timestamp_seconds=2,
+        options = dict(encoder=dict(id='encoder', version='1'), pixel_reader=dict(id='reader', version='1'),
+                       record_sha256='1'*64, preview_sha256='2'*64, source_sha256='3'*64, final_sha256='4'*64,
+                       token=REF, plan_id=REF, action='verify', subtitle_index=0, timestamp_seconds=2,
                        turn='clockwise_90', start_seconds=0.5, end_seconds=3, fields=['title'],
                        author='Sample', copyright='Sample', description='Sample', latitude=1.0, longitude=2.0,
                        profile='photo_location_and_serials', operations=[dict(op='set', field='title', value='A')],
@@ -109,6 +112,12 @@ class Arguments(unittest.TestCase):
         for (server, tool), op in contract._operations().items():
             if server == 'orchestrator':
                 continue
+            if (server, tool) not in contract._operations(True):
+                import runtime
+                if (runtime.internal(server), tool) not in runtime.REGISTRY:
+                    with self.assertRaisesRegex(ValueError, 'unapproved_tool'):
+                        prepare(Task(id='call', server=server, tool=tool))
+                    continue
             spec = contract.ROLES['operations'][server + '.' + tool]
             header = dict(id='call', server=server, tool=tool)
             with self.subTest(server=server, tool=tool):

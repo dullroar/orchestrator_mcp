@@ -13,7 +13,7 @@ from runtime import (REGISTRY, Manifest, Step, Workflow, artifact, component,
 OPTIONS = {'input_root', 'output_root', 'allow_hydration', 'allow_appdata_write', 'include_hidden'}
 PATHS = {'input', 'input_path', 'input_paths', 'subtitles', 'overlay_path', 'source', 'donor',
          'path', 'paths', 'path_a', 'path_b', 'identities_path', 'input_directory', 'directory',
-         'record'}
+         'record', 'staged', 'final'}
 DEST = {'output', 'destination', 'output_directory', 'output_path', 'output_file'}
 METADATA_SCANS = {'audit_sensitive_metadata', 'export_metadata_csv', 'find_inconsistent_metadata',
                   'find_missing_metadata', 'inventory_document_metadata'}
@@ -61,7 +61,7 @@ def relative(value, glob=False):
     return value
 
 
-def prepare(task, previous=None):
+def prepare(task, previous=None, *, handoffs=None):
     """Return the checked arguments, dependencies, source paths and choice of input root."""
     require(task.request is None, 'uncompiled_request')
     paths, deps = set(), set(task.depends)
@@ -88,6 +88,8 @@ def prepare(task, previous=None):
                 if previous is not None:
                     require(previous[ref].get('status', 'ok') == 'ok', 'incomplete_producer')
                     require(name in previous[ref]['files'], 'unverified_file')
+                    if handoffs is not None:
+                        handoffs.add((ref, name))
                 return name
             if '$result' in value:
                 ref = value['$result']

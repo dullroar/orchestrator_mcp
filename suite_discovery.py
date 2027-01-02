@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 from runtime import REGISTRY, contract, public, require
 from suite_advertise import REVIEWED_PROTOCOL, error, schema_digest
 from suite_catalog import COORDINATOR
-from suite_contract import SCHEMA, _rows, loads, operation, validate
+from suite_contract import SCHEMA, _operations, _catalog, indexed, loads, operation, validate
 
 
 # Proposed discovery signatures only. Step 12 checks the candidate schemas.
@@ -38,7 +38,7 @@ def discovery_signature(server):
     if server in LEGACY:
         fields['contract_version']['default'] = None
         # Archive also accepts the original optional scope arguments.
-        for key, default in _rows()[server, CAP]['inputs']['defaults'].items():
+        for key, default in indexed(_catalog(True))[server, CAP]['inputs']['defaults'].items():
             fields[key] = (dict(default=None, anyOf=[dict(type='string'), dict(type='null')])
                            if default is None else dict(default=default, type='boolean'))
     else:
@@ -50,7 +50,7 @@ def discovery_signature(server):
 def _capability(server):
     inputs, output = discovery_signature(server)
     if server in LEGACY:
-        op = operation(server, CAP)
+        op = operation(server, CAP, legacy=True)
     else:
         op = dict(tool=CAP, action='discover', subject=ADDITIONS[server] + '.capabilities',
                   meaning='support', inputs=[], outputs=[], units={}, approval='none',
@@ -68,17 +68,14 @@ def _capability(server):
     return op
 
 
-def export_descriptors(server, *, legacy=False):
+def export_descriptors(server, *, legacy=False, seed=False):
     """Return a fresh JSON object for one public server. Ship it with suite_advertise.py."""
-    result = {tool: operation(owner, tool) for owner, tool in _rows() if owner == server}
+    original = legacy or seed
+    roster = _operations(True) if original else _operations()
+    result = {tool: operation(owner, tool, legacy=original) for owner, tool in roster if owner == server}
     require(result, 'unknown_server')
-    if not legacy:
+    if seed:
         result[CAP] = _capability(server)
-        if server == COORDINATOR:
-            for tool, digest in WORKFLOW_DIGESTS.items():
-                result[tool]['schema_digest'] = digest
-            result['workflow_status']['options'].append(
-                dict(field='contract_version', type='integer|null', required=False))
     return result
 
 
@@ -86,14 +83,14 @@ def _check_route(clients, name, op):
     tool = op['tool']
     rule = REGISTRY.get((name, tool))
     require(rule and name in clients and tool in clients.diagnostics[name]['host_enabled'], 'disabled')
-    require((rule.effect, rule.private, rule.timeout_seconds) ==
-            (op['effect'], op['private'], op['limits']['timeout_seconds']), 'policy_changed')
+    require((rule.effect, rule.private, rule.timeout_seconds, rule.retryable) ==
+            (op['effect'], op['private'], op['limits']['timeout_seconds'], op['effect'] == 'read'),
+            'policy_changed')
     require(contract(clients, name, tool)[1] == op['schema_digest'], 'contract_changed')
 
 
 async def _request(clients, name, query):
-    # Host.call(server, tool, **args) cannot pass a native argument named
-    # "tool". Only send this read after checking its policy and exact digest.
+    # The discovery reader also supports older hosts without a positional selector.
     _check_route(clients, name, _capability(public(name)))
     session, tools, _ = clients[name]
     spec = tools[CAP]
@@ -151,7 +148,7 @@ async def read_peer(clients, name, tool=None):
         tools = clients[name][1]
         if CAP in tools:
             digest = contract(clients, name, CAP)[1]
-            old = server in LEGACY and digest == operation(server, CAP)['schema_digest']
+            old = server in LEGACY and digest == operation(server, CAP, legacy=True)['schema_digest']
         else:
             require(server not in LEGACY, 'missing_capabilities')
             old = True

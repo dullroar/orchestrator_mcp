@@ -159,7 +159,7 @@ class DomainSeeds(unittest.TestCase):
             with self.subTest(server=server):
                 self.assertEqual((seed(server) / 'fixtures/suite_advertise.py').read_bytes(), helper)
                 ops = fixture(server, 'descriptors')
-                self.assertEqual(ops, export_descriptors(server))
+                self.assertEqual(ops, export_descriptors(server, seed=True))
                 for op in ops.values():
                     validate('operation', op)
                 example = fixture(server, 'discovery')
@@ -234,6 +234,10 @@ class DomainSeeds(unittest.TestCase):
 def check_target(server):
     """Run only the target's plan readers in a disposable plan tree."""
     target = Path(os.environ['REPOS_ROOT']) / (server + '_mcp')
+    def copy_base(path, dest):
+        dest.write_bytes(subprocess.check_output(['git', 'show', 'refs/heads/main:' + path],
+                                                  cwd=target, timeout=10))
+
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         # Stop ctx_common.repo_root at the copy, even inside another checkout.
@@ -244,18 +248,18 @@ def check_target(server):
         shutil.copytree(seed(server), root / plan)
         (root / 'memory').mkdir()
         for folder in ('plans', 'memory', 'scripts'):
-            shutil.copyfile(target / folder / 'AGENTS.md', root / folder / 'AGENTS.md')
+            copy_base(folder + '/AGENTS.md', root / folder / 'AGENTS.md')
         names = ['ctx_common.py', 'build_indexes.py', 'plan_preflight.py']
         if server in ('ffmpeg', 'pandoc'):
             names.append('build_context_indexes.py')
         if server == 'mbox':
             # Mailbox uses the pinned plans.schema and plans.graph controls.
             names.extend(['check_context.py', 'controls-requirements.txt'])
-            shutil.copyfile(target / 'controls.toml', root / 'controls.toml')
+            copy_base('controls.toml', root / 'controls.toml')
         else:
             names.append('check_plan.py')
         for name in names:
-            shutil.copyfile(target / 'scripts' / name, scripts / name)
+            copy_base('scripts/' + name, scripts / name)
 
         def run(script, *args):
             process = subprocess.run([sys.executable, 'scripts/' + script, *args], cwd=root,

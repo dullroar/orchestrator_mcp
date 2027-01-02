@@ -33,7 +33,7 @@ PEERS = {'vips_mcp': 'vips', 'metadata_mcp': 'file_metadata'}
 def discovery_fixture(server):
     inputs, output = discovery_signature(server)
     protocol = portable.REVIEWED_PROTOCOL
-    descriptors = export_descriptors(server)
+    descriptors = export_descriptors(server, seed=True)
     query = dict(contract_version=1, tool='capabilities', limit=20)
     schemas = {'capabilities': (inputs, output)}
 
@@ -129,7 +129,7 @@ class ImageSeeds(unittest.TestCase):
                 self.assertEqual(read(fixtures / 'webp-proof.schema.json'),
                                  read(ROOT / 'contracts/webp-proof.schema.json'))
                 for name, data in [('webp', expected), ('discovery', discovery_fixture(server)),
-                                   ('descriptors', export_descriptors(server))]:
+                                   ('descriptors', export_descriptors(server, seed=True))]:
                     # Compare JSON types as well as values (True == 1 in Python).
                     actual = loads(read(fixtures / (name + '.json')))
                     self.assertEqual(json.dumps(actual, sort_keys=True), json.dumps(data, sort_keys=True), name)
