@@ -7,10 +7,13 @@ from unittest.mock import patch
 
 import suite_catalog as catalog
 from host import Fleet, _diagnostics, _tools
-from runtime import ALLOWED, REGISTRY, public
+from runtime import REGISTRY as installed, internal, public
 
 
 REVISION = 'a' * 40
+ORIGINAL = catalog.indexed(json.loads(catalog.BASELINE.read_bytes()))
+REGISTRY = {(internal(s), t): installed[internal(s), t] for s, t in ORIGINAL if s != 'orchestrator'}
+ALLOWED = {name: {t for s, t in REGISTRY if s == name} for name, _ in REGISTRY}
 
 
 class Session:
@@ -38,6 +41,10 @@ class Session:
 
 class Discovery(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
+        # Run the original pagination, drift and disabled tests on the original host.
+        self.enterContext(patch('host.ALLOWED', ALLOWED))
+        self.enterContext(patch.object(catalog, 'ALLOWED', ALLOWED))
+        self.enterContext(patch.object(catalog, 'REGISTRY', REGISTRY))
         self.peers = {name: Session(tools) for name, tools in ALLOWED.items()}
         self.workflow = Session(catalog.READS | catalog.WRITES)
         self.dirty = set()

@@ -20,7 +20,7 @@ def check_fleet(live):
     assert live['in_sync'] and live['available'] == live['enabled'] == live['registered'] == len(REGISTRY), live
 
 
-async def smoke(base, full):
+async def smoke(base, full, *, clip=None):
     source, out = base / 'inputs', base / 'derivatives'
     source.mkdir()
     out.mkdir()
@@ -60,6 +60,15 @@ async def smoke(base, full):
             dict(id='media', server='ffmpeg', tool='list_media_formats'),
             dict(id='mail', server='mbox', tool='capabilities'),
             dict(id='routes', server='gpx', tool='list_roots'),
+        ])
+    if clip is not None:
+        (source / 'sample.mp4').write_bytes(clip.read_bytes())
+        steps.extend([
+            dict(id='probe', server='ffmpeg', tool='probe', arguments=dict(input='sample.mp4')),
+            dict(id='frame', server='ffmpeg', tool='generate_thumbnail', depends=['probe'],
+                 arguments=dict(input='sample.mp4', timestamp_seconds=2, output='frame.jpg')),
+            dict(id='dimensions', server='vips', tool='get_info',
+                 arguments=dict(input_path={'$file': 'frame', 'path': 'frame.jpg'})),
         ])
     sample = dict(doc='tiny.md')
 
@@ -119,6 +128,10 @@ async def smoke(base, full):
         assert report['status'] == 'verified', report
         assert (await call('verify_workflow', job_id=job_id))['status'] == 'verified'
         assert (await call('workflow_status', job_id=job_id, result_step='pack'))['file_count'] == 1
+        if clip is not None:
+            dimensions = (await call('workflow_status', job_id=job_id, result_step='dimensions'))['result']
+            assert (dimensions['width'], dimensions['height']) == (320, 180)
+            assert clip.read_bytes() == (source / 'sample.mp4').read_bytes()
         if full:
             saved = await call('workflow_status', job_id=job_id, result_step='save_record')
             verified = await call('workflow_status', job_id=job_id, result_step='verify_record')

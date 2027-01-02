@@ -39,7 +39,7 @@
       "type":"object","additionalProperties":false,
       "required":["role","field","kind","many","glob","required","min_count","max_resolved"],
       "properties":{
-        "role":{"enum":["source","destination","loose","subtitles","donor","record","left","right","pairs","references","candidates","identities","overlay"]},
+        "role":{"enum":["source","destination","loose","subtitles","donor","record","left","right","pairs","references","candidates","identities","overlay","staged","final"]},
         "field":{"$ref":"#/$defs/name"},
         "kind":{"enum":["file","directory","new_directory","file_or_new_directory","message","mailbox","document","item","expected_file","member","pair","identified_file","patch","selection","landmark"]},
         "many":{"type":"boolean"}, "glob":{"type":"boolean"}, "required":{"type":"boolean"},

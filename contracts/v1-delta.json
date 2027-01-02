@@ -1,0 +1,157 @@
+{
+  "operations": [
+    {
+      "server": "archive",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "8d185b900aba0855c3261706698624457271c251647b65b33d6a3c345633f308",
+      "inputs": {"defaults":{"allow_appdata_write":false,"allow_hydration":false,"contract_version":null,"cursor":null,"include_hidden":false,"input_root":null,"limit":20,"output_root":null,"tool":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","contract_version":"integer","cursor":"string","include_hidden":"boolean","input_root":"string|null","limit":"integer","output_root":"string|null","tool":"string"},"required":[],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "ffmpeg",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "9b8240c3f5384509afa0e1d7109996ebaea3ac2b9d3641099947513372323b66",
+      "inputs": {"defaults":{"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":["contract_version"],"type":"object"},
+      "result": {"declared":false,"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "file_metadata",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "3851d0dfde477936f6d5982bf5eca41e8c5f1ff50d7fbd82f011f848d8edef39",
+      "inputs": {"defaults":{"contract_version":null,"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":[],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "file_metadata",
+      "tool": "inventory_webp_source",
+      "version": "2.4.1",
+      "schema_digest": "925cee8a0e88704f82e3587241c53fa58755ce166f05be07fbe523cbfd01dff0",
+      "inputs": {"defaults":{"allow_appdata_write":false,"allow_hydration":false,"include_hidden":false,"input_root":null,"output_root":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","include_hidden":"boolean","input_root":"string|null","output_root":"string|null","source":"string"},"required":["source"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":true,"retryable":true,"timeout_seconds":1800}
+    },
+    {
+      "server": "file_metadata",
+      "tool": "transfer_webp_metadata",
+      "version": "2.4.1",
+      "schema_digest": "843262291b9f8a5a4a85803f7eab9befe5d4c40bbf91d442e85bbb9efb36fe3e",
+      "inputs": {"defaults":{"allow_appdata_write":false,"allow_hydration":false,"expected_preview":null,"include_hidden":false,"input_root":null,"output_root":null,"preview":true,"preview_sha256":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","destination":"string","encoder":"object","encoder.id":"string","encoder.version":"string","expected_preview":"string","include_hidden":"boolean","input_root":"string|null","output_root":"string|null","pixel_reader":"object","pixel_reader.id":"string","pixel_reader.version":"string","preview":"boolean","preview_sha256":"string","record_sha256":"string","source":"string","staged":"string"},"required":["destination","encoder","encoder.id","encoder.version","pixel_reader","pixel_reader.id","pixel_reader.version","record_sha256","source","staged"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"preview","private":true,"retryable":false,"timeout_seconds":7200}
+    },
+    {
+      "server": "file_metadata",
+      "tool": "verify_webp_metadata",
+      "version": "2.4.1",
+      "schema_digest": "9fa0f1e96be823492c36d4b4c05082eb0dfe98fe7fcefdbfca78828086e62160",
+      "inputs": {"defaults":{"allow_appdata_write":false,"allow_hydration":false,"include_hidden":false,"input_root":null,"output_root":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","final":"string","final_sha256":"string","include_hidden":"boolean","input_root":"string|null","output_root":"string|null","preview_sha256":"string","source":"string","source_sha256":"string"},"required":["final","final_sha256","preview_sha256","source","source_sha256"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":true,"retryable":true,"timeout_seconds":1800}
+    },
+    {
+      "server": "gpx",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "09b8186e10fc823c9fb3527e72afa3b68c203194d8c6da8b9b30a71c07066392",
+      "inputs": {"defaults":{"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":["contract_version"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "gpx",
+      "tool": "write_kml",
+      "version": "2.4.1",
+      "schema_digest": "c830d57f688c9a416e6af45158e886705da326024586672f51c9bd084a741f42",
+      "inputs": {"defaults":{"allow_appdata_write":false,"allow_hydration":false,"include_hidden":false,"input_root":null,"output_root":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","include_hidden":"boolean","input_root":"string|null","output_path":"string","output_root":"string|null","paths":"array[string]"},"required":["output_path","paths"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"write","private":true,"retryable":false,"timeout_seconds":3600}
+    },
+    {
+      "server": "mbox",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "87ae336551c7b2413f5853b5a7d4608faa971171abaa2dd0c97a8d0a922710e7",
+      "inputs": {"defaults":{"contract_version":null,"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":[],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "orchestrator",
+      "tool": "capabilities",
+      "version": "1.0.0",
+      "schema_digest": "09b8186e10fc823c9fb3527e72afa3b68c203194d8c6da8b9b30a71c07066392",
+      "inputs": {"defaults":{"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":["contract_version"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":false,"timeout_seconds":null}
+    },
+    {
+      "server": "orchestrator",
+      "tool": "plan_workflow",
+      "version": "1.0.0",
+      "schema_digest": "ec8fd39b9c25e2209229d0de3ae131783fa53eca986ac91e37d3ccb9dd57d517",
+      "inputs": {"defaults":{"parameters":null,"workflow":null,"workflow.steps[].request":null,"workflow.steps[].retries":0,"workflow_id":null},"paths":{"output_root":"string","parameters":"object|null","source_root":"string","workflow":"object|null","workflow.steps":"array[object]","workflow.steps[].arguments":"object","workflow.steps[].depends":"array[string]","workflow.steps[].id":"string","workflow.steps[].request":"object|null","workflow.steps[].retries":"integer","workflow.steps[].server":"string","workflow.steps[].tool":"string","workflow_id":"string|null"},"required":["output_root","source_root","workflow.steps","workflow.steps[].id","workflow.steps[].server","workflow.steps[].tool"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"write","private":true,"retryable":false,"timeout_seconds":null}
+    },
+    {
+      "server": "orchestrator",
+      "tool": "save_workflow",
+      "version": "1.0.0",
+      "schema_digest": "6f2c58e8d8b3a4939382a8afff8816454fadb76e065166c41ac143182c85449b",
+      "inputs": {"defaults":{"parameters":null,"workflow.steps[].request":null,"workflow.steps[].retries":0},"paths":{"name":"string","parameters":"object|null","workflow":"object","workflow.steps":"array[object]","workflow.steps[].arguments":"object","workflow.steps[].depends":"array[string]","workflow.steps[].id":"string","workflow.steps[].request":"object|null","workflow.steps[].retries":"integer","workflow.steps[].server":"string","workflow.steps[].tool":"string"},"required":["name","workflow","workflow.steps","workflow.steps[].id","workflow.steps[].server","workflow.steps[].tool"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"write","private":true,"retryable":false,"timeout_seconds":null}
+    },
+    {
+      "server": "orchestrator",
+      "tool": "validate_workflow",
+      "version": "1.0.0",
+      "schema_digest": "4dc7faa1d3d6120010505a99125e4a09a2fe4ff7da0a71c6eb4ea528bc0f7950",
+      "inputs": {"defaults":{"parameters":null,"workflow":null,"workflow.steps[].request":null,"workflow.steps[].retries":0,"workflow_id":null},"paths":{"parameters":"object|null","workflow":"object|null","workflow.steps":"array[object]","workflow.steps[].arguments":"object","workflow.steps[].depends":"array[string]","workflow.steps[].id":"string","workflow.steps[].request":"object|null","workflow.steps[].retries":"integer","workflow.steps[].server":"string","workflow.steps[].tool":"string","workflow_id":"string|null"},"required":["workflow.steps","workflow.steps[].id","workflow.steps[].server","workflow.steps[].tool"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":true,"retryable":false,"timeout_seconds":null}
+    },
+    {
+      "server": "orchestrator",
+      "tool": "workflow_status",
+      "version": "1.0.0",
+      "schema_digest": "9bcc94afa51c053d8a4a93d3e1b9c13afab38ea35543e164f7d3bc95adbf3c29",
+      "inputs": {"defaults":{"contract_version":null,"result_step":null},"paths":{"contract_version":"integer|null","job_id":"string","result_step":"string|null"},"required":["job_id"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":true,"retryable":false,"timeout_seconds":null}
+    },
+    {
+      "server": "pandoc",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "09b8186e10fc823c9fb3527e72afa3b68c203194d8c6da8b9b30a71c07066392",
+      "inputs": {"defaults":{"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":["contract_version"],"type":"object"},
+      "result": {"declared":true,"defaults":{},"paths":{},"required":[],"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":600}
+    },
+    {
+      "server": "vips",
+      "tool": "capabilities",
+      "version": "2.4.1",
+      "schema_digest": "404ea6323a121e7c6dcf26a90cb6c464292d4b35c4da8727094ccfd858f8dbd0",
+      "inputs": {"defaults":{"contract_version":null,"cursor":null,"limit":20,"tool":null},"paths":{"contract_version":"integer","cursor":"string","limit":"integer","tool":"string"},"required":[],"type":"object"},
+      "result": {"declared":false,"type":"object"},
+      "policy": {"effect":"read","private":false,"retryable":true,"timeout_seconds":1800}
+    },
+    {
+      "server": "vips",
+      "tool": "verify_webp_pixels",
+      "version": "2.4.1",
+      "schema_digest": "f272200f880ed83546379b898bd8a44a2abfeca2f6dc6fc0cc28318526dbc610",
+      "inputs": {"defaults":{"preview_sha256":null},"paths":{"allow_appdata_write":"boolean","allow_hydration":"boolean","final":"string","final_sha256":"string","include_hidden":"boolean","input_root":"string","output_root":"string","preview_sha256":"string","source":"string","source_sha256":"string"},"required":["final","final_sha256","source","source_sha256"],"type":"object"},
+      "result": {"declared":false,"type":"object"},
+      "policy": {"effect":"read","private":true,"retryable":true,"timeout_seconds":1800}
+    }
+  ]
+}

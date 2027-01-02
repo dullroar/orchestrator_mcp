@@ -373,6 +373,22 @@ class Composition(SyntheticFleet):
         self.assertFalse((job / 'result-convert').exists())
         self.assertEqual(engine.results(job)['convert']['outputs'], [])
         self.assertNotIn('private', str(engine.status(job.name[4:], contract_version=1)))
+        self.assertEqual(len(self.calls), 1)
+        with self.assertRaisesRegex(ValueError, 'uncertain_write'):
+            engine.start(job.name[4:], identity(plan), 'resume')
+
+    async def test_producer_grant_revoked_after_export(self):
+        async def revoke(tool, args):
+            reply = await self.call(tool, args)
+            if tool == 'list_roots' and self.calls:
+                reply.structured_content['output_roots'] = []
+            return reply
+
+        self.clients['gpx'][0].call_tool = revoke
+        job, plan = await self.plan()
+        self.assertEqual((await engine.run(job, plan, 'run'))['status'], 'failed')
+        self.assertEqual([t for t, _ in self.calls], ['export_summary_csv'])
+        self.assertFalse(engine.results(job)['inspect']['outputs'])
 
     async def test_expanded_count_and_selected_profile(self):
         for i in range(17):

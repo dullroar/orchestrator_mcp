@@ -134,9 +134,10 @@ async def workflow(cwd):
     for tool, item in tools.items():
         digest = identity([item.input_schema, item.output_schema, info.protocol_version])
         policy = None
-        if tool in READS | WRITES:
-            policy = dict(effect='read' if tool in READS else 'write', retryable=False,
-                          private=tool not in {'discover_servers', 'describe_tool'}, timeout_seconds=None)
+        if tool in READS | WRITES | {'capabilities'}:
+            policy = dict(effect='write' if tool in WRITES else 'read', retryable=False,
+                          private=tool not in {'discover_servers', 'describe_tool', 'capabilities'},
+                          timeout_seconds=None)
         rows.append(operation(COORDINATOR, item, info.server_info.version, digest, policy))
     return rows, [], *revision
 
@@ -177,6 +178,8 @@ def compare(catalog, enabled, failures, unclean, *, baseline=None, client=None):
     peers = {key for key in current if key[0] != COORDINATOR}
     registered = {(public(name), tool) for name, tool in REGISTRY}
     expected = registered | {(COORDINATOR, tool) for tool in READS | WRITES}
+    if baseline and (COORDINATOR, 'capabilities') in indexed(baseline):
+        expected.add((COORDINATOR, 'capabilities'))
     problems = {}
 
     def difference(label, keys):
@@ -236,7 +239,10 @@ def main():
     parser.add_argument('--client', type=Path)
     args = parser.parse_args()
     baseline = None
-    if BASELINE.exists() or args.action == 'check':
+    if args.action == 'check':
+        from suite_contract import _catalog
+        baseline = _catalog()
+    elif BASELINE.exists():
         baseline = json.loads(BASELINE.read_bytes())
     client = json.loads(args.client.read_bytes()) if args.client else None
     if args.client and not isinstance(client, dict):

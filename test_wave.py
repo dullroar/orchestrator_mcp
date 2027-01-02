@@ -107,7 +107,7 @@ class Contracts(unittest.TestCase):
         producers = {}
         for repo, server in PEERS.items():
             descriptors = fixture('descriptors', repo)
-            self.assertEqual(descriptors, export_descriptors(server))
+            self.assertEqual(descriptors, export_descriptors(server, seed=True))
             if server == 'gpx':
                 self.assertNotIn('write_kml', descriptors)
                 addition = fixture('write_kml', repo)

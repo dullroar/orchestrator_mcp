@@ -108,6 +108,10 @@ def _matches(task, field, producer, op):
     args, prior = task.arguments, producer.arguments
     same = producer.tool == task.tool
     if field == 'expected_preview':
+        if task.tool == 'transfer_webp_metadata':
+            return (same and args.get('preview') is False and prior.get('preview', True) is True
+                    and 'preview_sha256' in args and 'preview_sha256' not in prior
+                    and _selection(task, 'preview', field, 'preview_sha256') == _selection(producer, 'preview'))
         return (same and args.get('preview') is False and prior.get('preview', True) is True
                 and _selection(task, 'preview', field) == _selection(producer, 'preview'))
     if field in ('token', 'plan_id') and task.server == 'archive':

@@ -27,7 +27,12 @@ class Vocabulary(unittest.TestCase):
 
     def test_schema_and_every_qualified_entry(self):
         Draft202012Validator.check_schema(contract.SCHEMA)
-        self.assertEqual(len(self.rows), 137)
+        baseline = contract.indexed(contract._catalog(True))
+        self.assertEqual(len(baseline), 137)
+        self.assertEqual(baseline.keys(), contract._operations(True).keys())
+        for key, original in baseline.items():
+            self.assertEqual(contract.operation(*key, legacy=True)['schema_digest'], original['schema_digest'])
+        self.assertEqual(len(self.rows), 146)
         self.assertEqual(set(self.rows), set(contract._operations()))
         for key, row in self.rows.items():
             with self.subTest(key=key):
@@ -94,7 +99,7 @@ class Vocabulary(unittest.TestCase):
             for tool in ['list_roots', 'capabilities']:
                 if tool == 'capabilities' and server not in {'vips', 'archive', 'mbox', 'file_metadata'}:
                     continue
-                op = contract.operation(server, tool)
+                op = contract.operation(server, tool, legacy=True)
                 self.assertEqual((op['inputs'], op['outputs'], op['options'], op['effect']),
                                  ([], [], [], 'read'))
         for server, tool, field, many, maximum, dest, effect, approval in [
@@ -173,6 +178,11 @@ class Requests(unittest.TestCase):
             ('ffmpeg', 'burn_subtitles', request({'source': {'path': 'in.mp4'},
                                                  'subtitles': {'path': 'en.srt'}}, OUT)),
             ('vips', 'compose_overlay', request({'source': FILE, 'overlay': {'path': 'a.png'}}, OUT)),
+            ('vips', 'verify_webp_pixels', request({'source': FILE, 'final': {'path': 'final.webp'}},
+                                                  source_sha256='0'*64, final_sha256='1'*64)),
+            ('file_metadata', 'transfer_webp_metadata',
+             request({'source': FILE, 'staged': {'path': 'stage.webp'}}, OUT, record_sha256='2'*64,
+                     encoder=dict(id='encoder', version='1'), pixel_reader=dict(id='reader', version='1'))),
             ('file_metadata', 'copy_metadata', request({'source': FILE, 'donor': {'path': 'a.jpg'}},
                                                        OUT, fields=['description'])),
             ('file_metadata', 'verify_metadata_record', request({'source': FILE,

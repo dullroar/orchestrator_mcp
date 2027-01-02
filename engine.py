@@ -168,13 +168,31 @@ def check_directory(host, step, request, refs, result=None):
         ref.verify(host.roots)
 
 
+async def check_handoffs(host, tasks, consumer, area, handoffs, refs):
+    """Recheck both live grants at dispatch, after the producer has finished."""
+    if not handoffs:
+        return
+    reads = await host.call(consumer, 'list_roots')
+    for key, name in sorted(handoffs):
+        writes = await host.call(internal(tasks[key].server), 'list_roots')
+        path = area / name
+        for grant, field in ((reads, 'input_roots'), (writes, 'output_roots')):
+            require(any(Path(p).is_absolute() and path.is_relative_to(p) for p in grant[field]),
+                    'handoff_not_granted')
+        ref, = (r for r in refs if r.root == 'output' and r.producer == key
+                and r.path == path.relative_to(host.roots['output']).as_posix())
+        require(plain(ref.verify(host.roots)).st_nlink == 1, 'link')
+
+
 def binding(task, job, area, tasks=None, request=None):
     async def invoke(host, step, refs):
         if (job / 'cancel').exists():
             host.cancel()
             raise StopRequested('cancelled')
         previous = prior(job, host.receipts, step.depends, tasks)
-        args, _, _, chained = prepare(task, previous)
+        handoffs = set()
+        args, _, _, chained = prepare(task, previous, handoffs=handoffs)
+        await check_handoffs(host, tasks, step.server, area, handoffs, refs)
         schema = host.clients[step.server][1][step.tool].input_schema
         args = attach_roots(schema, args, area if chained else host.roots['source'], area)
         typed = 'mapping' in host.local_policy
@@ -199,8 +217,15 @@ def binding(task, job, area, tasks=None, request=None):
             if typed:
                 error = isinstance(exc, (ToolFailure, ValueError))
                 code = exc.code if isinstance(exc, ToolFailure) else 'tool_failed'
-                write(failure, project_result(owner, step.tool, dict(code=code),
-                                              is_error=error, transport_error=not error))
+                view = project_result(owner, step.tool, dict(code=code),
+                                      is_error=error, transport_error=not error)
+                if (owner == 'pandoc' and step.tool == 'pandoc_convert'
+                        and isinstance(exc, ValueError) and str(exc) == 'conversion_failed'
+                        and hasattr(exc, 'private_result')):
+                    batch = project_result(owner, step.tool, exc.private_result)
+                    if batch['status'] in ('partial', 'error'):
+                        view = batch
+                write(failure, view)
             raise
         write(job / ('result-' + step.id), value)
         if typed:
