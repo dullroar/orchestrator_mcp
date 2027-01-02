@@ -1,6 +1,6 @@
 ---
 id: 01-catalog
-status: pending
+status: done
 depends_on: []
 requirements: [S1]
 touches:
@@ -11,9 +11,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_catalog
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-01. c42dd649d758a8a6c9d07c54a43fd085f9e35aaa. python3 -m unittest -v test_suite_catalog ran 11 tests in 0.140 s. Exit 0. No skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T00:38:14Z"
+evidence: gate passed 2027-01-02 at tree c513f9b1d28e (driver-verified)
 ---
 
 # Capture the live names and the contracts behind them
