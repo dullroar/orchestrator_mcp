@@ -1,6 +1,6 @@
 ---
 id: 07-compose
-status: pending
+status: done
 depends_on: [03-discovery, 04-arguments, 05-results]
 requirements: [S2, S3, S4, S5]
 touches:
@@ -17,9 +17,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_workflow test_engine.Validation
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 at 5883149d9bd7f48048ce5ca7dc079ca72e4615ea. python3 -m unittest -v test_suite_workflow test_engine.Validation exited 0. 20 tests, no skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:27:52Z"
+evidence: gate passed 2027-01-02 at tree 9ab2f45318c7 (driver-verified)
 ---
 
 # Use one checked path from validation through resume
