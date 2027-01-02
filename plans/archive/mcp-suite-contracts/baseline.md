@@ -24,8 +24,8 @@ different tool lists. A restart changed the facts available to the caller.
 Record the client view only when supplied. A peer cannot infer it.
 
 Compare [the registry](https://github.com/dullroar/archive_mcp/blob/71280ab917a5de7d5d024c3a3b3ad1dc79f025b0/tool_policy.py),
-[the compiler](../../bindings.py), [discovery](../../server.py) and
-[the live smoke](../../smoke.py). The original `123` assertion failed on
+[the compiler](../../../bindings.py), [discovery](../../../server.py) and
+[the live smoke](../../../smoke.py). The original `123` assertion failed on
 an updated host. A new `record` input also needed a binding to pass a verified
 sidecar to its reader. Both faults show why name counts alone are insufficient.
 

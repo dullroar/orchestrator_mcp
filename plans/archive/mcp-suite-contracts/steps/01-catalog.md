@@ -48,7 +48,7 @@ Record the unchanged gate, result, date and commit in `evidence`. See [the goal]
 
 - `git status --short --branch` and `git log -5 --oneline` showed a clean
   step branch at `cb32b37`. The seven clean peer heads matched the reviewed
-  changes. [The fixture](../../../contracts/baseline.json) records the eight
+  changes. [The fixture](../../../../contracts/baseline.json) records the eight
   source revisions and all qualified names. Only the new catalog files were
   untracked during capture.
 - `python3 scripts/plan_preflight.py plans/mcp-suite-contracts` found no errors
