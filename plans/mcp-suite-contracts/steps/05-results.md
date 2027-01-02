@@ -1,6 +1,6 @@
 ---
 id: 05-results
-status: pending
+status: done
 depends_on: [02-vocabulary]
 requirements: [S4, S5]
 touches:
@@ -10,9 +10,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_results
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:12:36Z"
+evidence: gate passed 2027-01-02 at tree 6cc8032209d1 (driver-verified)
 ---
 
 # Keep errors and evidence when projecting native results
@@ -40,6 +40,53 @@ artifact. A partial response cannot silently become a complete one.
 ## Record
 
 Record the unchanged gate, result, date and commit in `evidence`. See [the goal](../goal.md) for stop and resume rules.
+
+### S4 and S5 evidence
+
+- `git status --short --branch` and `git log -5 --oneline` showed a clean
+  branch at `c346295`. No previous work needed a restart. `date -u +%F`
+  gave 2027-01-02. `python3 scripts/plan_preflight.py plans/mcp-suite-contracts`
+  reported zero errors and zero notes.
+- `cat`, `ls`, `head`, `sed`, `rg` and `wc -l` checked the plan, schema,
+  callers, test owners, peer return shapes and file sizes. Some searches
+  found no match. One pattern had a quote error. Two peers define errors
+  outside `errors.py`. The corrected searches found the actual definitions.
+  Read-only `python3 -c` checks read the schema, catalog and `Host.call`.
+  One catalog query raised `KeyError` for a missing `required` key.
+  The corrected query confirmed that some peers omit output schemas.
+- `python3 -c` probes checked mixed Pandoc lines and an empty mailbox.
+  Four malformed returns first reported success. A near-limit error
+  raised `contract_limit`. Regression tests now cover all five cases.
+  `python3 -m unittest test_suite_results` ran 13, 16 and 16 tests.
+  Each run exited 0. The unchanged gate ran once. It took 0.390 seconds
+  of test time and 1.47 seconds overall. No test skipped.
+- The synthetic fixtures check private native data, public counts and
+  codes, page order, cursor loops and limited proof. The caller must
+  supply the cursor history and bind artifacts to checked receipts.
+  Unknown shapes return an error. The caller keeps the original when
+  the private result exceeds the state limit.
+- `python3 scripts/secret_guard.py --paths suite_results.py test_suite_results.py`
+  and `python3 scripts/secret_guard.py --staged` reported zero findings
+  and zero unscanned files. `git diff --stat`, `git diff --check`,
+  `git diff --cached --stat` and `git diff --cached --check` confirmed
+  the scope and found no whitespace errors.
+- `git add -- suite_results.py test_suite_results.py` exited 128 because
+  the sandbox mounted the linked index read-only. The same command
+  outside the sandbox exited 0.
+  `git commit -m "Project native MCP results with private evidence and bounded public summaries"`
+  created `018d6f7`. `git rev-parse HEAD`, `git status --short --branch`
+  and `git diff --name-only c346295 HEAD` confirmed a clean tree and
+  the two implementation files.
+- `python3 scripts/build_indexes.py` left the indexes unchanged.
+  `python3 scripts/check_context.py` reported five checks OK.
+  Only this step file changed for evidence. The evidence commit uses
+  `git add -- plans/mcp-suite-contracts/steps/05-results.md` and
+  `git commit -m "Record result projection checks for step 05"`.
+- The driver owns the full suite and timing under load. This unit gate
+  does not test live transport or restart. `Host.call` can reject mixed
+  Pandoc lines before the engine stores them. Step 07 must account for
+  that boundary when it connects the projection. Step 12 checks live
+  returns against the candidate peers.
 
 ## Resume notes
 
