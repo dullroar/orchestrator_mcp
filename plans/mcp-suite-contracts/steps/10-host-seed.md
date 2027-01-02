@@ -1,6 +1,6 @@
 ---
 id: 10-host-seed
-status: pending
+status: done
 depends_on: [08-image-seeds, 09-domain-seeds]
 requirements: [S1, S2, S3, S4, S5, S6]
 touches:
@@ -12,9 +12,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_wave
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC at 316a9517785efd13c51c5b77fed07d42b58699b2. python3 -m unittest -v test_wave exited 0. Ten tests ran in 14.348 seconds. No skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:54:12Z"
+evidence: gate passed 2027-01-02 at tree 362882a84c21 (driver-verified)
 ---
 
 # Complete the reviewed registry and wave definition
