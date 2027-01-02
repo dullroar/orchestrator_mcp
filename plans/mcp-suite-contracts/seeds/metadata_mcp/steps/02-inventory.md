@@ -22,6 +22,8 @@ evidence: ""
 
 ## Change
 
+Match the host policy. The new private operation has a 1800 second timeout.
+
 Implement only `inventory_webp_source` and `verify_webp_metadata`
 from [the handoff](../handoff.md). Use structured tools with fs.scoped,
 boundary.local_path, request_deadline and response_within_limit.

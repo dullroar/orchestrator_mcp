@@ -17,7 +17,7 @@ Keep native calls compatible. Verify one exact file for the next server.
 
 ## Done when
 
-Both focused gates and the target full level succeed. Run without a
+All three focused gates and the target full level succeed. Run without a
 parent checkout. Verify the installed server without its plan folder.
 
 ## Out of scope

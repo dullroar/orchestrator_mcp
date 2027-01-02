@@ -22,6 +22,8 @@ evidence: ""
 
 ## Change
 
+Match the host policy. The new private operation has a 7200 second timeout.
+
 Implement only `transfer_webp_metadata` from [the handoff](../handoff.md).
 Use fs.scoped and the existing bounded file, deadline and publication
 checks. Require a supported inventory and an untagged, lossless, static

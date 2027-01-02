@@ -23,6 +23,8 @@ evidence: ""
 
 ## Change
 
+Match the host policy. The new private operation has a 1800 second timeout.
+
 Add only `verify_webp_pixels` from [the handoff](../handoff.md).
 Register a strict two-file request in TOOLS. Use boundary.locate,
 snapshot and invoke_worker under one scope, scratch budget and deadline.

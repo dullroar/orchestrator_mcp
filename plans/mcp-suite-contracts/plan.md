@@ -36,10 +36,11 @@ pattern. Its launcher is historical.
 | [05b](steps/05b-result-coverage.md) | Check every baseline native result, including negative cases | 05 |
 | [06](steps/06-webp-proof.md) | Define independent WebP preservation checks and negative fixtures | 02 |
 | [07](steps/07-compose.md) | Connect the compiler, receipts and resume path | 03, 04, 05 |
+| [07b](steps/07b-selection.md) | Bind v1 directory inputs and reject unsafe scans | 07 |
 | [08](steps/08-image-seeds.md) | Prepare the paired VIPS and file metadata plans | 05b, 06, 07 |
 | [09](steps/09-domain-seeds.md) | Prepare FFmpeg, GPX, mailbox and Pandoc plans | 05b, 07 |
 | [10](steps/10-host-seed.md) | Prepare the archive host plan and validate the seven targets | 08, 09 |
-| [11](steps/11-verify-children.md) | Operator runs the children and verifies the exact candidates | 10 |
+| [11](steps/11-verify-children.md) | Operator runs the children and verifies the exact candidates | 07b, 10 |
 | [12](steps/12-live-contracts.md) | Exercise direct and orchestrated calls against those candidates | 11 |
 | [13](steps/13-webp-roundtrip.md) | Prove preservation and refusal on real synthetic conversions | 12 |
 | [14](steps/14-release-checks.md) | Write the migration guide and run the compatibility matrix locally | 13 |

@@ -20,6 +20,14 @@ Compare qualified sets against the reviewed change list after additions.
 A proposal to add discovery methods can change totals only when both ends
 of the new route are tested. Keep coordinator methods out of the peer registry.
 
+### Reviewed GPX addition
+
+On 2027-01-02 the operator requested `gpx.write_kml` and round-trip
+tests. Use the same single-source and new-file rules as `write_gpx`.
+Preserve waypoint and line geometry with optional elevations. Report
+lost times, descriptions and grouping. Check the live private write
+route and a verified return to GPX. Keep the existing KML import.
+
 ## S2. Common discovery
 
 Use `tools/list` to find `capabilities` and check its input schema. On each

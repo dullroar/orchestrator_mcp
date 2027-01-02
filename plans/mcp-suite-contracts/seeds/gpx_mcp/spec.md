@@ -47,6 +47,17 @@ waypoints. Compare the `file_metadata.inspect_file` call with
 `path=copy.gpx`. Require a regular file with the measured byte count.
 File facts alone cannot verify geometry.
 
+### R4. Private KML export
+
+The operator requested GPX to KML conversion and round-trip tests on
+2027-01-02. Add `gpx.write_kml` for the existing standalone KML subset.
+A waypoint becomes a Point. Each route or track segment becomes a
+separate LineString. The reverse conversion returns a track per line.
+Retain coordinates and optional elevations. Disclose lost timing,
+metadata and grouping. No network, raw XML options or KMZ. Verify the
+staged bytes and geometry before a no-overwrite publish. Test both
+directions in `tests/test_write_kml.py`. See [step 03](steps/03-write-kml.md).
+
 ## Constraints and delegated authority
 
 Use only the step paths and gates. Keep the fixtures fixed. No original
@@ -57,8 +68,8 @@ run as written. Do not push or change another repository.
 
 ## Acceptance and evidence
 
-Protect both step gates, all existing native assertions and the full
-level in `test-levels.toml`. The first step lists the only permitted
+Protect all three step gates, all existing native assertions and the full
+level in `test-levels.toml`. Steps 01 and 03 list the only permitted
 changes to existing expectations. Record each gate and its result in
 the step evidence. Follow [the test schedule](plan.md#test-schedule).
 

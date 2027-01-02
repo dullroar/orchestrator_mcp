@@ -29,6 +29,23 @@ Test the difference between cached routes and explicit recovery flags.
 Check shared filesystem rules on all peer fixtures without copying over
 platform-specific diagnostics.
 
+Register the three new public read-only discovery routes at 600 seconds.
+Preserve existing policies. Include private `gpx.write_kml` with the
+same policy and scoped schemas as `write_gpx` (3600 seconds, no retry).
+Step 03 of the GPX seed adds the descriptor in `fixtures/write_kml.json`.
+Include all four WebP tools in the paired handoff. Use private reads at
+1800 seconds and a private preview/apply at 7200 seconds. Require the
+exact deadlines in the producers and consumers. Keep the earlier
+fixture rosters for the points where each is used.
+
+In the archive seed, test the argument collision between Host.call's
+tool selector and the v1 discovery field named tool. Support routing
+that field without breaking existing calls. Preserve the existing
+conversion_failed rejection on mixed Pandoc text and structured returns.
+Provide its bounded native failure payload privately to the caller for
+projection without logging it or changing public exceptions or receipts.
+Check the Resume notes on 07. Do not retry a batch or write.
+
 Create `waves/peers.tsv` relative to this plan. Use literal tabs and header
 `repo, base, child_plan, mode, source, run` in that order. Use the seven
 peer repo names from the baseline, main, suite-contracts-v1, seed,

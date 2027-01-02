@@ -146,7 +146,7 @@
     "probe": null,
     "limits": {
       "request_bytes": 524288,
-      "timeout_seconds": null
+      "timeout_seconds": 600
     },
     "native_only": "Use discovery outside workflow steps.",
     "details": {},

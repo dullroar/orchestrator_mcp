@@ -55,7 +55,7 @@ def _capability(server):
         op = dict(tool=CAP, action='discover', subject=ADDITIONS[server] + '.capabilities',
                   meaning='support', inputs=[], outputs=[], units={}, approval='none',
                   effect='read', private=False, proofs=['native_status'], probe=None,
-                  limits=dict(request_bytes=524288, timeout_seconds=None),
+                  limits=dict(request_bytes=524288, timeout_seconds=None if server == COORDINATOR else 600),
                   native_only='Use discovery outside workflow steps.', details={},
                   availability='unknown', reason='not_probed')
     op.update(schema_digest=schema_digest(inputs, output, REVIEWED_PROTOCOL),

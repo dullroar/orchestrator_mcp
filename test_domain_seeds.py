@@ -95,7 +95,8 @@ class DomainSeeds(unittest.TestCase):
         for server, gates in GATES.items():
             with self.subTest(server=server):
                 folder = seed(server) / 'steps'
-                self.assertEqual(sorted(p.stem for p in folder.glob('*.md')), list(STEPS))
+                names = list(STEPS) + (['03-write-kml'] if server == 'gpx' else [])
+                self.assertEqual(sorted(p.stem for p in folder.glob('*.md')), names)
                 for index, name in enumerate(STEPS):
                     meta, body = split_frontmatter((folder / (name + '.md')).read_text(encoding='utf-8'))
                     self.assertEqual(meta['id'], name)
@@ -119,6 +120,24 @@ class DomainSeeds(unittest.TestCase):
                         self.assertIn('missing receipt', body)
                         self.assertIn('denied grant', body)
                     self.assertCountEqual(meta['touches'], paths)
+
+    def test_kml_export_addition(self):
+        step = seed('gpx') / 'steps/03-write-kml.md'
+        meta, body = split_frontmatter(step.read_text(encoding='utf-8'))
+        self.assertEqual(meta['id'], '03-write-kml')
+        self.assertEqual(meta['depends_on'], ['02-handoff'])
+        self.assertEqual(meta['status'], 'pending')
+        self.assertEqual(meta['evidence'], '')
+        self.assertEqual(meta['requirements'], ['R4'])
+        self.assertEqual(meta['test_level'], 'full')
+        self.assertEqual(meta['gate'], 'python3 -m pytest -v tests/test_write_kml.py '
+                         'tests/test_suite_discovery.py tests/test_tool_contract.py tests/test_workflows.py')
+        self.assertIn('GPX to KML to GPX and KML to GPX to KML', body)
+        self.assertIn('tests/test_write_kml.py', meta['touches'])
+        self.assertNotIn('write_kml', fixture('gpx', 'descriptors'))
+        op = fixture('gpx', 'write_kml')
+        self.assertEqual(op, dict(operation('gpx', 'write_gpx'), tool='write_kml', subject='gpx.kml'))
+        validate('operation', op)
 
     def check_cases(self, server, spec):
         text = ' '.join(spec.split())

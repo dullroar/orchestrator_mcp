@@ -1,7 +1,7 @@
 ---
 id: 11-verify-children
 status: pending
-depends_on: [10-host-seed]
+depends_on: [07b-selection, 10-host-seed]
 requirements: [S1, S2, S3, S4, S5, S6]
 touches:
   - plans/mcp-suite-contracts/steps/11-verify-children.md
