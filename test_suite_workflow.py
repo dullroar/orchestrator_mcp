@@ -139,26 +139,11 @@ class Wire(Workspace):
             await asyncio.sleep(.1)
 
 
-class Composition(Workspace):
-    def setUp(self):
-        super().setUp()
-        self.calls = []
-        self.permit = True
-        self.partial = False
-        self.large = False
-        self.output_name = 'summary.csv'
-        self.file = self.src / 'a.gpx'
-        self.file.write_text('original')
-        self.export = Task(id='export', server='gpx', tool='export_summary_csv',
-                           request=request([dict(path='a.gpx')], dict(path=self.output_name)))
-        self.inspect = Task(id='inspect', server='file_metadata', tool='inspect_file',
-                            arguments=dict(path={'$file': 'export', 'path': self.output_name}))
+class SyntheticFleet(Workspace):
+    def use_tools(self, operations):
         self.clients = Fleet()
         self.enterContext(patch.dict(contract._operations()))
-        for name, tool in [('gpx', 'export_summary_csv'), ('metadata', 'inspect_file'),
-                           ('mbox', 'inspect_mbox'), ('pandoc', 'pandoc_convert'),
-                           ('metadata', 'verify_metadata_record'), ('metadata', 'preserve_metadata'),
-                           ('ffmpeg', 'convert_video')]:
+        for name, tool in operations:
             owner = runtime.public(name)
             info = NS(protocol_version=REVIEWED_PROTOCOL, server_info=NS(version='1'))
             tools = self.clients.setdefault(name, (NS(call_tool=self.call), {}, info))[1]
@@ -178,6 +163,26 @@ class Composition(Workspace):
     @asynccontextmanager
     async def connect(self, names, job):
         yield self.clients
+
+
+class Composition(SyntheticFleet):
+    def setUp(self):
+        super().setUp()
+        self.calls = []
+        self.permit = True
+        self.partial = False
+        self.large = False
+        self.output_name = 'summary.csv'
+        self.file = self.src / 'a.gpx'
+        self.file.write_text('original')
+        self.export = Task(id='export', server='gpx', tool='export_summary_csv',
+                           request=request([dict(path='a.gpx')], dict(path=self.output_name)))
+        self.inspect = Task(id='inspect', server='file_metadata', tool='inspect_file',
+                            arguments=dict(path={'$file': 'export', 'path': self.output_name}))
+        self.use_tools([('gpx', 'export_summary_csv'), ('metadata', 'inspect_file'),
+                        ('mbox', 'inspect_mbox'), ('pandoc', 'pandoc_convert'),
+                        ('metadata', 'verify_metadata_record'), ('metadata', 'preserve_metadata'),
+                        ('ffmpeg', 'convert_video')])
 
     async def call(self, tool, args):
         if tool == 'list_roots':
