@@ -1,6 +1,6 @@
 ---
 id: 03-discovery
-status: pending
+status: done
 depends_on: [02-vocabulary]
 requirements: [S1, S2]
 touches:
@@ -14,9 +14,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_discovery
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC at 0ea2d669523d638affc7e7c0f21d741d2f1d8889. python3 -m unittest -v test_suite_discovery exited 0. All 13 tests ran. No skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:01:51Z"
+evidence: gate passed 2027-01-02 at tree 6a8b1be58219 (driver-verified)
 ---
 
 # Expose common discovery and preserve legacy probes
