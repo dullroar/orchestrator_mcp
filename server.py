@@ -2,17 +2,33 @@
 import asyncio
 import functools
 from dataclasses import asdict
-from typing import Any
+from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
+from mcp.server.mcpserver import Context
+from mcp.types import CallToolResult
+from pydantic import Field
 
 from bindings import compile_steps, describe, expand
 from engine import load, plan_job, root_for, run, servers, start, status
 from runtime import (ALLOWED, REGISTRY, Key, Name, Workflow, connect, contract, exclusive,
                      fleet_summary, identity, internal, public, read, require, safe_error, state_root, write)
+import suite_advertise
+from suite_catalog import COORDINATOR
+from suite_discovery import export_descriptors, read_peer
 
 
-mcp = MCPServer('orchestrator', version='1.0.0', log_level='WARNING', instructions=(
+async def check_discovery(ctx, call_next):
+    # Check the raw keys and types before SDK coercion or validation can echo input.
+    params = ctx.params or {}
+    if (ctx.method == 'tools/call' and params.get('name') == 'capabilities'
+            and not suite_advertise.valid_request(params.get('arguments'))):
+        return CallToolResult(is_error=True, content=[],
+                              structured_content=suite_advertise.error(COORDINATOR, 'invalid_request'))
+    return await call_next(ctx)
+
+
+mcp = MCPServer('orchestrator', version='1.0.0', log_level='WARNING', middleware=[check_discovery], instructions=(
     'Discover local peers, describe a tool, then validate and plan a workflow. '
     'Use relative paths. Review the plan before run_workflow. Poll workflow_status. '
     'Pass {"$file":"step_id","path":"name"} to use a verified file and '
@@ -28,6 +44,28 @@ def tool(fn):
         except Exception as exc:
             return {'status': 'error', 'error': safe_error(exc)}
     return mcp.tool(structured_output=True)(guarded)
+
+
+@tool
+async def capabilities(contract_version: Literal[1], tool: Name = None,
+                       limit: Annotated[int, Field(ge=1, le=100)] = 20,
+                       cursor: Annotated[str, Field(min_length=1, max_length=4096)] = None,
+                       ctx: Context = None) -> dict[str, Any]:
+    """List workflow operations. Use contract_version 1. Repeat the query with next_cursor as cursor."""
+    query = dict(contract_version=contract_version, limit=limit)
+    if tool is not None:
+        query['tool'] = tool
+    if cursor is not None:
+        query['cursor'] = cursor
+    schemas = {t.name: (t.input_schema, t.output_schema) for t in await mcp.list_tools()}
+    # Direct Python and MCPServer.call_tool calls have no negotiated session.
+    protocol = suite_advertise.REVIEWED_PROTOCOL
+    if ctx is not None:
+        try:
+            protocol = ctx.request_context.protocol_version
+        except ValueError:
+            pass
+    return suite_advertise.page(COORDINATOR, export_descriptors(COORDINATOR), schemas, protocol, query)
 
 
 @tool
@@ -59,7 +97,8 @@ async def describe_tool(server: Name, tool: Name) -> dict[str, Any]:
         item = clients[name][1][tool]
         return dict(server=public(name), tool=tool, description=item.description,
                     input_schema=item.input_schema, output_schema=item.output_schema,
-                    version=version, schema_digest=schema, policy=asdict(REGISTRY[name, tool]))
+                    version=version, schema_digest=schema, policy=asdict(REGISTRY[name, tool]),
+                    discovery=await read_peer(clients, name, tool))
 
 
 def select(workflow, workflow_id, parameters):
