@@ -434,13 +434,13 @@ def check_listing(server, tools, info):
         check(actual == row and digest == expected[name]['schema_digest'], server + '.' + name)
 
 
-async def pages(server, session):
+async def pages(server, session, request=None):
     from suite_contract import validate
     from suite_discovery import export_descriptors
     from suite_results import project_result
 
     expected = export_descriptors(server)
-    query = dict(contract_version=1, limit=3)
+    query = dict(request) if request is not None else dict(contract_version=1, limit=3)
     seen, rows = set(), []
     while True:
         reply = await session.call_tool('capabilities', query)
@@ -459,8 +459,10 @@ async def pages(server, session):
         seen.add(cursor)
         query['cursor'] = cursor
     check(rows == [expected[k] for k in sorted(expected)], server + ' descriptors')
-    reply = await session.call_tool('capabilities', dict(query, cursor='invalid'))
-    check('stale_cursor' in str(reply), server + ' expired cursor')
+    if request is None:
+        reply = await session.call_tool('capabilities', dict(query, cursor='invalid'))
+        check('stale_cursor' in str(reply), server + ' expired cursor')
+    return rows, len(seen) + 1
 
 
 async def discover(base, clients, heads):
@@ -537,7 +539,7 @@ async def legacy(base, repos):
     print('Native legacy discovery checked for 126 routes', flush=True)
 
 
-async def verify(heads, repos):
+async def verify(heads, repos, *, acceptance=False):
     from runtime import ALLOWED, connect, state_root
     from smoke import smoke
     with tempfile.TemporaryDirectory() as tmp:
@@ -550,6 +552,9 @@ async def verify(heads, repos):
         original = hashes(src)
         async with asyncio.timeout(1200):
             await legacy(base, repos)
+            if acceptance:
+                from test_suite_examples import old_host
+                old_host(base / 'legacy/archive_mcp')
             async with coordinator(base, ORCHESTRATOR_GPX_PYTHON=str(base / 'absent')) as (parent, _):
                 report = (await parent.call_tool('discover_servers', {})).structured_content
                 check(not report['in_sync'] and {s for s, row in report['servers'].items()
@@ -559,6 +564,9 @@ async def verify(heads, repos):
                 print('Unavailable case checked: GPX offline, six peers online', flush=True)
             async with connect(ALLOWED, base) as clients:
                 await discover(base, clients, heads)
+                if acceptance:
+                    from test_suite_examples import live_examples
+                    await live_examples(base, clients)
                 await workflows(base, src, clients)
                 await mixed_batch(base, src, clients)
             check(hashes(src) == original, 'changed original')
@@ -567,32 +575,46 @@ async def verify(heads, repos):
             await smoke(replay, True, clip=src / 'clip.mp4')
 
 
-def replay(heads, repos):
+def replay(heads, repos, *, acceptance=False):
     """Run only in a fresh interpreter with the candidate environment."""
     import unittest
 
-    checks = unittest.defaultTestLoader.loadTestsFromNames([
+    names = [
         'test_suite_live', 'test_suite_discovery.Peer', 'test_suite_catalog.Discovery',
         'test_suite_workflow.Composition', 'test_engine.Jobs.test_dispatch_every_registered_pair',
-    ])
+    ]
+    if acceptance:
+        names.extend(['test_suite_examples', 'test_suite_discovery.Local.test_mcp_round_trip',
+                      'test_suite_arguments', 'test_suite_results',
+                      'test_result_coverage', 'test_engine.Jobs.test_approval_lock_output_and_private_results',
+                      'test_engine.Jobs.test_no_source_output_or_state_overlap'])
+    checks = unittest.TestSuite()
+    for name in names:
+        cases = unittest.defaultTestLoader.loadTestsFromName(name)
+        check(cases.countTestCases(), 'missing checks: ' + name)
+        checks.addTests(cases)
     results = unittest.TextTestRunner().run(checks)
     check(results.wasSuccessful() and results.testsRun and not results.skipped, 'required checks')
     print('Simulated routes and negative checks:', results.testsRun, flush=True)
-    asyncio.run(verify(heads, Path(repos)))
+    asyncio.run(verify(heads, Path(repos), acceptance=acceptance))
+    if acceptance:
+        import suite_webp
+        suite_webp.replay(heads)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['verify'])
+    parser.add_argument('command', choices=['verify', 'acceptance'])
     parser.add_argument('--wave', required=True, choices=['peers', 'published'])
     args = parser.parse_args()
     repos = os.environ['REPOS_ROOT' if args.wave == 'peers' else 'ORCHESTRATOR_REPOS']
     with candidates(args.wave) as (settings, heads):
         print(args.wave, json.dumps(heads, sort_keys=True), flush=True)
         subprocess.run([sys.executable, '-B', '-c',
-                        'import json, sys, suite_live; suite_live.replay(json.loads(sys.argv[1]), sys.argv[2])',
-                        json.dumps(heads), repos], env=dict(os.environ, **settings), cwd=ROOT,
-                       check=True, timeout=1350)
+                        'import json, sys, suite_live; suite_live.replay(json.loads(sys.argv[1]), '
+                        'sys.argv[2], acceptance=sys.argv[3] == "acceptance")',
+                        json.dumps(heads), repos, args.command], env=dict(os.environ, **settings), cwd=ROOT,
+                       check=True, timeout=1650 if args.command == 'acceptance' else 1350)
 
 
 if __name__ == '__main__':
