@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "id": "mailbox", "server": "mbox", "tool": "inspect_mbox",
+      "arguments": {"path": "chain.mbox", "max_messages": 1}
+    },
+    {
+      "id": "parts", "server": "mbox", "tool": "export_passage_bundle",
+      "arguments": {
+        "path": "chain.mbox", "source_id": {"$result": "mailbox"},
+        "offsets": {"$param": "seeds"}, "expand_thread": true,
+        "output_path": "chain.json"
+      }
+    },
+    {
+      "id": "matches", "server": "text_match", "tool": "match_passage_bundle",
+      "arguments": {"path": {"$file": "parts", "path": "chain.json"}}
+    }
+  ]
+}
