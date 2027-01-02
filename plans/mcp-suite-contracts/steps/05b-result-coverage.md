@@ -1,6 +1,6 @@
 ---
 id: 05b-result-coverage
-status: pending
+status: done
 depends_on: [05-results]
 requirements: [S1, S4, S5]
 touches:
@@ -10,9 +10,9 @@ lane: none
 agent: codex
 gate: python3 -m unittest -v test_suite_results test_result_coverage
 test_level: full
-claimed_by: ""
-claimed_at: ""
-evidence: "2027-01-02 UTC at 4e57672. python3 -m unittest -v test_suite_results test_result_coverage ran 27 tests, exit 0, no skips."
+claimed_by: codex cli-default
+claimed_at: "2027-01-02T01:29:14Z"
+evidence: gate passed 2027-01-02 at tree 7dcf545b2f59 (driver-verified)
 ---
 
 # Complete the native result contracts
